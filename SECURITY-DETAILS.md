@@ -2,7 +2,7 @@
 
 **English** · [Türkçe](GUVENLIK.md)
 
-This document is not here to say "trust us"; it is here so that **you can check for yourself**: which methods are used, what is stored where, what is never stored, what it protects against, and which automated check tests what. For a summary in plain words, see Settings → Guide → "Safety and risks" in the program. Last update: 16 December 2026. This is an AI-assisted translation; if the two texts differ, the Turkish one is the original.
+This document is not here to say "trust us"; it is here so that **you can check for yourself**: which methods are used, what is stored where, what is never stored, what it protects against, and which automated check tests what. For a summary in plain words, see Settings → Guide → "Safety and risks" in the program. Last update: 16 December 2026. This is an AI translation; if the two texts differ, the Turkish one is the original.
 
 File and function names are Turkish, as in the code.
 

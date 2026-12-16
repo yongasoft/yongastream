@@ -2,6 +2,8 @@
 
 [Türkçe](PRIVACY.tr.md)
 
+This is an AI translation; if the two texts differ, the Turkish one is the original.
+
 Last updated: 16 December 2026. Checked against the program code of that day (version 0.7.0). This page covers the official yongastream program for Windows, made by YongaSoft.
 
 ## In short

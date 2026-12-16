@@ -36,9 +36,14 @@
 
 > **Status: first open beta.** It has had little testing with real OBS set-ups, phones and accounts. Try it once before an important stream. **We are waiting for your feedback:** [Issues](../../issues) or contact@yongasoft.com. **Windows only** for now.
 >
-> **Nine languages:** Turkish, English, German, Spanish, French, Brazilian Portuguese, Russian, Indonesian and Japanese.
+> **Nine languages and translations:**
 >
-> **About the translations:** the program and this page are written in Turkish first. All other languages are AI-assisted translations. If a sentence reads wrong or odd, please tell us: contact@yongasoft.com or [Issues](../../issues).
+> | Language | Text |
+> |---|---|
+> | **Turkish** | The original, not a translation |
+> | English, German, Spanish, French, Brazilian Portuguese, Russian, Indonesian, Japanese | AI translation |
+>
+> This goes for both the program and these pages. I cannot check every one of those languages myself; if a sentence reads wrong or odd, please tell us: contact@yongasoft.com or [Issues](../../issues).
 
 ---
 
@@ -258,6 +263,8 @@ This program builds a bridge between your phone and your computer. Before you tr
 ### How this program was written
 
 I am not a software developer. The idea, the design and the way the program works are mine; all of the code was written by Claude Code, an AI tool. My job was to decide what to build, to research security standards and ask for them to be applied, and to test the result.
+
+The whole story, told a little less seriously: [How this program came to be](WHY.md).
 
 What was done for security: when you open the app from the home screen shortcut, the connection between your phone and your computer is encrypted, a device connected without encryption can only look, only devices you approve can connect, buttons and macros have no free-form command line, and the program goes through automated security checks.
 

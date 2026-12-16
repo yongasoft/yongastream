@@ -36,9 +36,14 @@
 
 > **État : première bêta ouverte.** Elle a été peu testée avec de vraies configurations OBS, de vrais téléphones et de vrais comptes. Essayez-la une fois avant un stream important. **Nous attendons vos retours :** [Issues](../../issues) ou contact@yongasoft.com. **Windows uniquement** pour l’instant.
 >
-> **Neuf langues :** turc, anglais, allemand, espagnol, français, portugais du Brésil, russe, indonésien et japonais.
+> **Neuf langues et traductions :**
 >
-> **À propos des traductions :** le programme et cette page sont d’abord écrits en turc. Toutes les autres langues sont des traductions assistées par IA. Si une phrase vous semble fausse ou bizarre, dites-le-nous : contact@yongasoft.com ou [Issues](../../issues).
+> | Langue | Texte |
+> |---|---|
+> | **Turc** | L’original, pas une traduction |
+> | Anglais, allemand, espagnol, français, portugais du Brésil, russe, indonésien, japonais | Traduction faite par IA |
+>
+> Cela vaut pour le programme et pour ces pages. Je ne peux pas vérifier moi-même chacune de ces langues ; si une phrase vous semble fausse ou bizarre, dites-le-nous : contact@yongasoft.com ou [Issues](../../issues).
 
 ---
 
@@ -258,6 +263,8 @@ Ce programme construit un pont entre votre téléphone et votre ordinateur. Avan
 ### Comment ce programme a été écrit
 
 Je ne suis pas développeur. L’idée, la conception et le fonctionnement du programme sont de moi ; tout le code a été écrit par Claude Code, un outil d’IA. Mon travail a été de décider quoi construire, de me renseigner sur les normes de sécurité et de demander qu’elles soient appliquées, et de tester le résultat.
+
+Toute l’histoire, racontée un peu moins sérieusement : [Comment ce programme est né](WHY.fr.md).
 
 Ce qui a été fait pour la sécurité : quand vous ouvrez l’appli depuis le raccourci de l’écran d’accueil, la connexion entre votre téléphone et votre ordinateur est chiffrée, un appareil connecté sans chiffrement peut seulement regarder, seuls les appareils que vous approuvez peuvent se connecter, les boutons et les macros n’ont pas de ligne de commande libre, et le programme passe des contrôles de sécurité automatiques.
 

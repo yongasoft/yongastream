@@ -2,6 +2,8 @@
 
 **English** · [Türkçe](SECURITY.tr.md)
 
+This is an AI translation; if the two texts differ, the Turkish one is the original.
+
 yongastream connects your phone to your computer, so security reports are taken seriously. It is made by one person (YongaSoft) and is in **beta**.
 
 ## Reporting a security problem

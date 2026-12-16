@@ -36,9 +36,14 @@
 
 > **Status: primeiro beta aberto.** Ele foi pouco testado com configurações reais de OBS, celulares e contas. Teste uma vez antes de uma transmissão importante. **Estamos esperando o seu feedback:** [Issues](../../issues) ou contact@yongasoft.com. **Só para Windows** por enquanto.
 >
-> **Nove idiomas:** turco, inglês, alemão, espanhol, francês, português do Brasil, russo, indonésio e japonês.
+> **Nove idiomas e traduções:**
 >
-> **Sobre as traduções:** o programa e esta página são escritos primeiro em turco. Todos os outros idiomas são traduções feitas com ajuda de IA. Se alguma frase parecer errada ou estranha, conte para a gente: contact@yongasoft.com ou [Issues](../../issues).
+> | Idioma | Texto |
+> |---|---|
+> | **Turco** | O original, não é tradução |
+> | Inglês, alemão, espanhol, francês, português do Brasil, russo, indonésio, japonês | Tradução feita por IA |
+>
+> Isso vale para o programa e para estas páginas. Não consigo conferir pessoalmente cada um desses idiomas; se alguma frase parecer errada ou estranha, conte para a gente: contact@yongasoft.com ou [Issues](../../issues).
 
 ---
 
@@ -258,6 +263,8 @@ Este programa constrói uma ponte entre o seu celular e o seu computador. Antes 
 ### Como este programa foi escrito
 
 Eu não sou desenvolvedor de software. A ideia, o design e o jeito como o programa funciona são meus; todo o código foi escrito pelo Claude Code, uma ferramenta de IA. Meu trabalho foi decidir o que construir, pesquisar padrões de segurança e pedir que fossem aplicados, e testar o resultado.
+
+A história completa, contada com um pouco menos de seriedade: [Como este programa nasceu](WHY.pt-br.md).
 
 O que foi feito pela segurança: quando você abre o aplicativo pelo atalho da tela inicial, a conexão entre o seu celular e o seu computador é criptografada, um dispositivo conectado sem criptografia só pode olhar, só dispositivos que você aprovar podem se conectar, botões e macros não têm linha de comando livre, e o programa passa por verificações de segurança automatizadas.
 

@@ -36,9 +36,14 @@
 
 > **Estado: primera beta abierta.** Se ha probado poco con configuraciones reales de OBS, teléfonos y cuentas. Pruébalo una vez antes de un directo importante. **Esperamos tus comentarios:** [Issues](../../issues) o contact@yongasoft.com. **Solo Windows** por ahora.
 >
-> **Nueve idiomas:** turco, inglés, alemán, español, francés, portugués de Brasil, ruso, indonesio y japonés.
+> **Nueve idiomas y traducciones:**
 >
-> **Sobre las traducciones:** el programa y esta página se escriben primero en turco. Todos los demás idiomas son traducciones asistidas por IA. Si una frase suena mal o rara, avísanos: contact@yongasoft.com o [Issues](../../issues).
+> | Idioma | Texto |
+> |---|---|
+> | **Turco** | El original, no es una traducción |
+> | Inglés, alemán, español, francés, portugués de Brasil, ruso, indonesio, japonés | Traducción hecha por IA |
+>
+> Esto vale para el programa y para estas páginas. No puedo revisar yo mismo cada uno de esos idiomas; si una frase suena mal o rara, avísanos: contact@yongasoft.com o [Issues](../../issues).
 
 ---
 
@@ -258,6 +263,8 @@ Este programa construye un puente entre tu teléfono y tu ordenador. Antes de co
 ### Cómo se escribió este programa
 
 No soy desarrollador de software. La idea, el diseño y el funcionamiento del programa son míos; todo el código lo escribió Claude Code, una herramienta de IA. Mi trabajo fue decidir qué construir, investigar estándares de seguridad y pedir que se aplicaran, y probar el resultado.
+
+La historia completa, contada un poco menos en serio: [Cómo nació este programa](WHY.es.md).
 
 Lo que se hizo por la seguridad: cuando abres la aplicación desde el acceso directo de la pantalla de inicio, la conexión entre tu teléfono y tu ordenador está cifrada, un dispositivo conectado sin cifrado solo puede mirar, solo pueden conectarse los dispositivos que apruebes, los botones y las macros no tienen una línea de comandos libre, y el programa pasa por comprobaciones de seguridad automáticas.
 

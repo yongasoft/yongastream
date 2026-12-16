@@ -36,9 +36,14 @@
 
 > **Status: erste offene Beta.** Sie wurde noch kaum mit echten OBS-Setups, Handys und Konten getestet. Probier sie einmal aus, bevor du einen wichtigen Stream startest. **Wir warten auf dein Feedback:** [Issues](../../issues) oder contact@yongasoft.com. Vorerst **nur für Windows**.
 >
-> **Neun Sprachen:** Türkisch, Englisch, Deutsch, Spanisch, Französisch, brasilianisches Portugiesisch, Russisch, Indonesisch und Japanisch.
+> **Neun Sprachen und Übersetzungen:**
 >
-> **Zu den Übersetzungen:** Das Programm und diese Seite werden zuerst auf Türkisch geschrieben. Alle anderen Sprachen sind KI-gestützte Übersetzungen. Wenn ein Satz falsch oder seltsam klingt, sag uns bitte Bescheid: contact@yongasoft.com oder [Issues](../../issues).
+> | Sprache | Text |
+> |---|---|
+> | **Türkisch** | Das Original, keine Übersetzung |
+> | Englisch, Deutsch, Spanisch, Französisch, brasilianisches Portugiesisch, Russisch, Indonesisch, Japanisch | KI-Übersetzung |
+>
+> Das gilt für das Programm und für diese Seiten. Ich kann nicht jede dieser Sprachen selbst prüfen; wenn ein Satz falsch oder seltsam klingt, sag uns bitte Bescheid: contact@yongasoft.com oder [Issues](../../issues).
 
 ---
 
@@ -258,6 +263,8 @@ Dieses Programm baut eine Brücke zwischen deinem Handy und deinem Computer. Bev
 ### Wie dieses Programm geschrieben wurde
 
 Ich bin kein Softwareentwickler. Die Idee, das Design und die Funktionsweise des Programms stammen von mir; der gesamte Code wurde von Claude Code geschrieben, einem KI-Werkzeug. Meine Aufgabe war, zu entscheiden, was gebaut wird, Sicherheitsstandards zu recherchieren und ihre Umsetzung zu verlangen, und das Ergebnis zu testen.
+
+Die ganze Geschichte, etwas weniger ernst erzählt: [Wie dieses Programm entstanden ist](WHY.de.md).
 
 Was für die Sicherheit getan wurde: Wenn du die App über die Verknüpfung auf dem Startbildschirm öffnest, ist die Verbindung zwischen deinem Handy und deinem Computer verschlüsselt, ein unverschlüsselt verbundenes Gerät kann nur zusehen, nur Geräte, die du bestätigst, können sich verbinden, Buttons und Makros haben keine freie Kommandozeile, und das Programm durchläuft automatisierte Sicherheitsprüfungen.
 

@@ -36,9 +36,14 @@
 
 > **Durum: ilk açık beta.** Gerçek OBS kurulumlarında, telefonlarda ve hesaplarda az denendi. Önemli bir yayından önce bir kez dene. **Geri bildirimini bekliyoruz:** [Issues](../../issues) ya da contact@yongasoft.com. Şimdilik **sadece Windows**.
 >
-> **Dokuz dil:** Türkçe, İngilizce, Almanca, İspanyolca, Fransızca, Brezilya Portekizcesi, Rusça, Endonezce ve Japonca.
+> **Dokuz dil ve çeviriler:**
 >
-> **Çeviri hakkında:** program ve bu sayfa önce Türkçe yazılır. Öbür bütün diller yapay zekâ desteğiyle çevrilir. Yanlış ya da tuhaf bir cümle görürsen haber ver: contact@yongasoft.com ya da [Issues](../../issues).
+> | Dil | Metin |
+> |---|---|
+> | **Türkçe** | Asıl metin, çeviri değil |
+> | İngilizce, Almanca, İspanyolca, Fransızca, Brezilya Portekizcesi, Rusça, Endonezce, Japonca | Yapay zekâ çevirisi |
+>
+> Bu, hem program hem bu sayfalar için geçerlidir. O dilleri kendim tek tek kontrol edemiyorum; yanlış ya da tuhaf bir cümle görürsen haber ver: contact@yongasoft.com ya da [Issues](../../issues).
 
 ---
 
@@ -258,6 +263,8 @@ Bu program telefonunla bilgisayarın arasında bir köprü kurar. Böyle bir pro
 ### Bu program nasıl yazıldı
 
 Ben yazılımcı değilim. Programın fikri, tasarımı ve nasıl çalışacağı bana ait; kodun tamamını ise bir yapay zekâ aracı olan Claude Code yazdı. Benim işim neyin yapılacağına karar vermek, güvenlik standartlarını araştırıp uygulanmasını istemek ve sonucu denemekti.
+
+Hikâyenin tamamı, biraz daha az ciddi hâliyle: [Bu program nasıl ortaya çıktı](WHY.tr.md).
 
 Güvenlik için yapılanlar: uygulamayı ana ekrandaki kısayoldan açınca telefonla bilgisayar arasındaki bağlantı şifrelidir, şifresiz bağlanan cihaz sadece bakabilir, yalnızca senin onayladığın cihazlar bağlanır, düğme ve makrolarda serbest komut satırı yoktur ve program otomatik güvenlik denetiminden geçer.
 

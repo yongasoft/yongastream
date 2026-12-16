@@ -36,9 +36,14 @@
 
 > **Status: beta terbuka pertama.** Program ini baru sedikit diuji dengan setup OBS, ponsel, dan akun yang sebenarnya. Cobalah sekali sebelum siaran penting. **Kami menunggu masukan Anda:** [Issues](../../issues) atau contact@yongasoft.com. Untuk sekarang **hanya Windows**.
 >
-> **Sembilan bahasa:** Turki, Inggris, Jerman, Spanyol, Prancis, Portugis Brasil, Rusia, Indonesia, dan Jepang.
+> **Sembilan bahasa dan terjemahan:**
 >
-> **Tentang terjemahan:** program dan halaman ini ditulis dalam bahasa Turki terlebih dahulu. Semua bahasa lain adalah terjemahan yang dibantu AI. Kalau ada kalimat yang terasa salah atau aneh, tolong beri tahu kami: contact@yongasoft.com atau [Issues](../../issues).
+> | Bahasa | Teks |
+> |---|---|
+> | **Turki** | Teks asli, bukan terjemahan |
+> | Inggris, Jerman, Spanyol, Prancis, Portugis Brasil, Rusia, Indonesia, Jepang | Terjemahan AI |
+>
+> Ini berlaku untuk program dan halaman-halaman ini. Saya tidak bisa memeriksa sendiri setiap bahasa itu; kalau ada kalimat yang terasa salah atau aneh, tolong beri tahu kami: contact@yongasoft.com atau [Issues](../../issues).
 
 ---
 
@@ -258,6 +263,8 @@ Program ini membangun jembatan antara ponsel dan komputer Anda. Sebelum memperca
 ### Bagaimana program ini ditulis
 
 Saya bukan pengembang perangkat lunak. Ide, desain, dan cara kerja program ini berasal dari saya; seluruh kodenya ditulis oleh Claude Code, sebuah alat AI. Tugas saya adalah memutuskan apa yang dibuat, meneliti standar keamanan dan meminta agar standar itu diterapkan, serta menguji hasilnya.
+
+Cerita lengkapnya, dengan nada yang sedikit lebih santai: [Bagaimana program ini lahir](WHY.id.md).
 
 Yang dilakukan untuk keamanan: saat Anda membuka aplikasi dari pintasan di layar utama, koneksi antara ponsel dan komputer Anda terenkripsi, perangkat yang terhubung tanpa enkripsi hanya bisa melihat, hanya perangkat yang Anda setujui yang bisa terhubung, tombol dan makro tidak punya baris perintah bebas, dan program melewati pemeriksaan keamanan otomatis.
 
