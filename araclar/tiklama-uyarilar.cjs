@@ -235,7 +235,53 @@ async function kr2(k) {
   return !r ? "ölçülemedi" : r.hata.length ? r.hata.join(" | ") : true;
 }
 
+// KR-3 (16.12): OBS sayfası (window.obsstudio var) obsSourceActiveChanged olayını hiç almadıysa ses çalmadan önce programa "yayında mıyım"
+// diye sorar; cevap "yayında" ise çalar, "değil" ya da bilinmiyorsa susar. Olay gelirse sormadan onun dediği olur. Mola ekranının zili de böyle.
+async function kr3(k) {
+  const r = await k.js(`(async function () { var u = function (ms) { return new Promise(function (c) { setTimeout(c, ms); }); }; var hata = [];
+    async function sayfa(adres) {
+      var f = document.createElement("iframe"); f.style.cssText = "position:fixed;left:-3000px;top:0;width:640px;height:360px"; f.src = adres; document.body.appendChild(f);
+      for (var i = 0; i < 40 && !(f.contentWindow && f.contentWindow.yongaBildir); i++) await u(100);
+      var w = f.contentWindow, asil = w.yongaBildir, d = { f: f, w: w, ses: 0, soru: [] };
+      w.obsstudio = {}; w.AudioContext = function () { d.ses++; throw new Error("deneme"); }; w.webkitAudioContext = w.AudioContext;
+      w.yongaBildir = function (m) { if (m.tip === "yayindaMi") d.soru.push(m.yol); else asil(m); };
+      return d;
+    }
+    var olay = function (d, a) { d.w.dispatchEvent(new d.w.CustomEvent("obsSourceActiveChanged", { detail: { active: a } })); };
+    var d = await sayfa("mevcut/uyari.html?ekran=uyari&uyari=uyarilar");
+    d.w.yongaZil({ tur: "ikiTon" }); await u(50);
+    if (d.ses) hata.push("durum bilinmiyorken cevap gelmeden çaldı");
+    if (d.soru.length !== 1 || d.soru[0] !== "/mevcut/uyari.html?ekran=uyari&uyari=uyarilar") hata.push("programa sorulmadı: " + JSON.stringify(d.soru));
+    d.w.yayindaCevap(null); if (d.ses) hata.push("bilinmiyor cevabında çaldı");
+    d.w.yongaZil({ tur: "ikiTon" }); d.w.yayindaCevap(true); if (d.ses !== 1) hata.push("yayında cevabında çalmadı: " + d.ses);
+    olay(d, false); d.w.yongaZil({ tur: "ikiTon" }); if (d.ses !== 1) hata.push("yayından çıkınca çaldı");
+    olay(d, true); d.w.yongaZil({ tur: "ikiTon" }); if (d.ses !== 2) hata.push("yayına girince çalmadı");
+    if (d.soru.length !== 2) hata.push("durum bilinirken de soruldu: " + d.soru.length);
+    d.f.remove();
+    d = await sayfa("mevcut/uyari.html?ekran=uyari&uyari=uyarilar");
+    d.w.yongaZil({ tur: "ikiTon" }); d.w.yayindaCevap(false); if (d.ses) hata.push("arka plandaki ekran çaldı");
+    d.f.remove();
+    // Gerçek yol: sayfa → sunucu → cevap (kopya ortamın sahte OBS'inde böyle bir kaynak yok: cevap gelir, "bilinmiyor", ses yok)
+    var f = document.createElement("iframe"); f.style.cssText = "position:fixed;left:-3000px;top:0;width:640px;height:360px"; f.src = "mevcut/uyari.html?ekran=uyari&uyari=uyarilar"; document.body.appendChild(f);
+    for (var i = 0; i < 40 && !(f.contentWindow && f.contentWindow.yongaBildir); i++) await u(100);
+    await u(800); var w = f.contentWindow, cevap = [], es = w.yayindaCevap, ses = 0; w.obsstudio = {}; w.AudioContext = function () { ses++; throw new Error("deneme"); };
+    w.yayindaCevap = function (a) { cevap.push(a); es(a); };
+    w.yongaZil({ tur: "ikiTon" }); for (var j = 0; j < 30 && !cevap.length; j++) await u(100);
+    if (cevap.length !== 1 || cevap[0] !== null) hata.push("sunucudan beklenen cevap gelmedi: " + JSON.stringify(cevap));
+    if (ses) hata.push("OBS'te olmayan kaynak çaldı");
+    f.remove();
+    // Mola ekranının zili
+    d = await sayfa("mevcut/mola_ekrani.html?ekran=mola");
+    d.w.tip = "mola"; d.w.calindi = false; d.w.ayar("mola").ses = true; d.w.bitis = Date.now() - 1000; clearTimeout(d.w.zamanlayici); d.w.tik(); await u(50);
+    if (d.w.calindi === true) { if (d.soru.length !== 1) hata.push("mola zili sormadı: " + d.soru.length); d.w.yayindaCevap(true); if (d.ses !== 1) hata.push("mola zili çalmadı: " + d.ses); }
+    else hata.push("mola süresi bitti ama zil denenmedi");
+    d.f.remove();
+    return { hata: hata }; })()`, 40000);
+  return !r ? "ölçülemedi" : r.hata.length ? r.hata.join(" | ") : true;
+}
+
 module.exports = { senaryolar: [
+  { ad: "KR-3 Ekran sesi: açık sahneye eklenen ekran da çalar, arka plandaki susar (bilgisayar)", cihaz: "bilgisayar", birKez: true, genislikler: [1366], calis: kr3 },
   { ad: "KR-2 Uyarılar: yayında gizlenecek kelimeler yazılır, OBS sayfasında yıldızlanır, varsayılana dönünce kalır (bilgisayar)", cihaz: "bilgisayar", birKez: true, genislikler: [1366], calis: kr2 },
   { ad: "PB-4b Uyarılar: kart, Dene, OBS sayfasında sırayla, düzenle / kaydet / varsayılana dön (bilgisayar)", cihaz: "bilgisayar", birKez: true, genislikler: [1366], calis: pb4b },
   { ad: "PB-4bt Uyarılar: telefonda durum, düğme yok, sığar", cihaz: "telefon", birKez: true, calis: pb4bt },

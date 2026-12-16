@@ -14,6 +14,7 @@ window.yongaCanli = function (ozellik) {
       // Sayfa yüklendikten sonra program güncellendiyse (yeni görünüm/kod) sayfa kendini yeniler
       if (m.tip === "ayarlar" && m.ekranKod && m.ekranKod > yuklenme + 2000) { location.reload(); return; }
       if (m.tip === "ayarlar" && m.V && m.V.ekranlar && ozellik.ayarlar) ozellik.ayarlar(m.V.ekranlar);
+      if (m.tip === "ekranKomut" && m.tur === "yayinda") { yayindaCevap((m.veri || {}).aktif); return; }
       if (m.tip === "ekranKomut" && ozellik.komut) ozellik.komut(m.tur, m.veri || {});
     };
     // Sunucu kapanırsa birkaç saniyede bir yeniden dener; ekran son haliyle durmaya devam eder
@@ -27,14 +28,28 @@ window.yongaCanli = function (ozellik) {
 
 // Bu ekran OBS'te yayında mı (I9): OBS tarayıcı kaynağının resmi olayı obsSourceActiveChanged. null = henüz bilinmiyor.
 // Ekran sesleri sadece kaynak yayındayken çalar; OBS dışında (tarayıcı önizlemesi, window.obsstudio yok) her zaman çalar.
-// OBS'te olay gelene kadar ses çalmaz: arka planda açık tutulan ekranın sesi Masaüstü Ses ile yayına gitmesin.
+// OBS olayı sadece durum DEĞİŞİNCE verir: açık sahneye eklenen ya da yenilenen sayfa bilemez. O zaman ses çalınacağı an programa sorulur
+// (sunucu/ekran-yayinda.js). "Yayında" cevabı gelmezse ses çalmaz: arka planda açık tutulan ekranın sesi Masaüstü Ses ile yayına gitmesin.
 window.yongaYayin = null;
 window.addEventListener("obsSourceActiveChanged", function (e) { window.yongaYayin = !!(e && e.detail && e.detail.active); });
 window.yongaSesCalabilir = function () { return !window.obsstudio || window.yongaYayin === true; };
+var yayindaBekleyen = null; // { cal, zaman }: cevabı beklenen ses; en çok 3 sn (geç gelen ses çalınmaz)
+function yayindaCevap(aktif) {
+  if (window.yongaYayin === null && typeof aktif === "boolean") window.yongaYayin = aktif;
+  var b = yayindaBekleyen; yayindaBekleyen = null;
+  if (b && Date.now() - b.zaman < 3000 && window.yongaSesCalabilir()) b.cal();
+}
+// Sesi sadece ekran yayındaysa çalar; durum bilinmiyorsa önce sorar
+window.yongaSesIcin = function (cal) {
+  if (window.yongaSesCalabilir()) return cal();
+  if (window.yongaYayin !== null || !window.yongaBildir) return;
+  yayindaBekleyen = { cal: cal, zaman: Date.now() };
+  window.yongaBildir({ tip: "yayindaMi", yol: location.pathname + location.search });
+};
 
 // Zil sesleri (yongastream'deki "Sesi dene" ile aynı)
-window.yongaZil = function (z) {
-  if (!window.yongaSesCalabilir()) return;
+window.yongaZil = function (z) { window.yongaSesIcin(function () { zilCal(z); }); };
+function zilCal(z) {
   z = z || { tur: "ikiTon" };
   if (z.tur === "ozel") { if (z.veri) try { new Audio(z.veri).play().catch(function () {}); } catch (e) {} return; }
   try {
@@ -50,4 +65,4 @@ window.yongaZil = function (z) {
       o.connect(g).connect(ctx.destination); o.start(ctx.currentTime + n[1]); o.stop(ctx.currentTime + n[1] + uzun + 0.05);
     });
   } catch (e) {}
-};
+}

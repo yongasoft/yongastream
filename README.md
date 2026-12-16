@@ -122,7 +122,7 @@ I do not accept code changes from outside. The reason is security: I do not want
 
 ### How we checked
 
-- **Security audit:** automated checks run against a copy of the program (is weak encryption refused, can an unpaired device get in, can a device without permission change settings, are passwords readable on disk). Last run (16.12.2026): 488 passed, 1 failed, 2 skipped. The failed check is not a security hole: it is about the "program could not start" warning window staying on top; it fails now and then in the test and the cause is not found yet.
+- **Security audit:** automated checks run against a copy of the program (is weak encryption refused, can an unpaired device get in, can a device without permission change settings, are passwords readable on disk). Last run (16.12.2026): 489 passed, 0 failed, 2 skipped. One check that is not about security (the "program could not start" warning window staying on top) fails now and then; it failed in the run before this one, and the cause is not found yet.
 - **Attack test:** scenarios that act like someone with bad intentions (guessing the code, pretending to be another device, raising its own permissions). Last run (16.12.2026): 58 scenarios, all 901 checks passed, 0 failed.
 - **Separate review:** changes that touch security are read again by a separate AI session that did not write them, looking for holes.
 - These tools are published with the code; you can run them on your own computer and see the same result (`npm run guvenlik-denetim`, `npm run saldiri-denemesi`).

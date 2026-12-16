@@ -191,7 +191,7 @@ export function baglantiKur({ obs, P }) {
         catch (h) { return parcaHatasi("baglanti", h); }
       }
       if (ws.rol === "ekran") {
-        // Ekran sayfaları komut ya da ayar gönderemez; sadece kendi sayacının kalan süresini bildirir
+        // Ekran sayfaları komut ya da ayar gönderemez; sadece kendi sayacının kalan süresini bildirir ve yayında mı diye sorar
         parcadaCalistir(P.ekranlar, "ekranlar", (e) => e.ekranMesaji(ws, m));
         return;
       }

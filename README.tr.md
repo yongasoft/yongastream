@@ -122,7 +122,7 @@ Dışarıdan kod değişikliği kabul etmiyorum. Nedeni güvenlik: koda kimin ne
 
 ### Nasıl denetledik
 
-- **Güvenlik denetimi:** programın bir kopyasına uygulanan otomatik kontroller (zayıf şifreleme reddediliyor mu, eşleşmemiş cihaz girebiliyor mu, yetkisiz cihaz ayar değiştirebiliyor mu, şifreler diskte okunur hâlde mi). Son ölçüm (16.12.2026): 488 geçti, 1 kaldı, 2 atlandı. Kalan madde bir güvenlik açığı değil: "program açılamadı" uyarı penceresinin her zaman üstte durması; denemede ara sıra kalıyor, nedeni henüz bulunamadı.
+- **Güvenlik denetimi:** programın bir kopyasına uygulanan otomatik kontroller (zayıf şifreleme reddediliyor mu, eşleşmemiş cihaz girebiliyor mu, yetkisiz cihaz ayar değiştirebiliyor mu, şifreler diskte okunur hâlde mi). Son ölçüm (16.12.2026): 489 geçti, 0 kaldı, 2 atlandı. Güvenlikle ilgili olmayan bir madde ("program açılamadı" uyarı penceresinin her zaman üstte durması) denemede ara sıra kalıyor; bir önceki ölçümde kalmıştı, nedeni henüz bulunamadı.
 - **Saldırı denemesi:** kötü niyetli biri gibi davranan senaryolar (kod tahmini, başka cihazın kimliğine bürünme, yetki yükseltme). Son ölçüm (16.12.2026): 58 senaryo, 901 denemenin hepsi geçti, 0 kaldı.
 - **Ayrı inceleme:** güvenliğe dokunan değişiklikler, onları yazmayan ayrı bir yapay zekâ oturumunda yeniden okunup açık aranır.
 - Bu araçlar kodla birlikte yayınlanır; kendi bilgisayarında çalıştırıp aynı sonucu görebilirsin (`npm run guvenlik-denetim`, `npm run saldiri-denemesi`).

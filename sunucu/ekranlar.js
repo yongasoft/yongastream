@@ -5,6 +5,7 @@ import { ayar, ortakAl } from "./ayarlar.js";
 import { wss, gonder, yayinla, ekranlaraGonder, ortakYayinla } from "./yayin.js";
 import { korumali } from "./parca.js";
 import { kurguKur } from "./kurgu.js";
+import { ekranYayindaKur } from "./ekran-yayinda.js";
 
 import { dilHatasi, hataYazisi } from "./dil.js";
 export function ekranlarKur({ obs, P }) {
@@ -85,7 +86,12 @@ export function ekranlarKur({ obs, P }) {
   }
 
   // OBS'teki ekran sayfasından gelen mesaj (sadece sayaç bildirimi kabul edilir)
+  const yayindaSor = ekranYayindaKur({ obs });
   function ekranMesaji(ws, m) {
+    if (m.tip === "yayindaMi") { // ses çalmadan önce (ekran-yayinda.js)
+      yayindaSor(ws, m.yol).then((aktif) => { if (aktif !== undefined) gonder(ws, { tip: "ekranKomut", tur: "yayinda", veri: { aktif } }); });
+      return;
+    }
     if (m.tip === "sayac") {
       const kalan = Number(m.kalan);
       if (m.sayacli === false || !Number.isFinite(kalan)) sayaclar.delete(ws);

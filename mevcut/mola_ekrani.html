@@ -222,8 +222,8 @@
     if (kalan === 0) {
       $("sayac").classList.add("bitti");
       $("altYazi").textContent = tip === "basliyor" ? Y("m.mola.basliyoruz", "başlıyoruz") : Y("m.mola.geliyorum", "geliyorum, geliyorum"); // dil-tr (yedek)
-      // Zil sadece ekran yayındayken çalar: OBS ekranı arka planda açık tutar, sesi Masaüstü Ses ile yayına gidebilir (canli.js yongaSesCalabilir)
-      if (!calindi && ayar(tip).ses && (window.yongaSesCalabilir ? yongaSesCalabilir() : yayinda !== false)) { calindi = true; zil(); }
+      // Zil sadece ekran yayındayken çalar: OBS ekranı arka planda açık tutar, sesi Masaüstü Ses ile yayına gidebilir (canli.js yongaSesIcin)
+      if (!calindi && ayar(tip).ses && yayinda !== false) { calindi = true; if (window.yongaSesIcin) yongaSesIcin(zil); else zil(); }
       return;
     }
     zamanlayici = setTimeout(tik, 250);
