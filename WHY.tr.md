@@ -12,7 +12,10 @@
 
 # Bu program nasıl ortaya çıktı
 
-> Bu yazının aslı Türkçedir ve benim anlatımımdır. Öbür bütün diller, İngilizce dahil, **yapay zekâ çevirisidir**; espriler o dile göre yeniden kuruldu, birebir aynı değildir.
+| Dil | Çeviri |
+|---|---|
+| **Türkçe** | Asıl dil |
+| Diğerleri | Yapay zekâ çevirisi |
 
 **Selamlar, ailenizin vibe coder'ı geldi.**
 

@@ -12,7 +12,10 @@
 
 # How this program came to be
 
-> **This is an AI translation**, like every language here except Turkish. The original is in Turkish, in my own telling. The jokes were rebuilt for each language, so they are not word for word.
+| Language | Translation |
+|---|---|
+| **Turkish** | Original language |
+| All others | AI translation |
 
 **Hi, I'm the vibe coder your developer friends warned you about.**
 

@@ -12,7 +12,10 @@
 
 # Wie dieses Programm entstanden ist
 
-> **Das hier ist eine KI-Übersetzung**, wie jede Sprache außer Türkisch. Das Original ist türkisch und stammt aus meiner eigenen Erzählung. Die Witze wurden für jede Sprache neu gebaut, sie stimmen also nicht Wort für Wort überein.
+| Sprache | Übersetzung |
+|---|---|
+| **Türkisch** | Originalsprache |
+| Alle anderen | KI-Übersetzung |
 
 **Hallo, ich bin der Vibe Coder, vor dem dich dein Informatiklehrer gewarnt hat.**
 

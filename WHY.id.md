@@ -12,7 +12,10 @@
 
 # Bagaimana program ini lahir
 
-> **Ini terjemahan buatan AI**, seperti semua bahasa di sini kecuali bahasa Turki. Aslinya berbahasa Turki, saya ceritakan sendiri. Leluconnya dibuat ulang untuk tiap bahasa, jadi tidak sama kata demi kata.
+| Bahasa | Terjemahan |
+|---|---|
+| **Turki** | Bahasa asli |
+| Lainnya | Terjemahan AI |
 
 **Permisi, vibe coder mau numpang lewat.**
 

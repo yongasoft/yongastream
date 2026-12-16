@@ -12,7 +12,10 @@
 
 # Comment ce programme est né
 
-> **Ceci est une traduction faite par IA**, comme toutes les langues sauf le turc. L’original est en turc, raconté par moi. Les blagues ont été refaites pour chaque langue, elles ne correspondent donc pas mot pour mot.
+| Langue | Traduction |
+|---|---|
+| **Turc** | Langue d’origine |
+| Toutes les autres | Traduction par IA |
 
 **Bonjour, c’est le vibe codeur. Restez assis, ça va bien se passer.**
 

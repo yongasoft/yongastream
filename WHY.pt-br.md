@@ -12,7 +12,10 @@
 
 # Como este programa nasceu
 
-> **Esta é uma tradução feita por IA**, como todos os idiomas menos o turco. O original é em turco, contado por mim. As piadas foram refeitas para cada idioma, então não são iguais palavra por palavra.
+| Idioma | Tradução |
+|---|---|
+| **Turco** | Idioma original |
+| Os demais | Tradução por IA |
 
 **Oi, chegou o vibe coder da família. Pode guardar a melhor cadeira.**
 

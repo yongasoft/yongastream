@@ -35,15 +35,11 @@
 - **Cualquiera puede leer el código.** Tú (o alguien de confianza) puede comprobar qué hace. La licencia está más abajo.
 
 > **Estado: primera beta abierta.** Se ha probado poco con configuraciones reales de OBS, teléfonos y cuentas. Pruébalo una vez antes de un directo importante. **Esperamos tus comentarios:** [Issues](../../issues) o contact@yongasoft.com. **Solo Windows** por ahora.
->
-> **Nueve idiomas y traducciones:**
->
-> | Idioma | Texto |
-> |---|---|
-> | **Turco** | El original, no es una traducción |
-> | Inglés, alemán, español, francés, portugués de Brasil, ruso, indonesio, japonés | Traducción hecha por IA |
->
-> Esto vale para el programa y para estas páginas. No puedo revisar yo mismo cada uno de esos idiomas; si una frase suena mal o rara, avísanos: contact@yongasoft.com o [Issues](../../issues).
+
+| Idioma | Traducción |
+|---|---|
+| **Turco** | Idioma original |
+| Los demás | Traducción por IA |
 
 ---
 

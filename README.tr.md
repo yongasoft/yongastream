@@ -35,15 +35,11 @@
 - **Kodu herkes okuyabilir.** Ne yaptığını kendin ya da güvendiğin biri kontrol edebilir (lisans: aşağıda).
 
 > **Durum: ilk açık beta.** Gerçek OBS kurulumlarında, telefonlarda ve hesaplarda az denendi. Önemli bir yayından önce bir kez dene. **Geri bildirimini bekliyoruz:** [Issues](../../issues) ya da contact@yongasoft.com. Şimdilik **sadece Windows**.
->
-> **Dokuz dil ve çeviriler:**
->
-> | Dil | Metin |
-> |---|---|
-> | **Türkçe** | Asıl metin, çeviri değil |
-> | İngilizce, Almanca, İspanyolca, Fransızca, Brezilya Portekizcesi, Rusça, Endonezce, Japonca | Yapay zekâ çevirisi |
->
-> Bu, hem program hem bu sayfalar için geçerlidir. O dilleri kendim tek tek kontrol edemiyorum; yanlış ya da tuhaf bir cümle görürsen haber ver: contact@yongasoft.com ya da [Issues](../../issues).
+
+| Dil | Çeviri |
+|---|---|
+| **Türkçe** | Asıl dil |
+| Diğerleri | Yapay zekâ çevirisi |
 
 ---
 

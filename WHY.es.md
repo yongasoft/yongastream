@@ -12,7 +12,10 @@
 
 # Cómo nació este programa
 
-> **Esto es una traducción hecha por IA**, como todos los idiomas menos el turco. El original está en turco y lo cuento yo. Los chistes se rehicieron para cada idioma, así que no coinciden palabra por palabra.
+| Idioma | Traducción |
+|---|---|
+| **Turco** | Idioma original |
+| Los demás | Traducción por IA |
 
 **Hola, soy el vibe coder, ese cuñado que dice "eso te lo hago yo en una tarde".**
 

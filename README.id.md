@@ -35,15 +35,11 @@
 - **Siapa pun bisa membaca kodenya.** Anda (atau orang yang Anda percaya) bisa memeriksa apa yang dilakukannya. Lisensi ada di bawah.
 
 > **Status: beta terbuka pertama.** Program ini baru sedikit diuji dengan setup OBS, ponsel, dan akun yang sebenarnya. Cobalah sekali sebelum siaran penting. **Kami menunggu masukan Anda:** [Issues](../../issues) atau contact@yongasoft.com. Untuk sekarang **hanya Windows**.
->
-> **Sembilan bahasa dan terjemahan:**
->
-> | Bahasa | Teks |
-> |---|---|
-> | **Turki** | Teks asli, bukan terjemahan |
-> | Inggris, Jerman, Spanyol, Prancis, Portugis Brasil, Rusia, Indonesia, Jepang | Terjemahan AI |
->
-> Ini berlaku untuk program dan halaman-halaman ini. Saya tidak bisa memeriksa sendiri setiap bahasa itu; kalau ada kalimat yang terasa salah atau aneh, tolong beri tahu kami: contact@yongasoft.com atau [Issues](../../issues).
+
+| Bahasa | Terjemahan |
+|---|---|
+| **Turki** | Bahasa asli |
+| Lainnya | Terjemahan AI |
 
 ---
 
