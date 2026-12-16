@@ -173,7 +173,7 @@ This is the program's main menu on the phone. **To open it, tap the middle of th
 - **(2) Recent panels:** shows your panels as small pictures (see 4).
 - **(3) Sections:**
   - **Macro:** your macro buttons
-  - **Screens:** the windows and monitors of your PC
+  - **Screens:** the starting-soon and break screens you show on stream
   - **OBS:** your scenes and what is in them
   - **Mixer:** volume levels
   - **Settings:** settings of the program and of this phone

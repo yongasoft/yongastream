@@ -173,7 +173,7 @@ C’est le menu principal du programme sur le téléphone. **Pour l’ouvrir, to
 - **(2) Panneaux récents :** montre vos panneaux en petites images (voir 4).
 - **(3) Sections :**
   - **Macro :** vos boutons de macro
-  - **Écrans :** les fenêtres et les écrans de votre PC
+  - **Écrans :** les écrans de début et de pause que vous montrez pendant le stream
   - **OBS :** vos scènes et ce qu’elles contiennent
   - **Mixeur :** les niveaux de volume
   - **Paramètres :** les réglages du programme et de ce téléphone

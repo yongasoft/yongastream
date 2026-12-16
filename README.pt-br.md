@@ -173,7 +173,7 @@ Você também pode trocar de painel sem tocar na barra, deslizando a tela para a
 - **(2) Painéis recentes:** mostra seus painéis como imagens pequenas (veja o 4).
 - **(3) Seções:**
   - **Macro:** seus botões de macro
-  - **Telas:** as janelas e os monitores do seu PC
+  - **Telas:** as telas de início e de pausa que você mostra na transmissão
   - **OBS:** suas cenas e o que há nelas
   - **Mixer:** os níveis de volume
   - **Configurações:** configurações do programa e deste celular

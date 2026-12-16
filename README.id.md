@@ -173,7 +173,7 @@ Ini adalah menu utama program di ponsel. **Untuk membukanya, ketuk bagian tengah
 - **(2) Panel terakhir:** menampilkan panel Anda sebagai gambar kecil (lihat 4).
 - **(3) Bagian:**
   - **Makro:** tombol-tombol makro Anda
-  - **Layar:** jendela dan monitor di PC Anda
+  - **Layar:** layar mulai dan jeda yang Anda tampilkan di siaran
   - **OBS:** adegan-adegan Anda dan isinya
   - **Mixer:** tingkat volume
   - **Pengaturan:** pengaturan program dan ponsel ini

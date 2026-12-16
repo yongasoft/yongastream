@@ -173,7 +173,7 @@ Este es el menú principal del programa en el teléfono. **Para abrirlo, toca un
 - **(2) Paneles recientes:** muestra tus paneles como imágenes pequeñas (mira el punto 4).
 - **(3) Secciones:**
   - **Macro:** tus botones de macros
-  - **Pantallas:** las ventanas y los monitores de tu PC
+  - **Pantallas:** las pantallas de inicio y de pausa que muestras en el directo
   - **OBS:** tus escenas y lo que hay en ellas
   - **Mezclador:** niveles de volumen
   - **Ajustes:** ajustes del programa y de este teléfono

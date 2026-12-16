@@ -173,7 +173,7 @@ Das ist das Hauptmenü des Programms auf dem Handy. **Zum Öffnen tippst du einm
 - **(2) Letzte Panels:** zeigt deine Panels als kleine Bilder (siehe 4).
 - **(3) Bereiche:**
   - **Makro:** deine Makro-Buttons
-  - **Bildschirme:** die Fenster und Monitore deines PCs
+  - **Bildschirme:** die Start- und Pausenbildschirme, die du im Stream zeigst
   - **OBS:** deine Szenen und was darin ist
   - **Mixer:** Lautstärken
   - **Einstellungen:** Einstellungen des Programms und dieses Handys

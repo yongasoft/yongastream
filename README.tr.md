@@ -173,7 +173,7 @@ Programın telefondaki ana menüsüdür. **Açmak için çubuğun ortasına bir 
 - **(2) Son paneller:** panellerini küçük resimleriyle gösterir (4. madde).
 - **(3) Bölümler:**
   - **Makro:** makro düğmelerin
-  - **Ekranlar:** bilgisayarındaki pencereler ve monitörler
+  - **Ekranlar:** yayında gösterdiğin başlıyor, mola ve ara ekranları
   - **OBS:** sahnelerin ve içindekiler
   - **Mikser:** ses seviyeleri
   - **Ayarlar:** programın ve bu telefonun ayarları
