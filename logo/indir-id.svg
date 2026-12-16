@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 72" width="320" height="72" role="img" aria-label="Unduh">
+  <!-- Tanıtım sayfası indirme düğmesi (karar 11.12). Renkler yongastream logosundan: yeşil #22E06B, koyu #0b0e0f. -->
+  <rect width="320" height="72" rx="18" fill="#22E06B"/>
+  <path d="M44 20 v22 M33 33 l11 11 l11 -11 M30 52 h28" fill="none" stroke="#0b0e0f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="186" y="34" font-size="24" fill="#0b0e0f" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" text-anchor="middle">Unduh</text>
+  <text x="186" y="56" font-size="14" fill="#0b0e0f" font-family="Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">Windows 10 / 11 · beta</text>
+</svg>

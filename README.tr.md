@@ -1,6 +1,13 @@
 <p align="center">
-  <a href="README.md"><img src="logo/dugme-en.svg" alt="English" height="32"></a>
-  <a href="README.tr.md"><img src="logo/dugme-tr-secili.svg" alt="Türkçe" height="32"></a>
+  <a href="README.md"><img src="logo/dugme-en.svg" alt="English" height="28"></a>
+  <a href="README.tr.md"><img src="logo/dugme-tr-secili.svg" alt="Türkçe" height="28"></a>
+  <a href="README.de.md"><img src="logo/dugme-de.svg" alt="Deutsch" height="28"></a>
+  <a href="README.es.md"><img src="logo/dugme-es.svg" alt="Español" height="28"></a>
+  <a href="README.fr.md"><img src="logo/dugme-fr.svg" alt="Français" height="28"></a>
+  <a href="README.pt-br.md"><img src="logo/dugme-pt-br.svg" alt="Português" height="28"></a>
+  <a href="README.ru.md"><img src="logo/dugme-ru.svg" alt="Русский" height="28"></a>
+  <a href="README.id.md"><img src="logo/dugme-id.svg" alt="Indonesia" height="28"></a>
+  <a href="README.ja.md"><img src="logo/dugme-ja.svg" alt="日本語" height="28"></a>
 </p>
 
 <p align="center">
@@ -14,7 +21,7 @@
 **OBS şart değil.** OBS olmadan da düğmeler, makrolar, ses ve pencereler çalışır; OBS'i bağlayınca yayın özellikleri de açılır.
 
 <p align="center">
-  <a href="https://github.com/yongasoft/yongastream/releases/latest"><img src="logo/dugme-indir.svg" alt="Windows için indir" height="64"></a>
+  <a href="https://github.com/yongasoft/yongastream/releases/latest"><img src="logo/indir-tr.svg" alt="Windows için indir" height="64"></a>
 </p>
 
 <p align="center">
@@ -41,18 +48,172 @@
 - **Mola modu ve tam ekran kamera:** tek düğmeyle mola sahnesi + mikrofon kapalı; kamera yumuşak geçişle tam ekran.
 - **Yayın ekranları:** başlıyor, mola ve kısa ara ekranları (geri sayım, zil sesi), sosyal medya bandı. OBS'e tek tıkla eklenir, değişince OBS'te canlı güncellenir. Hazır tasarımla gelir; istersen kendi görselini koyarsın.
 - **Twitch hesabı (isteğe bağlı; YouTube hesabı yakında):** sohbet telefonunda ve bilgisayarında; takip, abonelik, bit ve baskınlar; izleyici sayısı; kendi yayınının önizlemesi. Program sadece okur, sohbetine hiçbir şey yazmaz. Gerçek hesapla denendi (13.12.2026), ama henüz az.
-- **Yayında uyarılar:** biri takip edince, abone olunca, bit gönderince ya da baskın yapınca görsel, ad ve sesle kısa bir ekran. İzleyicinin mesajındaki internet adresleri süzülür; gizlenecek kelimeleri sen eklersin.
-- **Sohbet komutları:** izleyici `!ad` yazar, senin seçtiğin makro çalışır; kimin ne sıklıkta kullanacağına sen karar verirsin.
+- **Yayında uyarılar:** biri takip edince, abone olunca, abonelik hediye edince, bit gönderince ya da baskın yapınca görsel, ad ve sesle kısa bir ekran. İzleyicinin mesajındaki internet adresleri süzülür; gizlenecek kelimeleri sen eklersin.
+- **Sohbet komutları (deneysel):** izleyici `!ad` yazar, senin seçtiğin makro çalışır; kimin ne sıklıkta kullanacağına sen karar verirsin. Gerçek yayında henüz az denendi; denersen bize yaz.
 - **Çoklu yayın (deneysel):** OBS'teki tek yayını yeniden sıkıştırmadan birden çok platforma gönderir. Her platformun aynı anda başka yerde yayın yapmakla ilgili kendi kuralları vardır; açmadan önce onlara bak.
 - Yayında **bilgi bantları, ilerleme çubukları, sayaçlar ve listeler**; telefondan yönetilir.
 - **Foto ve klip:** yayın anının fotoğrafını ve klibini tek düğmeyle alır.
+- **Kurgu işaretleri:** kayıt sürerken "burayı kes", "sesi düzelt" gibi işaretler koyarsın; kaydın yanına, kurgu programının da açabileceği bir dosya olarak yazılır (Premiere ve Final Cut).
+- **Ses efektleri:** alkış, zil, korna gibi sesleri düğmeyle çalar.
 - **Makrolar (Windows):** klavye kısayolu, çok adımlı makro, medya tuşları, program/dosya/klasör/site açma, hazır metin; bilgisayar sesi ve mikrofon, ses çıkışı değiştirme, program sesi; tekerlek ve kaydırıcılar; öne gelen programa göre kendiliğinden değişen düğmeler.
 - **Dokunmatik yüzey, klavye ve pencereler:** telefonu dokunmatik yüzey ya da klavye gibi kullan, açık programları gör ve öne getir.
 - **Otomasyonlar:** düğmeyle ya da bir olay olunca kendiliğinden, sırayla çalışan adım listesi.
-- **Telefondan OBS:** sahnenin içindekiler, kaynak ekleme ve ayarı, ses seviyesi, ses aygıtı, filtreler (düğmeye 1 saniye basılı tut).
+- **Telefondan OBS:** sahnenin içindekiler, kaynak ekleme ve ayarı, ses seviyesi, ses aygıtı, filtreler (düğmeye 1 saniye basılı tut). Hazır düzenle yeni sahne, OBS ve Voicemeeter ses mikseri.
 - **Göstergeler:** yayın sağlığı (bit hızı, düşen kare), bilgisayar (CPU, FPS, disk), saat, mola sayacı.
 - **Birden çok cihaz:** telefon, tablet ve bilgisayar aynı anda bağlanır, hepsi her an aynı şeyi görür. Her cihaza ayrı düzen ve ayrı sayfa verilebilir; cihaza rol verilir (yalnız tetikleyen, kilitli sayfa vb.).
 - **Paneller (bilgisayarda):** düğmeleri cihazın birebir ölçüsündeki çerçevede sürükle, büyüt, renk/simge/resim ver.
+
+## Hangi sayfa ne yapar
+
+Programın sol menüsünde **5 başlık ve 22 sayfa** vardır. Simgeler programdakilerle aynıdır.
+
+| Başlık | Altındaki sayfalar |
+|---|---|
+| <img src="logo/menu/canli.svg" alt="" width="28"> **Yayın** | 1. OBS · 2. Mikser · 3. Sohbet · 4. Ekranlar · 5. Göstergeler · 6. Platformlar · 7. Sohbet komutları |
+| <img src="logo/menu/birlestir.svg" alt="" width="28"> **İşlevler** | 1. Makrolar · 2. Programlar · 3. Ses efektleri · 4. Otomasyonlar |
+| <img src="logo/menu/kartlar.svg" alt="" width="28"> **Kütüphane** | 1. Kendi düğmelerim · 2. Kategoriler · 3. Düğme şablonları · 4. Hazır düğmeler |
+| <img src="logo/menu/tablet.svg" alt="" width="28"> **Paneller** | 1. Paneller · 2. Programa göre sayfa · 3. Cihazlar |
+| <img src="logo/menu/ayar.svg" alt="" width="28"> **Ayarlar** | 1. Genel · 2. Bağlantılar · 3. Rehber · 4. Hata ayıklama |
+
+### <img src="logo/menu/canli.svg" alt="" width="24"> Yayın
+
+Canlı yayınını burada yönetirsin.
+
+| | Sayfa | Burada ne yaparsın |
+|---|---|---|
+| <img src="logo/menu/katman.svg" alt="" width="28"> | **1. OBS** | Sahne değiştirir; kaynak ekler, gizler, sıralarsın. Hazır düzenle yeni sahne kurarsın. |
+| <img src="logo/menu/mikser.svg" alt="" width="28"> | **2. Mikser** | OBS'teki sesleri canlı görür, kısar, kapatırsın. Voicemeeter kuruluysa onu da yönetirsin. |
+| <img src="logo/menu/sohbet.svg" alt="" width="28"> | **3. Sohbet** | Yayınının sohbetini okursun. Twitch hesabın bağlıyken görünür. |
+| <img src="logo/menu/ekran.svg" alt="" width="28"> | **4. Ekranlar** | Başlıyor, mola ve kısa ara ekranlarını, sosyal bandı ve kayan yazıyı hazırlar, OBS'e gönderirsin. |
+| <img src="logo/menu/seviye.svg" alt="" width="28"> | **5. Göstergeler** | Yayında görünen sayaç, liste, bilgi bandı ve ilerleme çubuklarını kurarsın. |
+| <img src="logo/menu/site.svg" alt="" width="28"> | **6. Platformlar** | Twitch hesabını bağlar, takip ve abonelik uyarılarını ayarlar, Çoklu yayını açarsın. |
+| <img src="logo/menu/fotograf.svg" alt="" width="28"> | **7. Sohbet komutları** (deneysel) | İzleyici `!foto` gibi bir komut yazınca ne olacağını seçersin. |
+
+### <img src="logo/menu/birlestir.svg" alt="" width="24"> İşlevler
+
+Düğmelerine yaptıracağın işleri burada hazırlarsın.
+
+| | Sayfa | Burada ne yaparsın |
+|---|---|---|
+| <img src="logo/menu/birlestir.svg" alt="" width="28"> | **1. Makrolar** | Tuş, program açma, ses, metin gibi adımlardan bir iş kurarsın. Tekerlek ve kaydırıcılar da burada. |
+| <img src="logo/menu/program.svg" alt="" width="28"> | **2. Programlar** | Bir programı ekler, kısayollarını düğmeye çevirir, ona özel tekerlek kurarsın. |
+| <img src="logo/menu/nota.svg" alt="" width="28"> | **3. Ses efektleri** | Alkış, zil, korna gibi sesleri düğmeyle çalarsın. |
+| <img src="logo/menu/degnek.svg" alt="" width="28"> | **4. Otomasyonlar** | Birkaç işi sıraya dizersin; düğmeyle ya da bir olay olunca kendiliğinden çalışır. |
+
+### <img src="logo/menu/kartlar.svg" alt="" width="24"> Kütüphane
+
+Düğmelerini burada saklarsın.
+
+| | Sayfa | Burada ne yaparsın |
+|---|---|---|
+| <img src="logo/menu/yildiz.svg" alt="" width="28"> | **1. Kendi düğmelerim** | Hazırladığın düğmeyi saklar, başka panelde yeniden kullanırsın. |
+| <img src="logo/menu/klasor.svg" alt="" width="28"> | **2. Kategoriler** | Düğmelerini gruplara ayırırsın. |
+| <img src="logo/menu/kopyala.svg" alt="" width="28"> | **3. Düğme şablonları** | Beğendiğin düğme görünüşünü saklarsın. |
+| <img src="logo/menu/katman.svg" alt="" width="28"> | **4. Hazır düğmeler** | OBS'teki her şeyi tek basışla düğmeye çevirirsin. |
+
+### <img src="logo/menu/tablet.svg" alt="" width="24"> Paneller
+
+Telefonunda ne görüneceğine burada karar verirsin.
+
+| | Sayfa | Burada ne yaparsın |
+|---|---|---|
+| <img src="logo/menu/tablet.svg" alt="" width="28"> | **1. Paneller** | Düğmeleri telefonunun ölçüsündeki çerçeveye sürükleyip dizer, telefona gönderirsin. |
+| <img src="logo/menu/gecis.svg" alt="" width="28"> | **2. Programa göre sayfa** | Bilgisayarda öne gelen programa göre telefondaki sayfayı değiştirirsin. |
+| <img src="logo/menu/telefon.svg" alt="" width="28"> | **3. Cihazlar** | QR kodla telefon bağlar, yetkisini ve ne göreceğini seçersin. |
+
+### <img src="logo/menu/ayar.svg" alt="" width="24"> Ayarlar
+
+Programın kendi ayarları.
+
+| | Sayfa | Burada ne yaparsın |
+|---|---|---|
+| <img src="logo/menu/ayar.svg" alt="" width="28"> | **1. Genel** | OBS bağlantısı, görünüm, dil, yedek, sıfırlama, Test botu ve Sorun bildir. |
+| <img src="logo/menu/program.svg" alt="" width="28"> | **2. Bağlantılar** | Platform hesapları dışındaki hizmetlerin yeri; bu sürümde boş. |
+| <img src="logo/menu/rehber.svg" alt="" width="28"> | **3. Rehber** | Her özelliğin anlatımını ve adım adım gösterimini bulursun. |
+| <img src="logo/menu/bocek.svg" alt="" width="28"> | **4. Hata ayıklama** | Son komutları, hataları ve yayın performansını görürsün. |
+
+<img src="logo/menu/zil.svg" alt="" width="24"> Menünün en altındaki **zil**, bildirimleri ve yeni sürüm haberini gösterir.
+
+### Ne yapmaz
+
+- Sohbetine yazmaz, hesabından bir şey paylaşmaz; sadece okur.
+- Telefona uygulama kurdurmaz, üyelik istemez.
+- Verini bize göndermez.
+- Kendini güncellemez; yeni sürümü haber verir, sen kurarsın.
+- YouTube hesabına bu sürümde bağlanmaz (yakında).
+- Ev ağının dışından, internet üzerinden kullanılmaz.
+
+## Telefonda nasıl kullanılır
+
+Telefonda ekranın hepsi düğmelerine kalır, menü yer kaplamaz. Her yere **en alttaki ince çubuktan** gidersin.
+
+### 1. Alttaki ince çubuk
+
+<table><tr><td width="400"><img src="logo/ekran/tr-tel-cubuk.png" alt="Ekranın en altındaki çubuk, büyütülmüş" width="380"></td><td>
+
+Üç parçadır:
+
+- **(1) Sol:** dokun, **önceki panele** geçersin.
+- **(2) Orta:** dokun, **Panel merkezi** açılır.
+- **(3) Sağ:** dokun, **sonraki panele** geçersin.
+
+Sol ve sağ parçanın rengi, gideceğin panelin rengidir. Ortadaki küçük çizgi OBS'i gösterir: yeşilse bağlı, kırmızıysa bağlı değil.
+
+Çubuğa dokunmadan, ekranı parmağınla sağa sola kaydırarak da panel değiştirebilirsin.
+
+</td></tr></table>
+
+### 2. Panel merkezi
+
+Programın telefondaki ana menüsüdür. **Açmak için çubuğun ortasına bir kez dokun.**
+
+<table><tr><td width="290"><img src="logo/ekran/tr-tel-merkez.png" alt="Panel merkezi" width="270"></td><td>
+
+- **(1) Paneller:** bütün düğme sayfaların burada. Birine dokun, o açılır. Basılı tutup sürüklersen sıralarını değiştirirsin.
+- **(2) Son paneller:** panellerini küçük resimleriyle gösterir (4. madde).
+- **(3) Bölümler:**
+  - **Makro:** makro düğmelerin
+  - **Ekranlar:** bilgisayarındaki pencereler ve monitörler
+  - **OBS:** sahnelerin ve içindekiler
+  - **Mikser:** ses seviyeleri
+  - **Ayarlar:** programın ve bu telefonun ayarları
+  - **Sohbet:** yayın hesabın bağlıysa burada görünür
+- **(4) Yenile:** ekranda bir şey takılırsa sayfayı yeniden yükler.
+
+**Kapatmak için** aşağı çek, boş yere dokun ya da telefonun geri tuşuna bas. Bir bölümden düğmelerine dönmek için de geri tuşu yeter.
+
+</td></tr></table>
+
+### 3. Çok panelin varsa: basılı tut, kaydır
+
+<table><tr><td width="290"><img src="logo/ekran/tr-tel-cubuk-tut.png" alt="Çubuğun ortasına basılı tutup kaydırma" width="270"></td><td>
+
+1. Çubuğun **ortasına basılı tut**. Panellerinin renkleri çubukta yan yana dizilir **(2)**.
+2. Parmağını kaldırmadan **sağa ya da sola kaydır**. Parmağının üstünde, seçtiğin panelin küçük resmi ve adı çıkar **(1)**.
+3. İstediğine gelince **bırak**; o panel açılır.
+
+</td></tr></table>
+
+### 4. Son paneller
+
+<table><tr><td width="290"><img src="logo/ekran/tr-tel-son-paneller.png" alt="Son paneller" width="270"></td><td>
+
+Telefonunun "son uygulamalar" ekranı gibidir. Panel merkezi → **Son paneller**.
+
+- Karta **dokun (1):** o panele geçersin.
+- Kartı **yukarı at:** panel bu telefonda gizlenir. Silinmez; altta çıkan **Geri al** ile ya da Panel merkezi'nden geri gelir.
+
+</td></tr></table>
+
+### 5. Düğmeler: dokun ya da basılı tut
+
+<table><tr><td width="290"><img src="logo/ekran/tr-tel-dugme.png" alt="Köşesinde çark olan düğmeler" width="270"></td><td width="290"><img src="logo/ekran/tr-tel-dugme-ayar.png" alt="Mikrofona basılı tutunca açılan ayar" width="270"></td></tr></table>
+
+- **Dokun:** düğme işini yapar. Mikrofona dokununca mikrofon kapanır, tekrar dokununca açılır.
+- **Köşesinde küçük çark olan düğmeye (1) 1 saniye basılı tut:** ayarı açılır (sağdaki resim). Ses seviyesini değiştirip **Onayla ve gönder** dersin.
+- **Üstünde "TUT" yazan düğme** yanlışlıkla basılmasın diye korumalıdır; çalışması için basılı tutman gerekir.
+
+Telefonda neyin görüneceği, o cihaza bilgisayardan verdiğin yetkiye göre değişir. Tablette de her şey aynıdır, sadece ekran daha geniştir.
 
 ## Gerekenler
 
@@ -80,7 +241,7 @@ Panel, aynı ağdaki başka cihazların tarayıcısında açılır. Tam ekran ve
 
 1. **Telefonu bağla:** Paneller → Cihazlar'daki QR kodu telefonun kamerasıyla okut. Tam ekran ve şifreli bağlantı için telefon bir kez sertifika yüklemeyi önerir (isteğe bağlı, adımlar ekranda).
 2. **OBS kullanıyorsan bağla (isteğe bağlı):** OBS'i kapat, ilk açılışta ya da Ayarlar → Genel'de *OBS'i bağla* düğmesine bas. Program OBS'in WebSocket ayar dosyasına yazar: WebSocket'i açar, şifre yoksa rastgele bir şifre koyar (var olan şifrene dokunmaz); sonra OBS'i açar ve bağlanır. Kendin yapmak istersen: OBS → Araçlar → WebSocket Sunucu Ayarları → *WebSocket sunucusunu etkinleştir*. Şifreyi kopyalamana gerek yok: yongastream onu OBS'in kendi ayarından okur.
-3. **OBS düğmelerini oluştur:** Kütüphane bölümünde *OBS'ten çek*: OBS'teki her şey hazır düğmelere çevrilir.
+3. **OBS düğmelerini oluştur:** Kütüphane → Hazır düğmeler'de *OBS'ten çek*: OBS'teki her şey hazır düğmelere çevrilir.
 
 4. **Sohbet ve uyarı istiyorsan hesabını bağla (isteğe bağlı):** Yayın → Platformlar → *Hesabı bağla*. Girişi platformun kendi sayfasında yaparsın; şifren programa gelmez. **YouTube hesabı bu sürümde bağlanamaz, yakında gelecek** (satırında *Yakında* yazar); yayınını Çoklu yayın ile YouTube'a gönderebilirsin.
 

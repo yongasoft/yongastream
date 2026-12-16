@@ -35,8 +35,8 @@ const { WebSocketServer } = gerek("ws");
 // Program obs-websocket-js'in Node sürümünü kullanır: o da msgpack konuşur (tarayıcı sürümü JSON)
 const { encode, decode } = gerek("@msgpack/msgpack");
 
-// Tanıtım ekran görüntüleri İngilizce takım için (SAHTE_OBS_DIL=en; varsayılan Türkçe, denetimler değişmez)
-const AD = process.env.SAHTE_OBS_DIL === "en" ? { oyun: "Game", mola: "Break", mikrofon: "Microphone", masaustu: "Desktop audio", oyunSesi: "Game audio", kamera: "Camera" }
+// Tanıtım ekran görüntüleri adları seçilen dilde verir (SAHTE_OBS_ADLAR, JSON; yoksa Türkçe: denetimler değişmez)
+const AD = process.env.SAHTE_OBS_ADLAR ? JSON.parse(process.env.SAHTE_OBS_ADLAR)
   : { oyun: "Oyun", mola: "Mola", mikrofon: "Mikrofon", masaustu: "Masaüstü ses", oyunSesi: "Oyun sesi", kamera: "Kamera" };
 // Örnek OBS: iki sahne, üç ses kaynağı (biri sadece bir sahnede), bir görüntü kaynağı
 const SAHNELER = [{ sceneName: AD.oyun, sceneUuid: "5c000001-0000-4000-8000-000000000001", sceneIndex: 1 }, { sceneName: AD.mola, sceneUuid: "5c000002-0000-4000-8000-000000000002", sceneIndex: 0 }];
@@ -151,7 +151,7 @@ const LISTE_AYAR = {
   game_capture: { capture_mode: [{ itemName: "Tam ekran uygulama", itemValue: "any_fullscreen", itemEnabled: true }, { itemName: "Belirli pencere", itemValue: "window", itemEnabled: true }], window: PENCERELER },
   wasapi_process_output_capture: { window: PENCERELER, priority: [{ itemName: "Başlık", itemValue: 0, itemEnabled: true }] },
   dshow_input: { video_device_id: [{ itemName: "USB Kamera", itemValue: "USB Kamera:\\\\?\\usb#vid_0001", itemEnabled: true }, { itemName: "Kapalı kamera", itemValue: "Kapali:x", itemEnabled: false }] },
-  wasapi_input_capture: { device_id: [{ itemName: "Default", itemValue: "default", itemEnabled: true }, { itemName: "Mikrofon (USB)", itemValue: "{0.0.1.00000000}.{aaaa}", itemEnabled: true }] },
+  wasapi_input_capture: { device_id: [{ itemName: "Default", itemValue: "default", itemEnabled: true }, { itemName: AD.mikrofon + " (USB)", itemValue: "{0.0.1.00000000}.{aaaa}", itemEnabled: true }] },
   wasapi_output_capture: { device_id: [{ itemName: "Default", itemValue: "default", itemEnabled: true }, { itemName: "Hoparlör", itemValue: "{0.0.0.00000000}.{bbbb}", itemEnabled: true }] },
 };
 // 1×1 piksel gerçek JPEG (FF D8 FF ile başlar)
@@ -174,7 +174,9 @@ function cevap(tur, d = {}, o = {}) {
     case "GetInputMute": { const g = girisBul(d, o); if (!g || !g.ses) return null; return { inputMuted: false }; }
     case "GetInputVolume": { const g = girisBul(d, o); if (!g || !g.ses) return null; return { inputVolumeDb: -6, inputVolumeMul: 0.5 }; }
     case "GetInputAudioMonitorType": return { monitorType: "OBS_MONITORING_TYPE_NONE" };
-    case "GetInputSettings": return { inputSettings: {}, inputKind: (girisBul(d, o) || {}).inputKind || "" };
+    // Tanıtım görüntüsünde mikrofonun örnek bir aygıtı seçilidir
+    case "GetInputSettings": if (process.env.SAHTE_OBS_ADLAR && (girisBul(d, o) || {}).inputName === AD.mikrofon) return { inputSettings: { device_id: "{0.0.1.00000000}.{aaaa}" }, inputKind: "wasapi_input_capture" };
+      return { inputSettings: {}, inputKind: (girisBul(d, o) || {}).inputKind || "" };
     case "GetSceneItemList": {
       const l = durumu(o).icerik[d.sceneUuid]; if (!l) return null;
       return { sceneItems: l.map((ad, i) => { const g = durumu(o).girisler.find((x) => x.inputName === ad);

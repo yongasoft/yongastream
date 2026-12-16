@@ -1,6 +1,13 @@
 <p align="center">
-  <a href="README.md"><img src="logo/dugme-en-secili.svg" alt="English" height="32"></a>
-  <a href="README.tr.md"><img src="logo/dugme-tr.svg" alt="Türkçe" height="32"></a>
+  <a href="README.md"><img src="logo/dugme-en-secili.svg" alt="English" height="28"></a>
+  <a href="README.tr.md"><img src="logo/dugme-tr.svg" alt="Türkçe" height="28"></a>
+  <a href="README.de.md"><img src="logo/dugme-de.svg" alt="Deutsch" height="28"></a>
+  <a href="README.es.md"><img src="logo/dugme-es.svg" alt="Español" height="28"></a>
+  <a href="README.fr.md"><img src="logo/dugme-fr.svg" alt="Français" height="28"></a>
+  <a href="README.pt-br.md"><img src="logo/dugme-pt-br.svg" alt="Português" height="28"></a>
+  <a href="README.ru.md"><img src="logo/dugme-ru.svg" alt="Русский" height="28"></a>
+  <a href="README.id.md"><img src="logo/dugme-id.svg" alt="Indonesia" height="28"></a>
+  <a href="README.ja.md"><img src="logo/dugme-ja.svg" alt="日本語" height="28"></a>
 </p>
 
 <p align="center">
@@ -14,7 +21,7 @@
 **OBS is not required.** Buttons, macros, audio and window control work without it; connecting OBS adds the streaming features.
 
 <p align="center">
-  <a href="https://github.com/yongasoft/yongastream/releases/latest"><img src="logo/dugme-download.svg" alt="Download for Windows" height="64"></a>
+  <a href="https://github.com/yongasoft/yongastream/releases/latest"><img src="logo/indir-en.svg" alt="Download for Windows" height="64"></a>
 </p>
 
 <p align="center">
@@ -41,18 +48,172 @@
 - **Break mode and full-screen camera:** one button for the break scene with microphones muted; the camera goes full screen with a smooth fade.
 - **Stream screens:** starting-soon, break and short-break screens (countdown, bell sound), social media banner. Added to OBS with one click, updated live. They come with a ready design; you can replace it with your own image.
 - **Twitch account (optional; YouTube accounts are coming soon):** chat on your phone and computer; follows, subscriptions, bits and raids; the viewer count; a preview of your own stream. The program only reads, it never writes to your chat. Tested with a real account (13.12.2026), but only a little so far.
-- **Alerts on stream:** a short screen with a picture, the name and a sound when someone follows, subscribes, sends bits or raids. Internet addresses in viewers' messages are filtered; you can add words to hide.
-- **Chat commands:** a viewer types `!name` and a macro you chose runs; you decide who may use it and how often.
+- **Alerts on stream:** a short screen with a picture, the name and a sound when someone follows, subscribes, gifts a subscription, sends bits or raids. Internet addresses in viewers' messages are filtered; you can add words to hide.
+- **Chat commands (experimental):** a viewer types `!name` and a macro you chose runs; you decide who may use it and how often. Little tested on a real stream so far; if you try it, tell us.
 - **Multistream (experimental):** sends the one stream from OBS to several platforms without re-encoding it. Each platform has its own rules about streaming elsewhere at the same time; check them before you turn it on.
 - **Info banners, progress bars, counters and lists** on stream, controlled from the phone.
 - **Photo and clip:** one button takes a photo or a clip of the stream moment.
+- **Edit markers:** while recording, drop markers such as "cut here" or "fix the sound"; they are saved next to the recording as a file your editing program can open too (Premiere and Final Cut).
+- **Sound effects:** play sounds such as applause, a bell or a horn with a button.
 - **Macros (Windows):** keyboard shortcuts, multi-step macros, media keys, open program/file/folder/site, canned text; PC volume and microphone, switching the audio output, per-program volume; wheels and sliders; buttons that change by themselves depending on the program in front.
 - **Touchpad, keyboard and windows:** use the phone as a touchpad or keyboard, see the open programs and bring them to the front.
 - **Automations:** a list of steps that runs in order, from a button or by itself when something happens.
-- **OBS from the phone:** scene contents, adding sources and editing their settings, volume, audio device, filters (hold a button for 1 second).
-- **Gauges:** stream health (bitrate, dropped frames), PC (CPU, FPS, disk), clock, break timer.
+- **OBS from the phone:** scene contents, adding sources and editing their settings, volume, audio device, filters (hold a button for 1 second). New scenes from a ready layout; an audio mixer for OBS and Voicemeeter.
+- **Indicators:** stream health (bitrate, dropped frames), PC (CPU, FPS, disk), clock, break timer.
 - **Several devices:** phone, tablet and PC connect at once and all show the same state. Each device can get its own layout and pages, and a role (trigger only, locked page, …).
 - **Panels (on the PC):** drag, resize, colour and icon buttons inside a frame that has the exact size of each device.
+
+## What each page does
+
+The program's left menu has **5 headings and 22 pages**. The icons are the same as in the program.
+
+| Heading | Pages under it |
+|---|---|
+| <img src="logo/menu/canli.svg" alt="" width="28"> **Stream** | 1. OBS · 2. Mixer · 3. Chat · 4. Screens · 5. Indicators · 6. Platforms · 7. Chat commands |
+| <img src="logo/menu/birlestir.svg" alt="" width="28"> **Functions** | 1. Macros · 2. Programs · 3. Sound effects · 4. Automations |
+| <img src="logo/menu/kartlar.svg" alt="" width="28"> **Library** | 1. My own buttons · 2. Categories · 3. Button templates · 4. Ready-made buttons |
+| <img src="logo/menu/tablet.svg" alt="" width="28"> **Panels** | 1. Panels · 2. Page by program · 3. Devices |
+| <img src="logo/menu/ayar.svg" alt="" width="28"> **Settings** | 1. General · 2. Connections · 3. Guide · 4. Debug |
+
+### <img src="logo/menu/canli.svg" alt="" width="24"> Stream
+
+This is where you run your live stream.
+
+| | Page | What you do here |
+|---|---|---|
+| <img src="logo/menu/katman.svg" alt="" width="28"> | **1. OBS** | Switch scenes; add, hide and reorder sources. Create a new scene from a ready layout. |
+| <img src="logo/menu/mikser.svg" alt="" width="28"> | **2. Mixer** | See the audio in OBS live, turn it down or mute it. If Voicemeeter is installed, you control it here too. |
+| <img src="logo/menu/sohbet.svg" alt="" width="28"> | **3. Chat** | Read your stream's chat. Shown while your Twitch account is connected. |
+| <img src="logo/menu/ekran.svg" alt="" width="28"> | **4. Screens** | Prepare the starting-soon, break and short-break screens, the social banner and the scrolling text, and send them to OBS. |
+| <img src="logo/menu/seviye.svg" alt="" width="28"> | **5. Indicators** | Set up the counters, lists, info banners and progress bars shown on stream. |
+| <img src="logo/menu/site.svg" alt="" width="28"> | **6. Platforms** | Connect your Twitch account, set up follow and subscription alerts, turn on Multistream. |
+| <img src="logo/menu/fotograf.svg" alt="" width="28"> | **7. Chat commands** (experimental) | Choose what happens when a viewer types a command such as `!photo`. |
+
+### <img src="logo/menu/birlestir.svg" alt="" width="24"> Functions
+
+This is where you prepare what your buttons will do.
+
+| | Page | What you do here |
+|---|---|---|
+| <img src="logo/menu/birlestir.svg" alt="" width="28"> | **1. Macros** | Build an action from steps: keys, opening a program, sound, text. Wheels and sliders are here too. |
+| <img src="logo/menu/program.svg" alt="" width="28"> | **2. Programs** | Add a program, turn its shortcuts into buttons, set up a wheel just for it. |
+| <img src="logo/menu/nota.svg" alt="" width="28"> | **3. Sound effects** | Play sounds such as applause, a bell or a horn with a button. |
+| <img src="logo/menu/degnek.svg" alt="" width="28"> | **4. Automations** | Put several actions in order; they run from a button or by themselves when something happens. |
+
+### <img src="logo/menu/kartlar.svg" alt="" width="24"> Library
+
+This is where you keep your buttons.
+
+| | Page | What you do here |
+|---|---|---|
+| <img src="logo/menu/yildiz.svg" alt="" width="28"> | **1. My own buttons** | Save a button you made and use it again on another panel. |
+| <img src="logo/menu/klasor.svg" alt="" width="28"> | **2. Categories** | Sort your buttons into groups. |
+| <img src="logo/menu/kopyala.svg" alt="" width="28"> | **3. Button templates** | Save a button look you like. |
+| <img src="logo/menu/katman.svg" alt="" width="28"> | **4. Ready-made buttons** | Turn everything in OBS into buttons with one press. |
+
+### <img src="logo/menu/tablet.svg" alt="" width="24"> Panels
+
+This is where you decide what your phone shows.
+
+| | Page | What you do here |
+|---|---|---|
+| <img src="logo/menu/tablet.svg" alt="" width="28"> | **1. Panels** | Drag buttons into a frame the size of your phone, arrange them and send them to the phone. |
+| <img src="logo/menu/gecis.svg" alt="" width="28"> | **2. Page by program** | Change the page on the phone depending on the program in front on the PC. |
+| <img src="logo/menu/telefon.svg" alt="" width="28"> | **3. Devices** | Connect a phone with a QR code, choose its permissions and what it shows. |
+
+### <img src="logo/menu/ayar.svg" alt="" width="24"> Settings
+
+The program's own settings.
+
+| | Page | What you do here |
+|---|---|---|
+| <img src="logo/menu/ayar.svg" alt="" width="28"> | **1. General** | OBS connection, appearance, language, backup, reset, Test bot and Report a problem. |
+| <img src="logo/menu/program.svg" alt="" width="28"> | **2. Connections** | The place for services other than platform accounts; empty in this version. |
+| <img src="logo/menu/rehber.svg" alt="" width="28"> | **3. Guide** | Find an explanation and a step-by-step demonstration of every feature. |
+| <img src="logo/menu/bocek.svg" alt="" width="28"> | **4. Debug** | See the latest commands, errors and stream performance. |
+
+<img src="logo/menu/zil.svg" alt="" width="24"> The **bell** at the bottom of the menu shows notifications and news of a new version.
+
+### What it does not do
+
+- It does not write to your chat or post anything from your account; it only reads.
+- It does not make you install an app on the phone or sign up for anything.
+- It does not send us your data.
+- It does not update itself; it tells you about a new version and you install it.
+- It does not connect to YouTube accounts in this version (coming soon).
+- It is not for use over the internet, from outside your home network.
+
+## How to use it on the phone
+
+On the phone the whole screen is for your buttons; no menu takes up space. You get everywhere from the **thin bar at the very bottom**.
+
+### 1. The thin bar at the bottom
+
+<table><tr><td width="400"><img src="logo/ekran/en-tel-cubuk.png" alt="The bar at the bottom of the screen, enlarged" width="380"></td><td>
+
+It has three parts:
+
+- **(1) Left:** tap to go to the **previous panel**.
+- **(2) Middle:** tap to open the **Panel hub**.
+- **(3) Right:** tap to go to the **next panel**.
+
+The colour of the left and right parts is the colour of the panel you will go to. The small line in the middle shows OBS: green means connected, red means not connected.
+
+You can also change panels without touching the bar, by swiping the screen left or right.
+
+</td></tr></table>
+
+### 2. Panel hub
+
+This is the program's main menu on the phone. **To open it, tap the middle of the bar once.**
+
+<table><tr><td width="290"><img src="logo/ekran/en-tel-merkez.png" alt="Panel hub" width="270"></td><td>
+
+- **(1) Panels:** all your button pages are here. Tap one to open it. Hold and drag to change their order.
+- **(2) Recent panels:** shows your panels as small pictures (see 4).
+- **(3) Sections:**
+  - **Macro:** your macro buttons
+  - **Screens:** the windows and monitors of your PC
+  - **OBS:** your scenes and what is in them
+  - **Mixer:** volume levels
+  - **Settings:** settings of the program and of this phone
+  - **Chat:** shown here if your streaming account is connected
+- **(4) Reload:** loads the page again if something on the screen gets stuck.
+
+**To close it,** pull it down, tap an empty area or press the phone's back button. The back button also takes you from a section back to your buttons.
+
+</td></tr></table>
+
+### 3. If you have many panels: hold and slide
+
+<table><tr><td width="290"><img src="logo/ekran/en-tel-cubuk-tut.png" alt="Holding the middle of the bar and sliding" width="270"></td><td>
+
+1. **Hold the middle** of the bar. The colours of your panels line up in the bar **(2)**.
+2. Without lifting your finger, **slide left or right**. A small picture and the name of the selected panel appear above your finger **(1)**.
+3. **Let go** at the one you want; that panel opens.
+
+</td></tr></table>
+
+### 4. Recent panels
+
+<table><tr><td width="290"><img src="logo/ekran/en-tel-son-paneller.png" alt="Recent panels" width="270"></td><td>
+
+It works like your phone's "recent apps" screen. Panel hub → **Recent panels**.
+
+- **Tap** a card **(1):** you go to that panel.
+- **Flick** a card **up:** the panel is hidden on this phone. It is not deleted; bring it back with **Undo** at the bottom or from the Panel hub.
+
+</td></tr></table>
+
+### 5. Buttons: tap or hold
+
+<table><tr><td width="290"><img src="logo/ekran/en-tel-dugme.png" alt="Buttons with a gear in the corner" width="270"></td><td width="290"><img src="logo/ekran/en-tel-dugme-ayar.png" alt="The settings that open when you hold the microphone button" width="270"></td></tr></table>
+
+- **Tap:** the button does its job. Tap the microphone and it mutes; tap again and it is back on.
+- **Hold a button with a small gear in the corner (1) for 1 second:** its settings open (picture on the right). Change the volume and press **Confirm and send**.
+- **A button marked "HOLD"** is protected against accidental presses; you have to hold it for it to work.
+
+What the phone shows depends on the permissions you gave that device on the PC. Everything is the same on a tablet, only the screen is wider.
 
 ## Requirements
 
@@ -80,7 +241,7 @@ The panel opens in the browser of other devices on the same network. For full sc
 
 1. **Connect the phone:** scan the QR code under Panels → Devices with the phone camera. For full screen and an encrypted connection the phone suggests installing a certificate once (optional; the steps are on screen).
 2. **If you use OBS, connect it (optional):** close OBS and press *Connect OBS* on first start or in Settings → General. The program writes to OBS's WebSocket settings file: it turns WebSocket on and, if there is no password, sets a random one (an existing password is left alone); then it opens OBS and connects. To do it yourself: OBS → Tools → WebSocket Server Settings → *Enable WebSocket server*. You do not have to copy the password: yongastream reads it from OBS's own settings.
-3. **Create the OBS buttons:** in the Library section, *Pull from OBS* turns everything in OBS into ready buttons.
+3. **Create the OBS buttons:** under Library → Ready-made buttons, *Pull from OBS* turns everything in OBS into ready buttons.
 
 4. **If you want chat and alerts, connect your account (optional):** Stream → Platforms → *Connect account*. You sign in on the platform's own page; your password never reaches the program. **YouTube accounts cannot be connected in this version; that is coming soon** (the row says *Coming soon*). You can still send your stream to YouTube with Multistream.
 
