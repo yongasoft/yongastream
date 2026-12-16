@@ -1,0 +1,50 @@
+/* Türkmorfizm · sanal-cihaz.css · Sanal cihaz çizimi (TASARIM.md → Sanal cihaz; Düzenleyici önizlemesi): ince kasa, ekran köşesi --k,
+   durum çubuğu, kamera, gezinme çizgisi. --s çizim ölçeği; olcek-istisna satırları gerçek cihaz px'inin ölçeklenmiş hâli (bilerek).
+   P3: duzenleyici.css'ten olduğu gibi taşındı. Yükleme: duzenleyici.css'ten hemen SONRA (aynı adlı .cihaz-serit şeridini ezer). */
+  .cerceve { position: relative; border-radius: var(--kose-cihaz); background: var(--siyah); box-shadow: 0 0 0 10px var(--cerceve-1), 0 0 0 11px var(--cerceve-2), 0 20px 60px var(--kara-4); overflow: hidden; }
+  .cerceve.tablet-c { border-radius: var(--kose-5); }
+  /* ---- Sanal cihaz (TASARIM.md → Sanal cihaz): ince kasa, ekran köşesi --k, durum çubuğu, kamera, gezinme çizgisi.
+     --s: çizim ölçeği (Düzenleyici gerçek ölçüyü küçültür), --k: ekran köşesi (ölçekli). Düğme alanı (.cerceve) içte aynen kalır. */
+  .cihaz-kasa { --s: 1; --k: var(--kose-cihaz); position: relative; display: inline-block; flex: none; padding: var(--a15);
+    border-radius: calc(var(--k) + var(--a15)); background: var(--cihaz-kasa);
+    box-shadow: inset 0 0 0 1px var(--cihaz-kenar), inset 0 1px 0 var(--cihaz-parilti), var(--golge-3); }
+  .cihaz-kasa.tablet { padding: var(--a3); border-radius: calc(var(--k) + var(--a3)); }
+  /* Tabletin kamerası ekranın dışında, kasada */
+  .cihaz-kasa.tablet::after { content: ""; position: absolute; left: 50%; top: calc(var(--a3) / 2); width: calc(6 * var(--u)); height: calc(6 * var(--u)); border-radius: 50%;
+    background: var(--cihaz-lens); transform: translate(-50%, -50%); }
+  .cihaz-kasa.tablet.yatay::after { left: calc(var(--a3) / 2); top: 50%; }
+  .cihaz-ekran { position: relative; display: flex; flex-direction: column; border-radius: var(--k); overflow: hidden; background: var(--cihaz-ekran); isolation: isolate; }
+  .cihaz-kasa.yatay .cihaz-ekran { flex-direction: row; }
+  .cihaz-ekran > .cerceve { flex: none; border-radius: 0; box-shadow: none; }
+  .cihaz-serit { flex: none; position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--a2);
+    padding: 0 calc(var(--a6) * var(--s)); background: var(--zemin); color: var(--yazi);
+    font-size: calc(var(--sabit-3) * var(--s)); font-weight: var(--kalin-kalin); font-variant-numeric: tabular-nums; line-height: 1; }
+  /* Kamera soldaysa saat kameranın sağından başlar (deliğin altında yazı kalmasın) */
+  .cihaz-serit.kamera-solda { padding-left: calc(var(--a12) * var(--s)); }
+  /* Yatay duruşta şerit yanda ve boş: yana iç boşluk onu 26 px'ten genişletip kasayı sütunun dışına taşırıyordu (Z3-41) */
+  .cihaz-serit.yan { padding: 0; }
+  .cihaz-simgeler { display: inline-flex; align-items: center; gap: calc(var(--a1) * var(--s)); }
+  .cihaz-simgeler i { display: block; width: calc(10px * var(--s)); height: calc(10px * var(--s)); border-radius: calc(var(--kose-1) * var(--s)); background: currentColor; opacity: .75; } /* olcek-istisna: sanal cihazın kendi ölçeği (--s), gerçek cihaz px'i */
+  .cihaz-simgeler i:last-child { width: calc(18px * var(--s)); } /* olcek-istisna: sanal cihazın kendi ölçeği (--s), gerçek cihaz px'i */
+  /* Gezinme alanı telefonun kendi sistem alanıdır: uygulamadan ayrı tonda (uygulamanın menüsüyle karışmasın) */
+  .cihaz-gezinme { flex: none; display: grid; place-items: center; background: var(--cihaz-sistem); }
+  .cihaz-gezinme::before { content: ""; width: 34%; height: max(2px, calc(4px * var(--s))); border-radius: var(--kose-tam); background: var(--yazi); opacity: .45; } /* olcek-istisna: sanal cihazın kendi ölçeği (--s), gerçek cihaz px'i */
+  .cihaz-kasa.yatay .cihaz-gezinme::before { width: max(2px, calc(4px * var(--s))); height: 34%; } /* olcek-istisna: sanal cihazın kendi ölçeği (--s), gerçek cihaz px'i */
+  /* Üç tuşlu gezinme (Android): geri, ana ekran, son uygulamalar */
+  .cihaz-gezinme.uc { display: flex; align-items: center; justify-content: space-evenly; padding: 0 16%; }
+  .cihaz-kasa.yatay .cihaz-gezinme.uc { flex-direction: column; padding: 16% 0; }
+  .cihaz-gezinme.uc::before { display: none; }
+  .cihaz-gezinme.uc i { display: block; flex: none; width: calc(15px * var(--s)); height: calc(15px * var(--s)); opacity: .6; /* olcek-istisna: sanal cihazın kendi ölçeği (--s), gerçek cihaz px'i */
+    border: max(1px, calc(2px * var(--s))) solid var(--yazi); border-radius: calc(var(--kose-1) * var(--s)); } /* olcek-istisna: sanal cihazın kendi ölçeği (--s), gerçek cihaz px'i */
+  .cihaz-gezinme.uc i:nth-child(1) { border: 0; background: var(--yazi); clip-path: polygon(85% 8%, 12% 50%, 85% 92%); }
+  .cihaz-gezinme.uc i:nth-child(2) { border-radius: 50%; }
+  .cihaz-kamera { position: absolute; z-index: 7; left: 50%; width: max(5px, calc(12px * var(--s))); height: max(5px, calc(12px * var(--s))); /* olcek-istisna: sanal cihazın kendi ölçeği (--s), gerçek cihaz px'i */
+    border-radius: 50%; background: var(--cihaz-kamera); box-shadow: inset 0 0 0 max(1px, calc(2px * var(--s))) var(--cihaz-lens); transform: translate(-50%, -50%); } /* olcek-istisna: sanal cihazın kendi ölçeği (--s), gerçek cihaz px'i */
+  .cihaz-kamera.kamera-sol { left: calc(30px * var(--s)); } /* olcek-istisna: sanal cihazın kendi ölçeği (--s), gerçek cihaz px'i */
+  .cihaz-kasa.yatay .cihaz-kamera.kamera-sol { top: calc(30px * var(--s)) !important; } /* olcek-istisna: sanal cihazın kendi ölçeği (--s), gerçek cihaz px'i */
+  .cihaz-kamera.kamera-centik { top: 0 !important; width: 34%; transform: translateX(-50%); box-shadow: none; background: var(--cihaz-kasa);
+    border-radius: 0 0 calc(var(--kose-5) * var(--s)) calc(var(--kose-5) * var(--s)); }
+  .cihaz-kasa.yatay .cihaz-kamera.kamera-centik { top: 50% !important; left: 0 !important; height: 34%; transform: translateY(-50%);
+    border-radius: 0 calc(var(--kose-5) * var(--s)) calc(var(--kose-5) * var(--s)) 0; }
+  /* Kasanın içinde canlı sayfa (Düzenleyici "Cihazı dene": telefon arayüzünün kendisi, çerçevede). Gerçek ölçüde çizilir, --s ile küçülür. */
+  .cihaz-canli { display: block; border: 0; }

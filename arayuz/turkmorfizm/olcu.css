@@ -1,0 +1,133 @@
+/* Türkmorfizm · olcu.css · ÖLÇÜ TABANI (programdan bağımsız; her programda ilk yüklenen stil dosyası)
+   Ölçek motoru ve taban basamaklar: boşluk, yazı, simge, dokunma, köşe, yazı tipi, kalınlık, hareket, renkli zemin üstü katmanlar.
+   Program kendi ölçülerini (ızgara hücreleri, sayfa genişlikleri…) kendi dosyasında aynı seçicilerle ekler (yongastream: css/tasarim.css). */
+
+/* ===================== 0. ÖLÇEK MOTORU (yongastream TASARIM.md 3a) =====================
+   Bütün ölçüler (yazı, boşluk, kontrol, simge, köşe, kutu) iki girdiden türer. Ekran CSS'i px yazmaz: aşağıdaki tokenleri
+   ya da calc(N * var(--u)) kullanır (npm run tasarim-denetim ölçek bekçisi). Türeyen tokenler ":root, [data-olcek]" bloğunda:
+   data-olcek olan bir kutu kendi --yb'siyle hepsini yeniden hesaplar (vitrin). */
+:root {
+  /* --- ÖLÇEK MOTORU (TASARIM.md 3b): bütün ölçüler tek kaynaktan ---
+     İki girdi: kullanıcının "Yazı boyutu" seçimi (--yb; Normal 1 · Büyük 1.15 · Çok büyük 1.3; cihaz başına, ortak.js yaziUygula)
+     ve ekranın kullanılabilir genişliği (vw). Telefon/tablet/bilgisayar için elle dal yok: genişlikten süreklice hesaplanır.
+     Birimler (hepsi "1 px'in kaç px olacağı"): kurallar sadece bunlardan türeyen tokenleri ya da calc(N * var(--u)) kullanır. */
+  --yb: 1;
+  /* Cihaz birimi: 360 px genişlikte .94, ~1110 px ve üstünde 1 (dar ekranda her şey biraz sıkılaşır) */
+  --uc: clamp(.94px, calc(.9px + .009vw), 1px);
+  /* Yazı birimi: seçim × cihaz; tavan: çok dar ekranda çok büyük yazı ekranı aşmasın (320 px'de en çok ~1.18) */
+  --uy: min(calc(var(--yb) * var(--uc)), calc(.8px + .12vw));
+  /* Ölçü birimi: kontrol, simge, kutu, ızgara hücresi. İçinde yazı olan her şey yazıyla birlikte büyür */
+  --u: var(--uy);
+  /* Boşluk birimi: boşluklar yazının yarısı kadar büyür (büyük yazıda yer yazıya kalır) */
+  --ub: calc(var(--uc) * (1 + (var(--yb) - 1) * .5));
+}
+:root, [data-olcek] {
+  /* --- Boşluk basamakları (padding, margin, gap; Normal yazı, geniş ekranda px) --- */
+  --a0: calc(2 * var(--ub));  --a1: calc(4 * var(--ub));  --a15: calc(6 * var(--ub)); --a2: calc(8 * var(--ub));  --a25: calc(10 * var(--ub));
+  --a3: calc(12 * var(--ub)); --a35: calc(14 * var(--ub)); --a4: calc(16 * var(--ub)); --a5: calc(20 * var(--ub)); --a6: calc(24 * var(--ub));
+  --a7: calc(28 * var(--ub)); --a8: calc(32 * var(--ub));  --a10: calc(40 * var(--ub)); --a12: calc(48 * var(--ub));
+  /* --- Yazı boyutu basamakları (arayüz; kullanıcının yazı boyutu seçimiyle ve ekran genişliğiyle) --- */
+  --boy-1: calc(11 * var(--uy));   /* rozet, küçük etiket */
+  --boy-2: calc(12.5 * var(--uy)); /* yardımcı yazı, büyük harfli kart başlığı */
+  --boy-3: calc(13.5 * var(--uy)); /* ikincil yazı, açıklama, alan adı */
+  --boy-4: calc(15 * var(--uy));   /* gövde (varsayılan) */
+  --boy-5: calc(17 * var(--uy));   /* pencere / üst çubuk başlığı */
+  --boy-6: calc(20 * var(--uy));   /* bölüm başlığı */
+  --boy-7: calc(24 * var(--uy));   /* büyük sayı */
+  --boy-8: calc(32 * var(--uy));   /* vitrin başlığı */
+  --harf-buyuk: calc(1.2 * var(--uy)); /* BÜYÜK HARFLİ küçük başlıklarda harf aralığı */
+  /* Panel düğmesinin içindeki boyutlar: cihazla ölçeklenir, yazı seçimiyle büyümez (düğme ölçüsü --kare'ye bağlı formüllerle birlikte) */
+  --sabit-1: calc(9.5 * var(--uc)); --sabit-2: calc(10.5 * var(--uc)); --sabit-3: calc(12 * var(--uc)); --sabit-4: calc(13 * var(--uc));
+  --sabit-5: calc(15 * var(--uc)); --sabit-6: calc(16 * var(--uc)); --sabit-7: calc(20 * var(--uc));
+  /* --- Simge --- */
+  --simge-1: calc(14 * var(--u)); --simge-2: calc(18 * var(--u)); --simge-3: calc(22 * var(--u)); --simge-4: calc(26 * var(--u)); --simge-5: calc(30 * var(--u));
+  /* --- Dokunma: en küçük dokunma hedefi; hiçbir boyda 44 px'in altına inmez --- */
+  --dokun: max(44px, calc(44 * var(--u)));
+  /* Gömülü video oynatıcısının en kısa boyu (PB 7): platformların alt sınırı (Twitch 400×300, YouTube 200×200), hiçbir boyda altına inmez */
+  --oynatici-en-kisa: max(300px, calc(300 * var(--u)));
+  --dugme-boy: var(--dokun);   /* düğme en az yüksekliği */
+  --panel-kare-en-kucuk: var(--dokun); /* panel ızgarasında karenin en küçüğü: ekranda seçilebilecek en çok sütun bundan hesaplanır (Z7 not 29) */
+  --satir-on: calc(40 * var(--u));
+  --satir-ad-en-dar: calc(96 * var(--u)); /* liste satırında adın en dar boyu; altına inecekse sağdaki düğmeler alt satıra geçer (Parca.satir) */
+  --pencere-cubugu: calc(32 * var(--uc)); /* masaüstü pencere çubuğu yüksekliği (Parca.pencereCubugu); yazı boyuyla büyümez */
+  --pencere-tus: calc(46 * var(--uc));    /* küçült/büyüt/kapat düğmesi genişliği (Windows ölçüsü) */     /* liste satırının baştaki simge/resim sütunu (Parca.satir) */
+}
+
+/* ===================== Temadan bağımsız taban değerler ===================== */
+:root {
+  /* --- Köşe yuvarlaklıkları ---
+     Taban değerler (--kose-taban-*; görünümler bunları ezer). Kullanılan --kose-1…6 3c bölümünde tabandan
+     "Köşeler" çarpanıyla (--kose-carpan) türetilir; kurallar her zaman --kose-1…6 / --kose-tus kullanır. */
+  --kose-taban-1: 4;   /* ince çubuk, küçük kutucuk (birimsiz: × Köşeler çarpanı × ölçü birimi --u) */
+  --kose-taban-2: 8;   /* rozet, küçük etiket, menü öğesi */
+  --kose-taban-3: 12;  /* düğme, giriş alanı, liste satırı */
+  --kose-taban-4: 16;  /* kart, panel düğmesi */
+  --kose-taban-5: 20;  /* pencere, karşılama kutusu */
+  --kose-taban-6: 28;  /* büyük kart (vitrin) */
+  /* Ayarlar → Görünüm → Köşeler (bütün cihazlarda aynı, V.gorunum.kose; ortak.js koseUygula html'e .kose-* koyar).
+     Keskin = varsayılan (karar 8.12; düğmede 2–3 px, sıfır değil, haplar da köşeli); Orta = bir tık yuvarlak; Yuvarlak = ölçülü (taban × .8) */
+  --kose-carpan: .25;
+  --kose-hap: 0;      /* 0: hap biçimli öğeler (bölmeli seçim, anahtar, rozet, menü) köşeli (--kose-3); 1: tam hap */
+
+  /* --- Yazı tipi: sistemin kendi yazı tipi (indirme yok) --- */
+  --yazi-tipi: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --yazi-tipi-sabit: ui-monospace, Consolas, "SF Mono", Menlo, monospace;
+  /* Yazı boyutları (--boy-*, --sabit-*) ve --harf-buyuk 0. bölümde (ölçek motoru) */
+  /* Yazı kalınlıkları ve satır yükseklikleri */
+  --kalin-normal: 500; --kalin-orta: 600; --kalin-kalin: 700; --kalin-cok: 800; --kalin-agir: 900;
+  --satir-sik: 1.15; --satir-orta: 1.35; --satir-rahat: 1.55;
+
+  /* --- Simge --- */
+  --simge-cizgi: 2.4;          /* bütün simgelerin çizgi kalınlığı (simgeler.js); 24'lük çizim biriminde */
+  --solma: calc(40 * var(--u));  /* kaydırılan içeriğin kenarda zemine solduğu boy (Parca.kaydirSolma) */
+  --simge-cizgi-kalin: 3;      /* küçük boyda belirgin kalması gereken simge (açılır kartın oku, ekleme artısı, köşe rozetleri) */
+
+  /* --- Hareket --- */
+  --sure-1: 90ms;    /* basma (içe çökme) */
+  --sure-2: 160ms;   /* üzerine gelme, renk/çerçeve değişimi */
+  --sure-3: 220ms;   /* pencere açılma, kısa kayma, bildirim */
+  --sure-4: 340ms;   /* sayfa geçişi */
+  --sure-5: 500ms;   /* dokunma dalgası, düzenleme titremesi */
+  --sure-nabiz: 1.2s;        /* yayında / kayıtta nabız */
+  --sure-nabiz-yavas: 1.6s;  /* kapalı (susturulmuş) nabız, düzenleme parıltısı */
+  --egri-cik: cubic-bezier(.2, .85, .25, 1);   /* açılma, kayma: hızlı başlar, yumuşak durur */
+  --egri-gir: cubic-bezier(.4, 0, 1, 1);       /* kapanma */
+  --egri-gidip: cubic-bezier(.45, 0, .55, 1);  /* gidip gelen (nabız, titreme) */
+  --cokme: .96;                                 /* basınca küçülme oranı */
+  --surukle-opaklik: .85;                       /* sürüklenen kopyanın görünürlüğü */
+  --sonuk: .45;                                 /* basılamayan (sönük) düğmenin soluklaşması */
+
+  /* --- Sanal cihaz yerleşimi (Parca.sanalCihazYerlesim; TASARIM.md 7c, Z-17) ---
+     Ekranın kısa kenarı en az --sanal-cihaz-en-dar çizilir (içindeki düğme yazısı okunur, hedefi tutulur; daha dar yerde küçülmez,
+     alt alta geçer, yine sığmazsa alan kayar). Ölçek tavanı --sanal-cihaz-tavan (1 = gerçek boy). İki cihaz arası --sanal-cihaz-ara. */
+  --sanal-cihaz-en-dar: calc(240 * var(--u));
+  --sanal-cihaz-tavan: 1;
+  --sanal-cihaz-ara: var(--a10);
+
+  /* --- Renkli zeminlerin üstü --- */
+  --ustune-acik: #ffffff;     /* koyu renkli düğme/simge üstündeki yazı */
+  --ustune-koyu: #0b0e0f;     /* açık renkli düğme/simge üstündeki yazı */
+  /* Renkli düğmelerin üstündeki cam katmanlar (beyaz ve siyah, saydamlık basamakları) */
+  --ak-1: rgba(255,255,255,.08); --ak-2: rgba(255,255,255,.16); --ak-3: rgba(255,255,255,.3);
+  --ak-4: rgba(255,255,255,.5);  --ak-5: rgba(255,255,255,.85); --ak-6: rgba(255,255,255,.95);
+  --kara-1: rgba(0,0,0,.15); --kara-2: rgba(0,0,0,.3); --kara-3: rgba(0,0,0,.45);
+  --kara-4: rgba(0,0,0,.6);  --kara-5: rgba(0,0,0,.75); --kara-6: rgba(0,0,0,.9);
+}
+
+/* Köşeler: her tema kutusunda yeniden hesaplanır (taban × "Köşeler" çarpanı × ölçü birimi). Sınıf yok = Keskin (varsayılan) */
+:root, .tema-koyu, .tema-acik, .gorunum-sade, .gorunum-yonga, [data-olcek] {
+  /* Köşeler: taban (birimsiz) × "Köşeler" çarpanı × ölçü birimi (1. bölüm, .kose-* aşağıda; motorla büyür). Alt çubuk ve panel düğmesi --kose-tus üzerinden izler */
+  --kose-1: calc(var(--kose-taban-1) * var(--kose-carpan) * var(--u));
+  --kose-2: calc(var(--kose-taban-2) * var(--kose-carpan) * var(--u));
+  --kose-3: calc(var(--kose-taban-3) * var(--kose-carpan) * var(--u));
+  --kose-4: calc(var(--kose-taban-4) * var(--kose-carpan) * var(--u));
+  --kose-5: calc(var(--kose-taban-5) * var(--kose-carpan) * var(--u));
+  --kose-6: calc(var(--kose-taban-6) * var(--kose-carpan) * var(--u));
+  --kose-tam: max(var(--kose-3), calc(var(--kose-hap) * 999px)); /* hap biçimi; Keskin'de köşeli */
+}
+.kose-orta { --kose-carpan: .55; --kose-hap: 1; }
+.kose-yuvarlak { --kose-carpan: .8; --kose-hap: 1; }
+
+/* Simge çizgisi TEK yerden (13.12 not 35): simge() her çizime .s-simge verir. Farklı kalınlık isteyen ekran stroke-width yazmaz,
+   o simgede --simge-cizgi'yi değiştirir (ölçekli çizimlerin iç grubu da aynı değerden hesaplar). Sıfır özgüllük: simge boyu kuralları ezilmez. */
+:where(svg.s-simge) { stroke-width: var(--simge-cizgi); }

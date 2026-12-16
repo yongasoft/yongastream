@@ -1,0 +1,39 @@
+/* yongastream · hata.css · Hata Ayıklama sekmesi */
+  /* ---------- Hata Ayıklama ---------- */
+  .kayitlar { font-family: var(--yazi-tipi-sabit); font-size: var(--boy-2); background: var(--kayit); border: var(--kenar-cizgi); border-radius: var(--kose-3); max-height: 60vh; overflow: auto; }
+  .kayitlar div { padding: var(--a15) var(--a25); border-bottom: 1px solid var(--yuzey); display: grid; grid-template-columns: var(--saat-sutun) 1fr auto; gap: var(--a25); }
+  .kayitlar div.hata { color: var(--kayit-hata-yazi); background: var(--kayit-hata-zemin); }
+  .kayitlar small.tekrar { margin-left: var(--a2); font-size: var(--boy-1); color: var(--soluk); white-space: nowrap; }
+  .kayitlar div.uyari { color: var(--sari); }
+  .kayitlar time { color: var(--soluk); }
+  .kayitlar em { color: var(--soluk); font-style: normal; }
+  /* HG 2. parça: günlük satırının ayrıntısı (Parca.ayrinti) bir adım geride; satırın ızgarası ona geçmez */
+  .kayitlar div.p-ayrinti { display: block; padding: var(--a1) 0 0; border: 0; background: none; color: var(--soluk); }
+  .kayitlar div.p-ayrinti[hidden] { display: none; }
+  .kayitlar div.p-ayrinti p { margin: 0; overflow-wrap: anywhere; }
+  .kayitlar em { display: inline-flex; align-items: center; gap: var(--a1); }
+  .istatistik { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--hucre-4), 1fr)); gap: var(--a25); margin-bottom: var(--a35); }
+  /* İstatistik kutuları ve yayın performansı satırı aynı kutu ailesinde: aynı yüzey, çizgi, köşe; aynı genişlik ve aralık (Z5-4) */
+  .istatistik > div, #performansYer { background: var(--yuzey); border: var(--kenar-cizgi); border-radius: var(--kose-3); padding: var(--a3); }
+  /* Telefonda "Bir şey ters gitti", bilgisayarda "Ekran görüntüsü al" + "Klasörü aç" (Z7 E): kutulara yapışmasın */
+  #tersGittiYer { margin-bottom: var(--a25); }
+  /* Yayın performansı (HG 4. parça): istatistik kutularının altında, aynı kutu ailesinde */
+  #performansYer { margin-bottom: var(--a35); padding-block: var(--a15); }
+  #performansYer > .p-satir { border-bottom: 0; } /* tek satır kendi kutusunda: liste ayracı yok */
+  .istatistik > div > b { display: block; font-size: var(--boy-6); }
+  .istatistik > div > span { font-size: var(--boy-2); color: var(--soluk); }
+
+  .cihaz { display: flex; align-items: center; justify-content: space-between; gap: var(--a25); padding: var(--a25) 0; border-bottom: var(--ayirici-cizgi); }
+  .cihaz:last-child { border-bottom: none; }
+  /* Dar kartta ad ve bilgi tek sütunda ezilmez: denetimler alt satıra iner */
+  .cihaz { flex-wrap: wrap; }
+  .cihaz > :first-child { flex: 1 1 calc(200 * var(--u)); min-width: 0; }
+  .qr { width: calc(140 * var(--u)); height: calc(140 * var(--u)); background: var(--qr-zemin); border-radius: var(--kose-3); display: grid; place-items: center; color: var(--siyah); font-size: var(--sabit-2); text-align: center; padding: var(--a25); }
+  .qr img { width: 100%; height: 100%; image-rendering: pixelated; }
+  .qr.buyuk { width: calc(180 * var(--u)); height: calc(180 * var(--u)); padding: var(--a2); }
+  /* Panelde üst çubuk yok: telefonun durum çubuğu, kamera deliği/çentiği ve köşeleri içeriği örtmesin.
+     (env(safe-area-…) çubuklar sayfanın üstüne bindiğinde dolar; Android'de uygulama modunda genelde 0'dır.) */
+  main:has(> .ust.gizli) { padding-top: env(safe-area-inset-top); padding-right: env(safe-area-inset-right); }
+  @media (max-width: 760px) and (orientation: portrait) {
+    main:has(> .ust.gizli) { padding-right: 0; }
+  }

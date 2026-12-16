@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>yongastream · Kamera çerçevesi</title>
+<!-- OBS'te saydam katman: şablondaki kamera kutusunun tam üstüne oturan çerçeve (sunucu/sahneler.js kurar).
+     Adres: ?r=renk(6 hane) &k=kalınlık(px) &c=köşe(px) &e=isim etiketi (isteğe bağlı). Kaynak kutu boyundadır. -->
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  #cerceve { position: fixed; inset: 0; box-sizing: border-box; border: var(--k) solid var(--r); border-radius: var(--c); }
+  #etiket { position: fixed; left: var(--k); bottom: var(--k); display: none; padding: .2em .6em; border-top-right-radius: .35em;
+    font: 700 clamp(14px, 4.2vh, 40px)/1.2 "Segoe UI", system-ui, Arial, sans-serif; background: var(--r); color: var(--y); }
+</style>
+</head>
+<body>
+<div id="cerceve"></div><div id="etiket"></div>
+<script>
+  var p = new URLSearchParams(location.search), kok = document.documentElement.style;
+  var r = /^[0-9a-fA-F]{6}$/.test(p.get("r") || "") ? p.get("r") : "53fc18";
+  var k = Math.max(1, Math.min(20, parseInt(p.get("k"), 10) || 6)), c = Math.max(0, Math.min(60, parseInt(p.get("c"), 10) || 0));
+  var n = parseInt(r, 16), parlak = (((n >> 16) * 299) + (((n >> 8) & 255) * 587) + ((n & 255) * 114)) / 1000 > 150;
+  kok.setProperty("--r", "#" + r); kok.setProperty("--k", k + "px"); kok.setProperty("--c", c + "px"); kok.setProperty("--y", parlak ? "#111" : "#fff");
+  var e = (p.get("e") || "").slice(0, 30), et = document.getElementById("etiket");
+  if (e) { et.textContent = e; et.style.display = "block"; }
+</script>
+</body>
+</html>

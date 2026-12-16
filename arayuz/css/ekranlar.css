@@ -1,0 +1,56 @@
+/* yongastream · ekranlar.css · Ekranlar bölümü */
+  /* ---------- Ekran Ayarları ---------- */
+  .onizleme { --onizleme-oran: 16 / 9; position: relative; width: 100%; aspect-ratio: var(--onizleme-oran); background: var(--siyah); border-radius: var(--kose-3); overflow: hidden; border: var(--kenar-cizgi); }
+  .onizleme.bant { --onizleme-oran: 5 / 3; background-color: var(--dama-1);
+    background-image: linear-gradient(45deg,var(--dama-2) 25%,transparent 25%,transparent 75%,var(--dama-2) 75%),linear-gradient(45deg,var(--dama-2) 25%,transparent 25%,transparent 75%,var(--dama-2) 75%);
+    background-size: 24px 24px; background-position: 0 0, 12px 12px; }
+  /* Yan panelde önizleme üstte yapışık: renk/boyut değiştirirken sonuç hep görünür (alçak ekranda yer kaplamasın diye sadece yeterli yükseklikte) */
+  @media (min-height: 700px) { .panel .onizleme.dama { position: sticky; top: calc(-1 * var(--a5)); z-index: 1; } }
+  .onizleme > .bos-durum { position: absolute; inset: 0; justify-content: center; }
+  .onizleme > .onizleme-bekle { position: absolute; inset: 0; display: grid; place-items: center; }
+  /* color-scheme: normal → OBS sayfası (renk şeması yok) koyu temada beyaz zeminle çizilmez, OBS'teki gibi saydam görünür */
+  .onizleme iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; color-scheme: normal; }
+  .konumlar { display: grid; grid-template-columns: repeat(3, var(--dokun)); grid-template-rows: repeat(3, calc(30 * var(--u))); gap: var(--a1); }
+  .konumlar button { background: var(--girdi); border: var(--kenar-cizgi); border-radius: var(--kose-2); }
+  .konumlar button.secili { background: var(--vurgu); border-color: var(--vurgu); }
+  .konumlar button:nth-child(5) { visibility: hidden; }
+  /* Çubuk bölümün alt boşluğunu da kaplar (bottom/padding/margin 24px): yoksa kaydırılan içerik çubuğun altındaki şeritten görünüyordu */
+  /* Ekran sekmeleri dar ekranda yana kayar; devamı olan kenar motorda solar (bilesenler.css "Yatay şerit solması") */
+  .ekran-ust { margin-bottom: var(--a35); flex-wrap: nowrap; }
+  .ekran-ust > .segment { min-width: 0; }
+  .ekran-ust > .dugme { flex: none; }
+  .kaydet-not { align-self: center; margin-right: auto; }
+  .adres-satir { flex-wrap: nowrap; }
+  .adres-satir > .alan { flex: 1; min-width: 0; margin: 0; }
+  /* Sahne seçimi kendi doğal genişliğini ister; düğmelerle (OBS'e ekle, OBS için ekle) aynı satıra sığmazsa düğmeler alt satıra iner
+     (etiket "Hangi sahneye" sıkışıp taşmaz) */
+  .obs-ekle-satir { flex-wrap: wrap; align-items: flex-end; gap: var(--a2); }
+  .obs-ekle-satir > .alan { flex: 1 1 auto; min-width: 0; margin: 0; }
+  .kaydet-cubuk { position: sticky; bottom: calc(-24 * var(--u)); padding-bottom: var(--a6); margin-bottom: calc(-1 * var(--a6)); z-index: 3;
+    background: linear-gradient(transparent, var(--zemin) 18px); padding-top: var(--a5); display: flex; gap: var(--a2); justify-content: flex-end; }
+  /* Fareli bilgisayarda (Z-9, Z-10, Z-11): sekmeler üstte, Kaydet çubuğu altta sabit; aradaki ızgara kendi içinde kayar ve kenarda zemine solar
+     (Parca.kaydirSolma). Çubuk bir yüzey (kart gibi) ve alt kenarı menü şeridinin alt kenarıyla aynı çizgide (ikisi de --a35 içeride). */
+  @media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+    #bolum-ekran { display: flex; flex-direction: column; overflow: hidden; padding-bottom: var(--a35); }
+    #bolum-ekran > .satir.ekran-ust { position: static; flex: none; background: none; margin-top: 0; }
+    #bolum-ekran > .ekran-izgara { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding-bottom: var(--a4); }
+    /* Önizleme pencereye sığar (13.12 not 7e): sağ sütun görünen alan boyunda ve yapışık; önizleme oranını koruyarak hem ene hem boya
+       sığan en büyük boyda (kalan yer .onizleme-alan; seçici ve not altında kendi boylarında) */
+    #bolum-ekran > .ekran-izgara { container-type: size; }
+    #bolum-ekran > .ekran-izgara > :last-child { position: sticky; top: 0; height: 100cqh; display: flex; flex-direction: column; }
+    #bolum-ekran .onizleme-alan { flex: 1 1 0; min-height: 0; container-type: size; }
+    #bolum-ekran .onizleme-alan > .onizleme { width: min(100cqw, 100cqh * var(--onizleme-oran)); }
+    #bolum-ekran > .kaydet-cubuk { position: static; flex: none; margin: var(--a2) 0 0; padding: var(--a25) var(--a35); background: var(--yuzey);
+      border-radius: var(--kose-4); box-shadow: var(--y-kart-golge); align-items: center; }
+  }
+  /* Telefonda (iki satıra çıkıp içeriği örtmesin) çubuk akışta durur, düğmeler tam genişlikte */
+  @media (max-width: 760px) { .kaydet-cubuk { position: static; margin-bottom: 0; padding: var(--a4) 0 0; background: none; flex-wrap: wrap; } .kaydet-cubuk .dugme { flex: 1 1 auto; } }
+  /* OBS'e hepsini gönder (iş kartı F) sadece bilgisayarda */
+  body.uzak #ekranHepsiObs, body.uzak .obs-kutu-ekle { display: none; }
+  /* ---------- Sayaç düzenleme: kendi resmi (O12); canlı önizleme ortak yayın ekranı önizlemesi (.onizleme.dama) ---------- */
+  /* ---------- Yayın ekranlarının ortak görünüş ayarı ve canlı önizlemesi (O10; ekran-gorunus.js) ---------- */
+  .onizleme.dama { margin: 0 0 var(--a3); background-color: var(--dama-1);
+    background-image: linear-gradient(45deg,var(--dama-2) 25%,transparent 25%,transparent 75%,var(--dama-2) 75%),linear-gradient(45deg,var(--dama-2) 25%,transparent 25%,transparent 75%,var(--dama-2) 75%);
+    background-size: 24px 24px; background-position: 0 0, 12px 12px; }
+  /* Yan panelde önizleme üstte yapışık: renk/boyut değiştirirken sonuç hep görünür (alçak ekranda yer kaplamasın diye sadece yeterli yükseklikte) */
+  @media (min-height: 700px) { .panel .onizleme.dama { position: sticky; top: calc(-1 * var(--a5)); z-index: 1; } }

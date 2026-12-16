@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr" class="gorunum-yonga">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Sadece bu bilgisayardaki dosyalar; dışarıdan hiçbir şey yüklenmez -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src file:; style-src file:; font-src file:; img-src file: data:">
+<meta name="referrer" content="no-referrer">
+<title data-t="masaustu.kullanilamaz.baslik">yongastream kullanılamıyor</title>
+<!-- "Program kullanılamaz" penceresi (HG 3. parça; masaustu/kullanilamaz.mjs açar). Ş9 şablonu (TASARIM.md): Karşılama'nın kutusu;
+     sayfanın kendi stili yok, hepsi motordan. Sunucu çalışmasa da açılsın diye dosyadan yüklenir; yazılar ana süreçten (dil motoru) gelir. -->
+<link rel="stylesheet" href="turkmorfizm/olcu.css">
+<link rel="stylesheet" href="css/tasarim.css">
+<link rel="stylesheet" href="turkmorfizm/turkmorfizm.css">
+<link rel="stylesheet" href="css/temel.css">
+<link rel="stylesheet" href="turkmorfizm/parcalar.css">
+<link rel="stylesheet" href="turkmorfizm/bilesenler.css">
+<link rel="stylesheet" href="css/yonga.css">
+</head>
+<body>
+<main class="karsilama">
+<div class="krs-kutu" role="alertdialog" aria-labelledby="baslik" aria-describedby="neden">
+  <div class="krs-sayfa">
+  <h2 id="baslik" data-t="masaustu.kullanilamaz.baslik">yongastream kullanılamıyor</h2>
+  <p id="neden" data-t="masaustu.kullanilamaz.ana">Programda beklenmedik bir sorun oldu.</p>
+  <p class="krs-not gizli" id="durum" role="status"></p>
+  <div class="krs-alt">
+    <button class="dugme" id="sorun" data-t="masaustu.kullanilamaz.sorunBildir">Sorun bildir</button>
+    <button class="dugme ana" id="yeniden" data-t="masaustu.kullanilamaz.yenidenBaslat">Yeniden başlat</button>
+  </div>
+  </div>
+</div>
+</main>
+<script src="js/kullanilamaz.js"></script>
+</body>
+</html>

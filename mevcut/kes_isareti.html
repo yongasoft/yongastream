@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>yongastream · Kesme işareti</title>
+<!-- OBS'te saydam bir katman: telefondaki "Burayı kes" düğmesi basılı tutulduğu sürece görünür.
+     Kayıtta montaj sırasında kolay bulunsun diye bütün kareyi parlak renge boyar. -->
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  #kes { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    background: rgba(255, 0, 170, .72); box-shadow: inset 0 0 0 2.2vw var(--yazi, #fff); }
+  #kes.acik { display: flex; }
+  #kes b { font: 900 13vw/1.05 "Segoe UI", system-ui, Arial, sans-serif; color: var(--yazi, #fff); letter-spacing: .02em;
+    text-shadow: 0 .6vw 0 var(--golge, rgba(0, 0, 0, .55)); text-align: center; padding: 0 5vw; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div id="kes"><b id="yazi" data-t="m.kes.yazi">✂ BURAYI KES</b></div>
+<script src="/dil/dil.js"></script>
+<script src="canli.js"></script>
+<script>
+  var kutu = document.getElementById("kes"), z = null, asilYazi = window.T ? T("m.kes.yazi") : "✂ BURAYI KES"; // dil-tr (yedek)
+  // yazi: kurgu işareti düğmesinden gelen geçici yazı (ör. "SESİ DÜZELT"); kapanınca ayarlı yazıya döner
+  function goster(acik, yazi) {
+    clearTimeout(z);
+    document.getElementById("yazi").textContent = acik && yazi ? String(yazi).slice(0, 40) : asilYazi;
+    kutu.classList.toggle("acik", !!acik);
+    // "Bırakıldı" bilgisi gelmezse (Wi-Fi koptu) işaret takılı kalmasın
+    if (acik) z = setTimeout(function () { kutu.classList.remove("acik"); }, 15000);
+  }
+  // Görünüm (Ekranlar → Kesme işareti): yazı, renk, zeminin saydamlığı. Yazı rengi zemine göre açık/koyu seçilir.
+  function uygula(k) {
+    k = k || {};
+    var yazi = String(k.yazi == null ? asilYazi.replace("✂ ", "") : k.yazi).slice(0, 40), r = String(k.renk || "").replace("#", "");
+    if (!/^[0-9a-fA-F]{6}$/.test(r)) r = "ff00aa";
+    var n = parseInt(r, 16), kr = n >> 16, kg = (n >> 8) & 255, kb = n & 255;
+    var s = Number(k.saydam); if (!isFinite(s)) s = 72; s = Math.max(0, Math.min(100, s));
+    var parlak = (kr * 299 + kg * 587 + kb * 114) / 1000 > 150;
+    kutu.style.background = "rgba(" + kr + "," + kg + "," + kb + "," + (s / 100) + ")";
+    // Zemin yokken (sadece çerçeve ve yazı) yazı ve çerçeve seçilen renkte olur
+    kutu.style.setProperty("--yazi", s === 0 ? "#" + r : parlak ? "#0b0e0f" : "#fff");
+    kutu.style.setProperty("--golge", s === 0 || !parlak ? "rgba(0,0,0,.55)" : "rgba(255,255,255,.45)");
+    asilYazi = "✂" + (yazi ? " " + yazi : "");
+    if (!kutu.classList.contains("acik")) document.getElementById("yazi").textContent = asilYazi;
+  }
+  var p = new URLSearchParams(location.search);
+  if (p.get("yazi") !== null || p.get("renk")) uygula({ yazi: p.get("yazi"), renk: p.get("renk"), saydam: p.get("saydam") });
+  // ?deneme=1 (Ekranlar bölümündeki önizleme) ya da dosyadan açılış: sunucuya bağlanmaz, işaret hep görünür
+  var deneme = /[?&]deneme=1/.test(location.search);
+  var bagli = !deneme && window.yongaCanli({ ayarlar: function (E) { uygula(E.kes); }, komut: function (tur, veri) { if (tur === "kesGoster") goster(veri && veri.acik === true, veri && veri.yazi); } });
+  if (!bagli) kutu.classList.add("acik");
+</script>
+</body>
+</html>

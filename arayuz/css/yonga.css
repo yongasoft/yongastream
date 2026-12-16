@@ -1,0 +1,151 @@
+/* yongastream · yonga.css · TÜRKMORFİZM'İN YONGASTREAM KATI (TASARIM.md → "Türkmorfizm"): ortak kütüphane (turkmorfizm/) dışında kalan,
+   bu programa özel öğeler (yan/alt menü, panel düğmesi, programın pencereleri, Ayarlar). Ortak kurallar turkmorfizm/bilesenler.css'te.
+   index.html, vitrin.html ve turkmorfizm/vitrin.html en son stil olarak yükler. Her seçici .gorunum-yonga ile başlar:
+   Sade koyu bu kurallardan etkilenmez. Değerler sadece tasarim.css değişkenleri (3d bölümü); elle renk/px yok.
+   Motifler işlevlidir (süs değil): desen = zemin, ikat = "açık", çintemani = "kayıtta/yayında", sedef = "Sahip", yıldız = "bekle",
+   Çuvaş şeridi = "açılan pencere", kaya resmi = "boş", lale = "kaydedildi". Menüde ve bölüm başlıklarında motif yok. */
+
+/* ---------- 1. Programın çubukları ve satırları: çizgi yerine ton farkı (genel kart/düğme kuralları bilesenler.css 1) ---------- */
+.gorunum-yonga nav.menu, .gorunum-yonga .ust, .gorunum-yonga .ayar-bas, .gorunum-yonga .ayar-alt, .gorunum-yonga .panel-alt { border-color: transparent; }
+.gorunum-yonga .sahte { border-color: transparent; }
+/* Üst çubuk (sayfa başlığı): yan menü gibi yüzen tek yüzey; bütün sayfalarda aynı. Başlık yazısı seçilmez. Telefonda tam genişlik, altta mukarnas gölgesi */
+.gorunum-yonga .ust { position: relative; z-index: 2; margin: var(--a2) var(--a2) 0; border-radius: var(--kose-4); background: var(--yuzey); box-shadow: var(--y-kart-golge); }
+.gorunum-yonga .ust h1 { -webkit-user-select: none; user-select: none; font-weight: var(--kalin-cok); }
+@media (max-width: 760px) { .gorunum-yonga .ust { margin: 0; border-radius: 0; box-shadow: var(--golge-alt); } }
+.gorunum-yonga .sayfa-satir, .gorunum-yonga .cihaz-cip { border-color: transparent; background: var(--yuzey); }
+.gorunum-yonga .sayfa-satir.ekle-satir { border-color: var(--cizgi-guclu); background: none; }
+@media (hover: hover) { .gorunum-yonga .sayfa-satir:not(.secili):hover, .gorunum-yonga .cihaz-cip:not(.secili):hover { border-color: transparent; background: var(--yuzey2); } }
+.gorunum-yonga .yardim-dugme { border-color: transparent; }
+.gorunum-yonga .rehber details { border-color: transparent; box-shadow: var(--y-kart-golge); }
+
+/* ---------- 4. Liste satırında seçili: sol kenarda ince sinyal çizgisi (satır biçimli öğe) ---------- */
+.gorunum-yonga .sayfa-satir.secili, .gorunum-yonga .cihaz-cip.secili, .gorunum-yonga .cihaz-satir.secili, .gorunum-yonga .obs-sahne.secili {
+  border-color: transparent; box-shadow: var(--y-secili-isik);
+  background:
+    linear-gradient(var(--sinyal), var(--sinyal)) left center / var(--sinyal-kalin) 56% no-repeat,
+    radial-gradient(ellipse at left, var(--sinyal-isik), transparent 70%) left center / var(--a3) 80% no-repeat,
+    var(--yuzey2);
+}
+
+/* 6. Panel düğmesi (üst ışık, içe çöken basış, etkin hâl, KAYIT/YAYINDA rozeti): turkmorfizm/panel-dugmesi.css sonunda (P3) */
+
+/* ---------- 15. Yan menü (fareli bilgisayar): yüzen ince hap; simgede sıvı cam balon (yaylı pop), ipucu ayrı öğe (Parca, .p-ipucu) ----------
+   Menüde motif yok. Pencere kısalınca hap ve balonlar küçülür: öğe boyu --menu-oge (vh'ye bağlı), sığmazsa öğeler esneyerek kısalır
+   (balon hep yuvarlak kalır, yüksekliğe göre); hiçbir simge taşmaz. Çok kısa pencerede bant kendi içinde kayar. */
+@media (hover: hover) and (pointer: fine) {
+  html.gorunum-yonga { --menu-oge-tam: clamp(calc(28 * var(--u)), 5.2vh, calc(42 * var(--u))); --menu-oge: var(--menu-oge-tam); --menu-alt-oge: calc(var(--menu-oge-tam) * .84); }
+  html.gorunum-yonga nav.menu { width: calc(var(--menu-oge) + 2 * var(--a25)); margin: var(--a35) 0 var(--a35) var(--a35); padding: var(--a25) 0;
+    border: 0; border-radius: var(--kose-tam); background: var(--yuzey); box-shadow: var(--y-kart-golge); align-items: center; gap: var(--a1);
+    align-self: stretch; max-height: calc(100% - 2 * var(--a35)); position: relative; z-index: 1; } /* tam boy: alt kenarı içeriğin alt çizgisiyle (Kaydet çubuğu) aynı (Z-9) */
+  html.gorunum-yonga nav.menu .menu-ayirici { flex: none; }
+  /* Üst çubuk ile yan menü hizası (karar 8.12): ikisi aynı üst çizgide başlar; logo bloğu üst çubukla aynı yükseklikte, ortada */
+  html.gorunum-yonga { --ust-boy: calc(var(--dokun) + 2 * var(--a25)); }
+  html.gorunum-yonga nav.menu { padding-top: 0; }
+  html.gorunum-yonga nav.menu .logo { height: var(--ust-boy); display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; padding-block: 0; }
+  html.gorunum-yonga nav.menu .logo { flex: none; font-size: var(--sabit-1); letter-spacing: 0; padding: 0; line-height: var(--satir-sik); }
+  html.gorunum-yonga nav.menu button:not(.rozet) { position: relative; flex: 0 1 var(--menu-oge); width: var(--menu-oge); height: auto; min-height: calc(24 * var(--u)); padding: 0;
+    border-radius: var(--kose-tam); background: none; color: var(--simge-renk); display: flex; align-items: center; justify-content: center; }
+  html.gorunum-yonga nav.menu button:not(.rozet)::before { content: ""; position: absolute; top: 0; left: 50%; translate: -50% 0; height: 100%; max-width: 100%; aspect-ratio: 1; border-radius: var(--kose-tam); background: var(--balon-zemin); box-shadow: var(--balon-golge);
+    transform: scale(.2); opacity: 0; transition: transform var(--sure-4) var(--egri-yay), opacity var(--sure-2); }
+  html.gorunum-yonga nav.menu button svg { position: relative; width: min(var(--simge-3), 70%); height: auto; aspect-ratio: 1; max-height: 70%; color: inherit; transition: transform var(--sure-4) var(--egri-yay); }
+  html.gorunum-yonga nav.menu button:not(.rozet):hover { background: none; color: var(--yazi); }
+  html.gorunum-yonga nav.menu button.secili::before { transform: none; opacity: 1; }
+  html.gorunum-yonga nav.menu button:not(.rozet):hover::before { transform: scale(1.08); opacity: 1; }
+  html.gorunum-yonga nav.menu button:not(.rozet):not(.secili):hover::before { background: var(--balon-ustune-zemin); } /* tema renginde balon (I10) */
+  html.gorunum-yonga nav.menu button:not(.rozet):hover svg { transform: scale(1.25); }
+  html.gorunum-yonga nav.menu button.secili { background: none; color: var(--vurgu-metin); }
+  html.gorunum-yonga nav.menu button.secili svg { color: var(--vurgu-metin); }
+  html.gorunum-yonga nav.menu button.secili::before { background: var(--balon-secili-zemin); box-shadow: var(--balon-secili-golge); }
+  html.gorunum-yonga nav.menu button:not(.rozet):active::before { transform: scale(.94); transition-duration: var(--sure-1); }
+  html.gorunum-yonga nav.menu .menu-ayirici { width: calc(var(--menu-oge) * .5); margin: var(--a1) auto; }
+  /* Navigation rail (P3, karar 8.12): seçili öğede simgenin altında kısa adı (yazı boyuyla büyümez, hapın içinde kalır); diğerleri sadece simge, ipucu kalır */
+  /* Seçili öğe: balon + ad tek birim; aralarında jetonlu boşluk, ad hapın tam ortasında, okunur boy (yazı seçimiyle büyümez, hap taşmaz) (0c) */
+  html.gorunum-yonga nav.menu { width: calc(var(--menu-oge) + 2 * var(--a35)); }
+  html.gorunum-yonga nav.menu button.secili:not(.rozet) { flex: none; width: 100%; height: auto; flex-direction: column; justify-content: flex-start; align-items: center;
+    gap: var(--a1); font-size: var(--sabit-3); font-weight: var(--kalin-kalin); line-height: var(--satir-sik); white-space: nowrap; text-align: center; padding: 0 0 var(--a15); }
+  /* Ad hep tek satır (Z3-38: iki satıra düşen ad alttaki simgeleri kaydırıyordu); uzun bölüm adının menüde kısası var (DZ_BOLUMLERI kisa) */
+  html.gorunum-yonga nav.menu button.secili:not(.rozet)::before { height: var(--menu-oge); }
+  html.gorunum-yonga nav.menu button.secili:not(.rozet) svg { flex: none; margin-block: calc(var(--menu-oge) * .27); max-height: none; }
+  /* Başlıklar ve altlarında açılan maddeler (Parca.menuGruplari; karar 15.12): simge öğenin boyuyla küçülür; kısa pencerede öğeler ezilmez,
+     logo ile zil yerinde kalır, aradaki gruplar kayar. Açık sayfanın adı bandın içinde kalır: boşluktan alta iner, sığmayan sözcük bölünür */
+  html.gorunum-yonga nav.menu > :not(.p-menu-gruplar) { flex-shrink: 0; }
+  html.gorunum-yonga nav.menu .p-menu-grup button { flex: none; height: var(--menu-oge); }
+  html.gorunum-yonga nav.menu .p-menu-grup > .burada { color: var(--vurgu-metin); }
+  html.gorunum-yonga nav.menu .p-menu-alt button:not(.secili) svg { width: var(--simge-2); }
+  html.gorunum-yonga nav.menu .p-menu-alt button.secili svg { width: var(--simge-2); margin-block: calc((var(--menu-oge) - var(--simge-2)) / 2); }
+  html.gorunum-yonga nav.menu .p-menu-grup button.secili { height: auto; }
+  html.gorunum-yonga nav.menu .p-menu-alt button.secili { font-size: var(--sabit-2); }
+  html.gorunum-yonga nav.menu .p-menu-ad { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+  html.gorunum-yonga nav.menu .p-menu-alt .p-menu-ad { max-width: none; width: calc(var(--menu-oge-tam) + 2 * var(--a35)); margin-inline: calc(-1 * var(--a1)); } /* bandın tam eni */
+  html.gorunum-yonga nav.menu .p-menu-ad.olc { overflow-wrap: normal; }
+  html.gorunum-yonga nav.menu .p-menu-ad.dar { font-size: var(--sabit-1); }
+  /* OBS durumu: motorun durum simgesi (.p-durum-simge; ortak.js "OBS durumu"); düğmenin kendisi öbürleriyle aynı */
+}
+
+/* ---------- 16. Telefon ve tablet kabuğu (fareli bilgisayar dışı): alt menü yüzen hap, seçili bölüm sıvı cam balon ----------
+   Menünün ölçüleri değişmez (js/cihazlar.js alanHesapla aynı sayıları kullanır): hap, menünün kendi kutusu içinde ::before ile çizilir.
+   Menüde motif yok. Alt çubuğun satırı zemin rengiyle örtülmez (arkadaki desen sürer). */
+html.gorunum-yonga .alt-cubuk-kap { background: none; }
+@media not all and (hover: hover) and (pointer: fine) {
+  /* Navigation rail (P3): telefonda ve tablette de sadece seçili bölümün adı yazar */
+  html.gorunum-yonga nav.menu button:not(.rozet):not(.secili) { font-size: 0; gap: 0; }
+  html.gorunum-yonga nav.menu button.secili:not(.rozet) { gap: var(--a1); font-size: var(--sabit-3); font-weight: var(--kalin-kalin); white-space: nowrap; }
+  html.gorunum-yonga nav.menu button:not(.rozet) { transition: color var(--sure-2), background-color var(--sure-2), box-shadow var(--sure-3) var(--egri-yay); }
+  html.gorunum-yonga nav.menu button.secili:not(.rozet) { background: var(--balon-secili-zemin); box-shadow: var(--balon-secili-golge); color: var(--vurgu-metin); border-radius: var(--kose-4); }
+  html.gorunum-yonga nav.menu button:not(.rozet):active { background: var(--balon-zemin); box-shadow: var(--balon-golge); }
+  html.gorunum-yonga nav.menu button.secili svg { color: var(--vurgu-metin); }
+  html.gorunum-yonga nav.menu button svg { color: var(--simge-renk); }
+}
+/* Dik telefonda alt menü: kenarlardan ve alt güvenli boşluktan uzak yüzen hap. Bölümler sığmazsa hap içinde yana kayar: öğeler
+   hapın kenarında kesilir (kayabildiği belli), kaydırınca öğe başına oturur */
+@media (max-width: 760px) and (orientation: portrait) and (not ((hover: hover) and (pointer: fine))) {
+  html.gorunum-yonga nav.menu { border-top-color: transparent; margin: 0 var(--a2) calc(var(--a1) + env(safe-area-inset-bottom)); padding: var(--a1);
+    border-radius: var(--kose-5); background: var(--yuzey); box-shadow: var(--y-kart-golge); scroll-snap-type: x proximity; scroll-padding-inline: var(--a1); }
+  html.gorunum-yonga nav.menu button { scroll-snap-align: start; flex: 1 0 calc(60 * var(--u)); }
+}
+
+/* ---------- 17. Programa özel öğelerde Türkmorfizm kalıpları (ortak kütüphanedeki kuralların yongastream öğelerine bağlanması) ---------- */
+.gorunum-yonga .sayfalar button.secili, .gorunum-yonga .sahte-oge.secili { background: var(--yuzey); color: var(--yazi); box-shadow: var(--y-hap-golge), var(--y-secili-isik); }
+.gorunum-yonga .sayfalar button { border-color: transparent; background: var(--yuzey2); border-radius: var(--kose-tam); }
+/* Form alanındaki bölmeli seçim (Ayarlar, pencereler): seçenekler eşit genişlikte (en uzun seçeneğe göre; hücre en uzun kelimeden dar olmaz), tek sıra.
+   Sığmazsa sıra bölünmez: seçenek yazısı kendi düğmesinde iki satıra iner (dar telefon, çok büyük yazı) */
+.gorunum-yonga .alan > .segment:not(.tam) { display: inline-grid; grid-auto-flow: column; grid-auto-columns: minmax(min-content, 1fr); width: fit-content; max-width: 100%; overflow: visible; }
+.gorunum-yonga .alan > .segment:not(.tam) button { min-width: 0; max-width: none; white-space: normal; text-wrap: balance; overflow-wrap: normal; }
+/* 5 ve daha çok seçenek (Z-15): tek sıraya sığmaz; seçenekler kendi boyunda (tek satır) alta sarar, satırı doldurur; satırdan uzun seçenek kendi içinde iki satıra iner (yan panelde yatay kaydırma yok) */
+.gorunum-yonga .alan > .segment:not(.tam):has(> button:nth-child(5)) { display: flex; flex-wrap: wrap; width: 100%; }
+.gorunum-yonga .alan > .segment:not(.tam):has(> button:nth-child(5)) > button { flex: 1 1 auto; max-width: 100%; }
+@media (max-width: 760px) {
+  .gorunum-yonga .alan > .segment:not(.tam) button { padding-inline: var(--a15); font-size: var(--boy-3); }
+  /* Telefonda bütün bölmeli seçimler satırın tamamı, eşit hücreli (aynı karttaki seçimler aynı genişlik; P3, karar 8.12) */
+  .gorunum-yonga .alan > .segment:not(.tam) { display: grid; width: 100%; grid-auto-columns: minmax(min-content, 1fr); }
+}
+/* Dar telefonda 5 ve daha çok seçenek: tek sırada okunmaz; eşit hücreli 3 sütunlu düzen (6 seçenek 3 × 2) */
+@media (max-width: 480px) {
+  .gorunum-yonga .alan > .segment:not(.tam):has(> button:nth-child(5)) { display: grid; grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+}
+/* Dar bilgisayar penceresi (I1: yan menü hep yanda, içeriğe az yer kalır): 3 ve daha çok seçenek 2 sütunlu eşit hücre */
+@media (max-width: 480px) and (hover: hover) and (pointer: fine) {
+  .gorunum-yonga .alan > .segment:not(.tam):has(> button:nth-child(3)) { display: grid; grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+}
+/* Sunucu bağlantı şeridi (Parca.durum şerit; ortak.js durumSeridiKur): içerik alanının üstünde, bölümün kenar boşluğuyla hizalı.
+   Fareli bilgisayarda üst kenarı sol menünün üst kenarıyla aynı çizgide (menünün üst boşluğu --a35); menü şerit olsa da olmasa da yerinde (Z5-1). */
+main > .p-durum-serit { flex: none; margin: var(--a3) var(--a3) 0; }
+@media (hover: hover) and (pointer: fine) { html.gorunum-yonga main > .p-durum-serit { margin: var(--a35) calc(var(--a5) + var(--kaydirma-cubugu)) 0 var(--a5); } }
+@media (max-width: 760px) and (orientation: portrait) {
+  main > .p-durum-serit { margin-top: calc(var(--a3) + env(safe-area-inset-top)); }
+  /* çentik payı bir kez: görünen şerit aldıysa ondan sonraki şerit ve bölüm almaz */
+  main > .p-durum-serit:not(.gizli) ~ .p-durum-serit { margin-top: var(--a3); }
+  html.gorunum-yonga main > .p-durum-serit:not(.gizli) ~ .bolum { padding-top: var(--a3); }
+}
+/* Program bağlantısı kopukken (ortak.js body.sunucu-yok; C kartı): Panel düğmeleri soluk ve basılmaz (sönük düğmeyle aynı soluk;
+   klavyeye karşı ızgara inert, ortak.js) */
+body.sunucu-yok #bolum-deck .tus { opacity: var(--sonuk); pointer-events: none; }
+.gorunum-yonga .dz-menu { box-shadow: var(--y-yuzen-golge); } /* açılır menü = mukarnas 2. basamak (pencere 3.) */
+/* Karşılama penceresi ve Düzenleyici açılır menüsü: ortak pencere kalıbı (bilesenler.css 10; menü = mukarnas 2. basamak) */
+.gorunum-yonga .krs-kutu, .gorunum-yonga .dz-menu { background-color: var(--yuzey-ust); border-color: transparent; box-shadow: var(--y-ust-golge); } /* köşebent: Türkmorfizm bilesenler 10 */
+.gorunum-yonga .dz-menu { box-shadow: var(--y-yuzen-golge); }
+.gorunum-yonga .panel { background-color: var(--yuzey-ust); border-color: transparent; box-shadow: var(--y-ust-golge); }
+/* Pencere köşebentleri ve alttaki Çuvaş şeridi motordan (bilesenler.css 10, Z7 M) */
+
+/* Sayfa başlık şeridi yok (P3, karar 8.12): .ust motorun .p-okuyucu sınıfıyla görünmez (index.html); sayfa adı menüde seçili öğenin altında */
+@media (max-width: 760px) and (orientation: portrait) { html.gorunum-yonga main > .bolum { padding-top: calc(var(--a3) + env(safe-area-inset-top)); } } /* başlık şeridi yokken çentik payı */

@@ -1,0 +1,49 @@
+{
+  "aciklama": "Korunacaklar listesi (Beğenilenler; TASARIM.md 0h, Bitig). Tanımı değişirse tasarim-denetim uyarır. Bilerek değiştirildiyse: npm run tasarim-denetim -- --korunacak-onayla",
+  "ogeler": [
+    {
+      "ad": "OLED teması ve hafif parlama",
+      "dosya": "arayuz/turkmorfizm/turkmorfizm.css",
+      "bas": "^\\.gorunum-yonga\\.tema-oled, html\\[data-tema=\"oled\"\\]\\.gorunum-yonga \\{",
+      "son": "^\\}",
+      "ozet": "b88c48fea02b"
+    },
+    {
+      "ad": "Dönen sekiz köşeli yıldız (yükleniyor)",
+      "dosya": "arayuz/turkmorfizm/bilesenler.css",
+      "bas": "p-yildiz|yildizDon",
+      "ozet": "edf3852ba422"
+    },
+    {
+      "ad": "Tema renkleri (pasteller + güçlüler)",
+      "dosya": "arayuz/turkmorfizm/turkmorfizm.css",
+      "bas": "--y-tema-",
+      "ozet": "93a19f879f3d"
+    },
+    {
+      "ad": "Renk seçimi (Parca.renkSecici)",
+      "dosya": "arayuz/turkmorfizm/parcalar-girdi.js",
+      "bas": "^  function renkSecici\\(",
+      "son": "^  \\}",
+      "ozet": "b968396649e2"
+    },
+    {
+      "ad": "Keskin köşe varsayılan",
+      "dosya": "arayuz/turkmorfizm/olcu.css",
+      "bas": "--kose-carpan:",
+      "ozet": "4f43158d9fc0"
+    },
+    {
+      "ad": "İkat anahtar",
+      "dosya": "arayuz/turkmorfizm/turkmorfizm.css",
+      "bas": "--desen-ikat",
+      "ozet": "42a066c9a7d9"
+    },
+    {
+      "ad": "İkat anahtar (kural)",
+      "dosya": "arayuz/turkmorfizm/bilesenler.css",
+      "bas": "desen-ikat",
+      "ozet": "24a099aaaeac"
+    }
+  ]
+}

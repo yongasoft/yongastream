@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Yayın Paneli</title>
+<style>
+  :root { --vurgu: #53FC18; --zemin: #0b0e0f; --kart: #141a17; --cizgi: #26302b; --soluk: #8a978f; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--zemin); color: #eef3ef;
+    font-family: "Segoe UI", "Inter", Arial, sans-serif; font-size: 15px;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    padding: 18px 28px; border-bottom: 1px solid var(--cizgi); position: sticky; top: 0;
+    background: rgba(11,14,15,.96); z-index: 5;
+  }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: 3px; }
+  header h1 span { color: var(--vurgu); }
+  .yerel { color: var(--soluk); font-size: 13px; }
+  .yerel b { color: var(--vurgu); }
+  main { display: grid; grid-template-columns: minmax(360px, 460px) 1fr; gap: 24px; padding: 24px 28px 60px; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 18px 20px; margin-bottom: 18px; }
+  section h2 { margin: 0 0 14px; font-size: 13px; letter-spacing: 2px; color: var(--vurgu); text-transform: uppercase; }
+  label.alan { display: block; margin-bottom: 12px; }
+  label.alan > span { display: block; font-size: 12px; color: var(--soluk); margin-bottom: 5px; }
+  input[type=text], select {
+    width: 100%; font: inherit; color: #fff; background: #0e1311; border: 1px solid var(--cizgi);
+    border-radius: 8px; padding: 8px 10px;
+  }
+  input[type=text]:focus, select:focus { outline: none; border-color: var(--vurgu); }
+  .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .renkler { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .renkler button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; }
+  .renkler button.secili { border-color: #fff; }
+  input[type=color] { width: 44px; height: 32px; border: none; background: none; padding: 0; cursor: pointer; }
+  .dosya { display: flex; gap: 8px; }
+  .dosya input[type=text] { flex: 1; }
+  button.kucuk, label.kucuk, .dosya label {
+    font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    background: #1d2621; color: #fff; border: 1px solid var(--cizgi); border-radius: 8px; padding: 8px 12px;
+  }
+  button.kucuk:hover, label.kucuk:hover, .dosya label:hover { border-color: var(--vurgu); }
+  .dosya input[type=file] { display: none; }
+  .bilgi { font-size: 12px; color: var(--soluk); margin-top: 6px; line-height: 1.45; }
+  .bilgi.iyi { color: #7ee06a; }
+  .bilgi.uyari { color: #ffc44d; }
+  .onay { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; margin-top: 4px; }
+  .onay input { accent-color: var(--vurgu); width: 17px; height: 17px; }
+  .ekran { border-top: 1px solid var(--cizgi); padding-top: 12px; margin-top: 12px; }
+  .ekran:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+  .ekran h3 { margin: 0 0 8px; font-size: 14px; }
+
+  .ciktilar { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 18px; }
+  .cikti { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; overflow: hidden; }
+  .cikti .bas { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; }
+  .cikti .bas b { font-size: 15px; }
+  .cikti .bas small { color: var(--soluk); }
+  .onizleme { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #000; }
+  .onizleme.seffaf {
+    background-color: #2a2f2c;
+    background-image: linear-gradient(45deg,#353b37 25%,transparent 25%,transparent 75%,#353b37 75%),
+                      linear-gradient(45deg,#353b37 25%,transparent 25%,transparent 75%,#353b37 75%);
+    background-size: 24px 24px; background-position: 0 0, 12px 12px;
+    aspect-ratio: 5/3;
+  }
+  .onizleme iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .adres { display: flex; gap: 8px; padding: 12px 16px 16px; }
+  .adres input { flex: 1; font-family: Consolas, monospace; font-size: 12px; color: #b9c6bd; }
+  .kopyala {
+    font: inherit; font-weight: 800; cursor: pointer; border: none; border-radius: 8px; padding: 8px 16px;
+    background: var(--vurgu); color: #0b0e0f; min-width: 96px;
+  }
+  .rehber { font-size: 14px; line-height: 1.6; color: #cfd8d2; }
+  .rehber ol { margin: 0; padding-left: 20px; }
+  .rehber code { background: #0e1311; padding: 1px 6px; border-radius: 5px; color: var(--vurgu); }
+  .alt-butonlar { display: flex; gap: 8px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>YAYIN <span>PANELİ</span></h1>
+  <div class="yerel">Her şey <b>bu bilgisayarda</b> kalır. İnternete hiçbir şey gönderilmez, giriş ya da şifre yok.</div>
+</header>
+
+<main>
+  <div>
+    <section>
+      <h2>Genel görünüm</h2>
+      <label class="alan"><span>Vurgu rengi</span></label>
+      <div class="renkler" id="renkler" style="margin:-6px 0 14px">
+        <input type="color" id="renk" title="Kendi rengini seç">
+      </div>
+
+      <label class="alan"><span>Logo (şeffaf PNG önerilir, yaklaşık 600×200)</span>
+        <div class="dosya">
+          <input type="text" id="logo" placeholder="ör. logo.png (boş bırakırsan logo yok)">
+          <label>Seç<input type="file" id="logoSec" accept="image/*"></label>
+        </div>
+        <div class="bilgi" id="logoBilgi"></div>
+      </label>
+
+      <label class="alan"><span>Arka plan görseli (üç ekranda da)</span>
+        <div class="dosya">
+          <input type="text" id="arkaplan" placeholder="ör. arkaplan.jpg (boş bırakırsan ızgara)">
+          <label>Seç<input type="file" id="arkaplanSec" accept="image/*"></label>
+        </div>
+        <div class="bilgi" id="arkaplanBilgi">En iyisi 1920×1080 (16:9). Ekranı kaplaması için görsel ortalanır, oran farklıysa kenarları kırpılır. Üstüne okunurluk için hafif karartma eklenir.</div>
+      </label>
+
+      <label class="alan"><span>En alttaki hatırlatma yazısı</span>
+        <input type="text" id="hatirlatma">
+      </label>
+      <div class="bilgi">Logo ve arka plan dosyalarını bu panelle <b>aynı klasöre</b> koy (ör. C:\Yayin). "Seç" düğmesi sadece dosyanın adını alır.</div>
+    </section>
+
+    <section>
+      <h2>Ekranlar</h2>
+      <div class="ekran" data-tip="basliyor">
+        <h3>Yayın başlıyor</h3>
+        <label class="alan"><span>Başlık</span><input type="text" data-alan="baslik"></label>
+        <div class="ikili">
+          <label class="alan"><span>Geri sayım</span><select data-alan="dk"></select></label>
+          <label class="onay"><input type="checkbox" data-alan="ses"> Süre bitince zil çal</label>
+        </div>
+      </div>
+      <div class="ekran" data-tip="mola">
+        <h3>Mola</h3>
+        <label class="alan"><span>Başlık</span><input type="text" data-alan="baslik"></label>
+        <div class="ikili">
+          <label class="alan"><span>Geri sayım</span><select data-alan="dk"></select></label>
+          <label class="onay"><input type="checkbox" data-alan="ses"> Süre bitince zil çal</label>
+        </div>
+      </div>
+      <div class="ekran" data-tip="ara">
+        <h3>Kısa ara (sayaç yok)</h3>
+        <label class="alan"><span>Başlık</span><input type="text" data-alan="baslik"></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Sosyal medya bandı</h2>
+      <div class="bilgi" style="margin:-6px 0 12px">Boş bıraktığın hesap bantta görünmez.</div>
+      <div class="ikili">
+        <label class="alan"><span>Kick</span><input type="text" id="kick" placeholder="kullanıcı adı"></label>
+        <label class="alan"><span>Instagram</span><input type="text" id="instagram"></label>
+        <label class="alan"><span>YouTube</span><input type="text" id="youtube"></label>
+        <label class="alan"><span>Twitch</span><input type="text" id="twitch"></label>
+        <label class="alan"><span>Her hesap ekranda (sn)</span><select id="sure"></select></label>
+        <label class="alan"><span>Turlar arası bekleme</span><select id="ara"></select></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Yedek</h2>
+      <div class="alt-butonlar">
+        <button class="kucuk" id="disa">Ayarları dosyaya kaydet</button>
+        <label class="kucuk" style="display:inline-block">Dosyadan yükle<input type="file" id="ice" accept=".json" style="display:none"></label>
+        <button class="kucuk" id="sifirla">Varsayılana dön</button>
+      </div>
+      <div class="bilgi">Bilgisayar değiştirirsen ya da tarayıcı verisini silersen ayarlarını bu dosyayla geri getirirsin.</div>
+    </section>
+  </div>
+
+  <div>
+    <div class="ciktilar" id="ciktilar"></div>
+    <section class="rehber" style="margin-top:18px">
+      <h2>OBS'e nasıl eklenir</h2>
+      <ol>
+        <li>Ayarlarını yap, ilgili ekranın <b>Kopyala</b> düğmesine bas.</li>
+        <li>OBS'te o tarayıcı kaynağına çift tıkla, <b>URL</b> kutusuna yapıştır. <b>Yerel dosya</b> kutusu işaretsiz kalsın.</li>
+        <li>Genişlik/yükseklik: ekranlar için <code>1920 × 1080</code>, sosyal bant için <code>1000 × 600</code>.</li>
+        <li><b>Tamam</b>'a bas. Yeni adres, OBS'te daha önce Etkileşim ile yaptığın değişikliklerin yerine geçer.</li>
+      </ol>
+      <div class="bilgi">Önizlemelerde zil kapalıdır ve bant daha sık döner. OBS'e giden adreste senin ayarların geçerlidir.</div>
+    </section>
+  </div>
+</main>
+
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var KLASOR = location.href.split("?")[0].split("#")[0].replace(/[^\/]*$/, "");
+  var ANAHTAR = "yayinPaneli_v1";
+
+  var VARSAYILAN = {
+    renk: "#53FC18", logo: "", arkaplan: "", hatirlatma: "Bu arada takip etmeyi unutma",
+    ekranlar: {
+      basliyor: { baslik: "Yayın birazdan başlıyor", dk: 5, ses: true },
+      mola:     { baslik: "Kısa bir mola veriyorum", dk: 2, ses: true },
+      ara:      { baslik: "Sahne geçiliyor" }
+    },
+    kick: "", instagram: "", youtube: "", twitch: "", sure: 7, ara: 45
+  };
+  var HAZIR_RENKLER = ["#53FC18", "#00E5FF", "#FFD400", "#FF7A00", "#FF2D55", "#9146FF"];
+
+  function kopya(o) { return JSON.parse(JSON.stringify(o)); }
+  function birlestir(taban, ek) {
+    var s = kopya(taban);
+    if (!ek || typeof ek !== "object") return s;
+    Object.keys(s).forEach(function (k) {
+      if (k === "ekranlar") {
+        Object.keys(s.ekranlar).forEach(function (t) {
+          var e = ek.ekranlar && ek.ekranlar[t];
+          if (e) Object.keys(s.ekranlar[t]).forEach(function (a) {
+            if (typeof e[a] === typeof s.ekranlar[t][a]) s.ekranlar[t][a] = e[a];
+          });
+        });
+      } else if (typeof ek[k] === typeof s[k]) s[k] = ek[k];
+    });
+    return s;
+  }
+  var A;
+  try { A = birlestir(VARSAYILAN, JSON.parse(localStorage.getItem(ANAHTAR))); } catch (e) { A = kopya(VARSAYILAN); }
+  var surum = Date.now().toString(36);
+
+  function kaydet() { try { localStorage.setItem(ANAHTAR, JSON.stringify(A)); } catch (e) {} }
+  function temiz(s) { return String(s || "").trim(); }
+  function hesapTemiz(s) { return temiz(s).replace(/^@/, "").replace(/^https?:\/\/[^\/]+\//i, "").replace(/[\/?#].*$/, ""); }
+
+  // ---------- Seçenek listeleri ----------
+  function secenekler(sel, liste, ek) {
+    liste.forEach(function (v) {
+      var o = document.createElement("option"); o.value = v; o.textContent = v + (ek || ""); sel.appendChild(o);
+    });
+  }
+  document.querySelectorAll('select[data-alan="dk"]').forEach(function (s) { secenekler(s, [1, 2, 3, 5, 10, 15, 20, 30], " dakika"); });
+  secenekler($("sure"), [5, 7, 10, 15], " sn");
+  secenekler($("ara"), [30, 45, 60, 120, 300, 600], " sn");
+
+  // ---------- Formu doldur ----------
+  function formuDoldur() {
+    $("renk").value = A.renk;
+    $("logo").value = A.logo; $("arkaplan").value = A.arkaplan; $("hatirlatma").value = A.hatirlatma;
+    document.querySelectorAll(".ekran").forEach(function (d) {
+      var e = A.ekranlar[d.dataset.tip];
+      d.querySelectorAll("[data-alan]").forEach(function (el) {
+        var a = el.dataset.alan;
+        if (el.type === "checkbox") el.checked = e[a]; else el.value = e[a];
+      });
+    });
+    ["kick", "instagram", "youtube", "twitch", "sure", "ara"].forEach(function (k) { $(k).value = A[k]; });
+    renkleriCiz();
+  }
+
+  function renkleriCiz() {
+    var kap = $("renkler");
+    kap.querySelectorAll("button").forEach(function (b) { b.remove(); });
+    HAZIR_RENKLER.forEach(function (r) {
+      var b = document.createElement("button");
+      b.style.background = r; b.title = r;
+      if (r.toLowerCase() === A.renk.toLowerCase()) b.className = "secili";
+      b.onclick = function () { A.renk = r; $("renk").value = r; degisti(); renkleriCiz(); };
+      kap.insertBefore(b, $("renk"));
+    });
+    document.documentElement.style.setProperty("--vurgu", A.renk);
+  }
+
+  // ---------- Formdan oku ----------
+  function formuOku() {
+    A.renk = $("renk").value;
+    A.logo = temiz($("logo").value); A.arkaplan = temiz($("arkaplan").value); A.hatirlatma = $("hatirlatma").value;
+    document.querySelectorAll(".ekran").forEach(function (d) {
+      var e = A.ekranlar[d.dataset.tip];
+      d.querySelectorAll("[data-alan]").forEach(function (el) {
+        var a = el.dataset.alan;
+        e[a] = el.type === "checkbox" ? el.checked : (a === "dk" ? parseFloat(el.value) : el.value);
+      });
+    });
+    ["kick", "instagram", "youtube", "twitch"].forEach(function (k) { A[k] = hesapTemiz($(k).value); });
+    A.sure = parseFloat($("sure").value); A.ara = parseFloat($("ara").value);
+  }
+
+  // ---------- Adresler ----------
+  function ekranAdresi(tip, onizleme) {
+    var e = A.ekranlar[tip], q = new URLSearchParams();
+    q.set("tip", tip);
+    if (e.dk != null) q.set("dk", e.dk);
+    q.set("baslik", e.baslik);
+    if (e.ses === false || onizleme) q.set("ses", "0");
+    q.set("renk", A.renk.replace("#", ""));
+    if (A.logo) q.set("logo", A.logo);
+    if (A.arkaplan) q.set("arkaplan", A.arkaplan);
+    q.set("hatirlatma", A.hatirlatma);
+    q.set("v", onizleme ? "o" + Date.now().toString(36) : surum);
+    return KLASOR + "mola_ekrani.html?" + q.toString();
+  }
+  function bantAdresi(onizleme) {
+    var q = new URLSearchParams();
+    ["kick", "instagram", "youtube", "twitch"].forEach(function (k) { q.set(k, A[k]); });
+    q.set("sure", onizleme ? 3 : A.sure);
+    q.set("ara", onizleme ? 2 : A.ara);
+    q.set("v", onizleme ? "o" + Date.now().toString(36) : surum);
+    return KLASOR + "sosyal_bant.html?" + q.toString();
+  }
+
+  var CIKTILAR = [
+    { ad: "Yayın başlıyor", olcu: "1920 × 1080", gen: 1920, yuk: 1080, adres: function (o) { return ekranAdresi("basliyor", o); } },
+    { ad: "Mola",           olcu: "1920 × 1080", gen: 1920, yuk: 1080, adres: function (o) { return ekranAdresi("mola", o); } },
+    { ad: "Kısa ara",       olcu: "1920 × 1080", gen: 1920, yuk: 1080, adres: function (o) { return ekranAdresi("ara", o); } },
+    { ad: "Sosyal medya bandı", olcu: "1000 × 600", gen: 1000, yuk: 600, seffaf: true, adres: bantAdresi }
+  ];
+
+  function ciktilariKur() {
+    var kap = $("ciktilar");
+    CIKTILAR.forEach(function (c) {
+      var kart = document.createElement("div"); kart.className = "cikti";
+      var bas = document.createElement("div"); bas.className = "bas";
+      var b = document.createElement("b"); b.textContent = c.ad;
+      var s = document.createElement("small"); s.textContent = c.olcu;
+      bas.appendChild(b); bas.appendChild(s);
+      var on = document.createElement("div"); on.className = "onizleme" + (c.seffaf ? " seffaf" : "");
+      var fr = document.createElement("iframe"); fr.width = c.gen; fr.height = c.yuk; fr.setAttribute("tabindex", "-1");
+      on.appendChild(fr);
+      var ad = document.createElement("div"); ad.className = "adres";
+      var inp = document.createElement("input"); inp.type = "text"; inp.readOnly = true;
+      var btn = document.createElement("button"); btn.className = "kopyala"; btn.textContent = "Kopyala";
+      btn.onclick = function () { kopyala(inp, btn); };
+      ad.appendChild(inp); ad.appendChild(btn);
+      kart.appendChild(bas); kart.appendChild(on); kart.appendChild(ad);
+      kap.appendChild(kart);
+      c.iframe = fr; c.kutu = on; c.girdi = inp;
+    });
+    window.addEventListener("resize", olcekle);
+  }
+  function olcekle() {
+    CIKTILAR.forEach(function (c) { c.iframe.style.transform = "scale(" + (c.kutu.clientWidth / c.gen) + ")"; });
+  }
+  function ciktilariGuncelle() {
+    CIKTILAR.forEach(function (c) { c.girdi.value = c.adres(false); c.iframe.src = c.adres(true); });
+    olcekle();
+  }
+
+  function kopyala(inp, btn) {
+    var bitti = function () { btn.textContent = "Kopyalandı ✓"; setTimeout(function () { btn.textContent = "Kopyala"; }, 1600); };
+    var eski = function () { inp.focus(); inp.select(); try { document.execCommand("copy"); bitti(); } catch (e) { btn.textContent = "Ctrl+C"; } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(bitti, eski);
+    else eski();
+  }
+
+  // ---------- Değişiklik ----------
+  var bekle;
+  function degisti() {
+    formuOku(); kaydet();
+    surum = Date.now().toString(36);
+    renkleriCiz();
+    CIKTILAR.forEach(function (c) { c.girdi.value = c.adres(false); });
+    clearTimeout(bekle);
+    bekle = setTimeout(ciktilariGuncelle, 500);
+  }
+  document.querySelectorAll("main input[type=text], main select, main input[type=checkbox], #renk").forEach(function (el) {
+    if (el.readOnly) return;
+    el.addEventListener("input", degisti); el.addEventListener("change", degisti);
+  });
+
+  // ---------- Görsel seçme ve oran kontrolü ----------
+  function gorselSec(secici, alan, bilgi, tur) {
+    secici.onchange = function () {
+      var f = secici.files && secici.files[0]; if (!f) return;
+      $(alan).value = f.name; degisti();
+      var url = URL.createObjectURL(f), img = new Image();
+      img.onload = function () {
+        var g = img.naturalWidth, y = img.naturalHeight, oran = g / y, el = $(bilgi), m;
+        if (tur === "arkaplan") {
+          if (Math.abs(oran - 16 / 9) < 0.02) {
+            m = g + "×" + y + " (16:9) ✓" + (g < 1920 ? " Ama 1920×1080'den küçük, biraz bulanık görünebilir." : " Tam uyuyor.");
+            el.className = "bilgi " + (g < 1920 ? "uyari" : "iyi");
+          } else {
+            var ad = Math.abs(oran - 21 / 9) < 0.08 ? "21:9" : (oran > 16 / 9 ? "16:9'dan geniş" : "16:9'dan dar");
+            m = g + "×" + y + " (" + ad + "). Ekranı kaplaması için " + (oran > 16 / 9 ? "sağı ve solu" : "üstü ve altı") + " kırpılacak. Önemli kısım ortada olsun.";
+            el.className = "bilgi uyari";
+          }
+        } else {
+          m = g + "×" + y + (/png|webp|gif|svg/i.test(f.type) ? "" : ". Bu format şeffaf olmaz, logonun arkasında kutu görünebilir; şeffaf PNG daha iyi.");
+          if (y > 600) m += " Ekranda en fazla 150 piksel yüksekliğe küçültülür.";
+          el.className = "bilgi" + (/png|webp|gif|svg/i.test(f.type) ? " iyi" : " uyari");
+        }
+        el.textContent = m + " Dosyanın bu panelle aynı klasörde olduğundan emin ol.";
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    };
+  }
+  gorselSec($("logoSec"), "logo", "logoBilgi", "logo");
+  gorselSec($("arkaplanSec"), "arkaplan", "arkaplanBilgi", "arkaplan");
+
+  // ---------- Yedek ----------
+  $("disa").onclick = function () {
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(A, null, 2)], { type: "application/json" }));
+    a.download = "yayin_ayarlari.json"; a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
+  $("ice").onchange = function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try { A = birlestir(VARSAYILAN, JSON.parse(r.result)); formuDoldur(); degisti(); }
+      catch (e) { alert("Bu dosya okunamadı."); }
+    };
+    r.readAsText(f); this.value = "";
+  };
+  $("sifirla").onclick = function () {
+    if (!confirm("Bütün ayarlar varsayılana dönsün mü?")) return;
+    A = kopya(VARSAYILAN); formuDoldur(); degisti();
+  };
+
+  formuDoldur();
+  ciktilariKur();
+  ciktilariGuncelle();
+</script>
+</body>
+</html>

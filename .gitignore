@@ -1,0 +1,22 @@
+# Bağımlılıklar ve üretilen dosyalar
+node_modules/
+dagitim/
+
+# Kişisel veri (asla yüklenmez)
+sunucu/veri/
+sunucu/baglantilar/youtube-kimlik.json
+sunucu/baglantilar/twitch-kimlik.json
+*.log
+
+# Denetimlerin yerel çıktıları
+gorsel-onayli/
+gorsel-fark/
+
+# Yayın kopyası işaretleri
+.yayin-kopyasi
+.yayin-hazir
+
+# Sistem dosyaları
+Thumbs.db
+desktop.ini
+.DS_Store

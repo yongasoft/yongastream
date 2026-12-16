@@ -1,0 +1,797 @@
+/* yongastream · parcalar.css · turkmorfizm/parcalar.js'in ürettiği hazır parçaların kendine özgü stilleri (TASARIM.md → "Hazır parçalar")
+   Var olan kalıplar (.dugme, .kart, .onay-kutu, .toast, .segment, .rozet, .bos-durum, .panel…) temel.css/panel.css/duzenleyici.css'te.
+   Burada sadece yeni parçalar; değerler sadece tasarim.css değişkenleri. */
+
+/* ---------- Seçilebilir yazı (Z-19, karar 9.12) ----------
+   Arayüz yazıları (başlık, etiket, düğme, rozet, telefon çerçevesindeki saat…) fareyle sürükleyince ya da uzun basınca seçilmez: tek
+   kural, bütün ekranlar. Seçilebilir kalan: yazı kutuları (input, textarea, düzenlenebilir alan), kod yazısı (code, pre, kbd, samp) ve
+   kullanıcının kopyalaması gereken değerler (.p-secilir: adres, parmak izi, eşleşme kodu, hata kayıtları; Parca.ayrinti'nin kutusu). */
+body { -webkit-user-select: none; user-select: none; }
+input, textarea, [contenteditable]:not([contenteditable=false]), code, pre, kbd, samp, .p-secilir { -webkit-user-select: text; user-select: text; }
+.p-secilir button { -webkit-user-select: none; user-select: none; }
+
+/* ---------- Liste satırı: [sol kutu] ad + alt yazı [sağ öğeler] ----------
+   Tek kalıp (7.12.2026): basılabilir satırın vurgusu (üzerine gelme, seçili) içeriğin dışına --satir-ic kadar taşar (eksi kenar
+   boşluğu: simge başlıklarla aynı hizada kalır, vurgu simge kutusuna yapışmaz); köşesi iç kutuyla eş merkezli (iç köşe + boşluk,
+   köşe çarpanıyla ölçeklenir: Keskin/Orta/Yuvarlak'ta aynı görünüm). Vurgulu satırda simge kutusu bir ton açılır (kaybolmaz). */
+.p-satir { --satir-ic: var(--a2); display: grid; grid-template-columns: var(--satir-on) minmax(0, 1fr) auto; gap: var(--a3); align-items: center;
+  padding: var(--a25) 0; border-bottom: var(--ayirici-cizgi); min-height: var(--dokun); }
+.p-satir.p-satir-yalin { grid-template-columns: minmax(0, 1fr) auto; }
+.p-satir.p-satir-serbest { grid-template-columns: auto minmax(0, 1fr) auto; }  /* sol öğe hazır verildiyse (ör. köken etiketi) kendi genişliğinde */
+/* Dar satır (Z3-29): sağdaki düğmeler adı --satir-ad-en-dar'ın altına sıkıştıracaksa alt satıra, sağa geçer; ad harf harf bölünmez
+   (karar Parca.satir'de, satırın genişliğinden). @property: değer JS'e px olarak okunur. */
+@property --satir-ad-en-dar { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.p-satir.p-satir-dar { grid-template-columns: var(--satir-on) minmax(0, 1fr); }
+.p-satir.p-satir-yalin.p-satir-dar { grid-template-columns: minmax(0, 1fr); }
+.p-satir.p-satir-serbest.p-satir-dar { grid-template-columns: auto minmax(0, 1fr); }
+.p-satir-dar > .p-satir-son { grid-column: 1 / -1; justify-self: end; max-width: 100%; }
+.p-satir-dar > .p-satir-sag.p-satir-son { flex-wrap: wrap; justify-content: flex-end; }
+.p-satir-on { width: var(--satir-on); height: var(--satir-on); border-radius: var(--kose-3); display: grid; place-items: center; background: var(--yuzey2); color: var(--vurgu-metin); overflow: hidden;
+  transition: background-color var(--sure-2); }
+.p-satir-on svg { width: var(--simge-3); height: var(--simge-3); }
+.p-satir-on img { width: var(--simge-4); height: var(--simge-4); object-fit: contain; }
+.p-satir-on.resim-tam img { width: 100%; height: 100%; object-fit: cover; } /* 1.32.0: hesap resmi kutuyu doldurur */
+.p-satir-ad { min-width: 0; }
+.p-satir-ad b { display: block; overflow-wrap: break-word; font-weight: var(--kalin-orta); }
+.p-satir-ad .bilgi { overflow-wrap: anywhere; } /* uzun veri (program/dosya adı) liste satırında bölünebilir (TASARIM.md 6b) */
+.p-satir-sag { flex-wrap: nowrap; }
+/* Tek sıra satır (Parca.satir tekSira): ad ve alt yazı tek satırda kısalır; kısık kipte sol kutu ve program etiketi gizlenir (öbek başlığı zaten söyler). */
+.p-satir-tek .p-satir-ad b, .p-satir-tek .p-satir-ad .bilgi { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-satir.p-satir-kisik { grid-template-columns: minmax(0, 1fr) auto; gap: var(--a2); }
+.p-satir-kisik > .p-satir-on, .p-satir-kisik .rozet.program { display: none; }
+.p-satir[role=button], .p-satir.secili { padding-inline: var(--satir-ic); margin-inline: calc(-1 * var(--satir-ic));
+  border-radius: calc(var(--kose-3) + var(--satir-ic) * var(--kose-carpan)); }
+.p-satir[role=button] { cursor: pointer; transition: background-color var(--sure-2); }
+@media (hover: hover) { .p-satir[role=button]:hover { background: var(--yuzey2); } .p-satir[role=button]:hover .p-satir-on:not(.renkli) { background: var(--yuzey3); } }
+.p-satir[role=button]:active { background: var(--yuzey2); }
+.p-satir.secili { background: var(--yuzey2); box-shadow: inset 3px 0 0 var(--vurgu-cizgi); }
+.p-satir.secili .p-satir-on:not(.renkli) { background: var(--yuzey3); }
+.p-satir.secili .p-satir-ad b { font-weight: var(--kalin-kalin); }
+/* Soluk (gizli, bağlı değil): kutu sönük, yazı opaklıkla değil --silik rengiyle sönükleşir (4.5:1 kalsın; satır basılabilir) */
+.p-satir.soluk .p-satir-on { opacity: .55; }
+.p-satir.soluk .p-satir-ad, .p-satir.soluk .p-satir-ad .bilgi { color: var(--silik); }
+
+/* ---------- Giriş alanı hata yazısı ---------- */
+.p-hata, .onay-kutu .p-hata { margin: var(--a15) 0 0; color: var(--kirmizi); font-size: var(--boy-3); font-weight: var(--kalin-orta); text-align: left; }
+input[aria-invalid=true], select[aria-invalid=true] { border-color: var(--kirmizi); }
+
+/* ---------- Kaydırıcı: çubuk + sağda değer ---------- */
+.p-kaydirici .satir { flex-wrap: nowrap; }
+.p-kaydirici input[type=range] { flex: 1; min-width: 0; min-height: var(--dokun); accent-color: var(--vurgu); }
+.p-kaydirici-deger { min-width: calc(56 * var(--u)); text-align: right; font-weight: var(--kalin-kalin); font-variant-numeric: tabular-nums; }
+/* Sayı seçici (Parca.sayiSecici): − değer + */
+.p-sayi-ic { display: flex; align-items: center; gap: var(--a2); }
+.p-sayi-ic .dugme { flex: none; } /* pencere düğme sırasının "flex: 1" kuralı buraya taşmasın */
+.p-sayi-ic output { min-width: 3ch; text-align: center; font-weight: var(--kalin-kalin); font-size: var(--boy-5); font-variant-numeric: tabular-nums; }
+/* Ses kanalı (mikser satırı, Parca.sesKanali): üstte simge + ad + dB + düğmeler, altta canlı seviye çubuğu ve kaydırıcı */
+.p-kanal { display: grid; gap: var(--a1); padding: var(--a25) 0; border-bottom: var(--ayirici-cizgi); }
+.p-kanal:last-child { border-bottom: 0; }
+/* Ad ve alt yazı birer satır (fazlası "…", tam hali title'da): yan yana kartlardaki kanallarda dB, çubuk ve kaydırıcı aynı hizada kalır (TASARIM.md 6b) */
+.p-kanal .p-satir-ad > b, .p-kanal .p-satir-ad > .bilgi { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-kanal-bas { display: grid; grid-template-columns: var(--satir-on) minmax(0, 1fr) auto; grid-auto-flow: column; grid-auto-columns: auto; gap: var(--a25); align-items: center; }
+.p-kanal-db { min-width: calc(64 * var(--u)); text-align: right; color: var(--soluk); font-size: var(--boy-3); font-variant-numeric: tabular-nums; }
+.p-kanal-sessiz { min-width: var(--dokun); min-height: var(--dokun); justify-content: center; padding: 0; }
+.p-kanal-sessiz[aria-pressed=true] { background: var(--hata-zemin); color: var(--kirmizi); border-color: var(--hata-cizgi); }
+.p-kanal-olcer { position: relative; height: var(--seviye-kalinlik); border-radius: var(--kose-1); overflow: hidden;
+  background: linear-gradient(90deg, var(--seviye-iyi) 0 var(--seviye-sari-baslar), var(--seviye-dikkat) var(--seviye-sari-baslar) var(--seviye-kirmizi-baslar), var(--seviye-sorun) var(--seviye-kirmizi-baslar)); }
+.p-kanal-ortu { position: absolute; inset: 0; background: var(--yuzey2); transform-origin: right center; transform: scaleX(1); transition: transform var(--sure-1) linear; }
+.p-kanal-kaydirici { width: 100%; min-height: var(--dokun); margin: 0; accent-color: var(--vurgu); }
+.p-kanal.sessiz .p-kanal-olcer { filter: grayscale(1); opacity: .45; }
+/* Kanalın çıkış yönlendirmesi (Voicemeeter A1…B3): aç/kapa düğme sırası */
+.p-kanal-yollar { display: flex; flex-wrap: wrap; gap: var(--a15); }
+.p-kanal-yollar[hidden] { display: none; }
+.p-kanal-yol { min-width: var(--dokun); min-height: var(--dokun); justify-content: center; padding: 0 var(--a2); font-weight: 800; }
+.p-kanal-yol[aria-pressed=true] { background: var(--vurgu); color: var(--vurgu-yazi); border-color: var(--vurgu); }
+.p-kanal.sessiz .p-satir-on { opacity: .55; }
+.p-kanal.sessiz .p-satir-ad, .p-kanal.sessiz .p-satir-ad .bilgi { color: var(--silik); }
+
+/* ---------- Yazı sorma penceresi ---------- */
+.ad-kutu .alan { margin-bottom: 0; text-align: left; }
+.ad-kutu > .satir { margin-top: var(--a4); }
+
+/* ---------- Pencere: geniş tür içindeki öğeler sola yaslı ---------- */
+.p-pencere.prog-kutu .alan { text-align: left; }
+
+/* ---------- Sekmeler (yatay) ve yan liste (dikey) ---------- */
+/* Sığmayınca parmakla/tekerle yana kayar; kaydırma çubuğu hap içinde görünmez (seçili sekme odakta görünür alana kayar) */
+.p-sekmeler { display: flex; gap: var(--a1); overflow-x: auto; scrollbar-width: none; padding: var(--a1); background: var(--girdi); border: var(--kenar-cizgi); border-radius: var(--kose-3); }
+.p-sekmeler::-webkit-scrollbar { display: none; }
+.p-sekmeler button { flex: none; display: inline-flex; align-items: center; gap: var(--a15); background: none; border: none; border-radius: var(--kose-2);
+  padding: var(--a2) var(--a35); min-height: calc(40 * var(--u)); color: var(--soluk); font-weight: var(--kalin-kalin); white-space: nowrap; }
+.p-sekmeler button.secili { background: var(--yuzey2); color: var(--yazi); }
+.p-sekmeler svg { width: var(--simge-2); height: var(--simge-2); }
+.p-yanliste { display: flex; flex-direction: column; gap: var(--a1); }
+.p-yanliste button { display: flex; align-items: center; gap: var(--a3); width: 100%; min-height: var(--dokun); padding: var(--a2) var(--a3);
+  background: none; border: none; border-radius: var(--kose-3); color: var(--soluk); font-weight: var(--kalin-orta); text-align: left;
+  transition: background-color var(--sure-2), color var(--sure-2); }
+.p-yanliste button svg { width: var(--simge-3); height: var(--simge-3); flex: none; }
+.p-yanliste button span { flex: 1; min-width: 0; overflow-wrap: break-word; }
+@media (hover: hover) { .p-yanliste button:hover:not(.secili), .p-sekmeler button:hover:not(.secili) { background: var(--yuzey2); color: var(--yazi); } }
+.p-yanliste button.secili { background: var(--yuzey2); color: var(--yazi); box-shadow: inset 3px 0 0 var(--vurgu-cizgi); }
+.p-yanliste button.secili svg { color: var(--vurgu-metin); }
+.p-sekme-rozet { font-style: normal; font-size: var(--boy-1); font-weight: var(--kalin-cok); padding: 0 var(--a15); border-radius: var(--kose-tam); background: var(--yuzey3); color: var(--soluk); }
+@media (pointer: coarse) { .p-sekmeler button { min-height: var(--dokun); } }
+
+/* ---------- Alttan açılan sayfa (Panel merkezi) ---------- */
+.p-alt-perde { position: fixed; inset: 0; z-index: 72; /* ayar menüsünün (70) üstünde, onay penceresinin (75) altında */
+  background: var(--perde); display: flex; align-items: flex-end; justify-content: center; overscroll-behavior: none; }
+.p-alt-sayfa { width: min(640 * var(--u), 100%); max-height: 88vh; overflow: auto; overscroll-behavior: contain; background: var(--yuzey); border: var(--kenar-cizgi); border-bottom: none;
+  border-radius: var(--kose-5) var(--kose-5) 0 0; box-shadow: var(--golge-3);
+  padding: 0 var(--a4) calc(var(--a5) + env(safe-area-inset-bottom)); animation: alttanGel var(--sure-3) var(--egri-cik);
+  transition: transform var(--sure-3) var(--egri-cik); }
+.p-alt-sayfa.cekiliyor { transition: none; }
+/* Açılırken içeride yeni basış olana kadar basma efekti yok: açan dokunuşun ardından tarayıcının gönderdiği tıklama parmağın altına
+   gelen satırı (en alttaki Yenile) bir an küçültüp büyütmesin */
+.p-alt-perde:not(.basildi) :active { transform: none; }
+.p-tutamac { display: grid; place-items: center; height: calc(28 * var(--u)); margin: 0 calc(-1 * var(--a4)); cursor: grab; touch-action: none; }
+.p-tutamac i { display: block; width: calc(40 * var(--u)); height: calc(4 * var(--u)); border-radius: var(--kose-tam); background: var(--cizgi-guclu); }
+.p-alt-bas { display: flex; align-items: center; gap: var(--a2); margin-bottom: var(--a3); }
+.p-alt-bas h3 { flex: 1; margin: 0; font-size: var(--boy-5); }
+.p-pencere-bas { display: flex; align-items: center; gap: var(--a2); margin-bottom: var(--a15); }
+.p-pencere-bas h4 { flex: 1; margin: 0; }
+.p-kapat { min-width: var(--dokun); min-height: var(--dokun); padding: 0; display: grid; place-items: center; }
+.p-kapat svg { width: var(--simge-2); height: var(--simge-2); }
+/* Pencere başlığındaki kapatma çarpısı (pencere, yan pencere, alttan açılan sayfa; 13.12 not 10c): genişlemez; çarpının kendisi içerikle
+   aynı sağ hizada (dokunma alanının boş yarısı iç boşluğa taşar). Eksi boşluk düğmede değil başlık kutusunda: düğme kendi kutusunun
+   içinde kalır, başlık yazısı kutusundan taşmış sayılmaz */
+:is(.p-pencere-bas, .panel > h3, .p-alt-bas) > .dugme:last-child { flex: none; }
+:is(.p-pencere-bas, .panel > h3, .p-alt-bas):has(> .dugme:last-child) { margin-right: calc((var(--simge-2) - var(--dokun)) / 2); }
+.panel > h3 > .dugme:last-child svg { width: var(--simge-2); height: var(--simge-2); }
+/* Resim seçme alanı (Parca.resimSecici, 1.23.0): önizleme ve simge düğmeleri aynı boyda (--dugme-boy), tek sırada; yazı altta */
+.p-resim-sec { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a1); } /* dar panelde (360) altı parça tek satırda kalsın */
+.p-resim-sec > .dugme, .p-resim-sec > .p-kut-ikili > .dugme { flex: none; }
+.p-resim-on { flex: none; position: relative; height: var(--dugme-boy); aspect-ratio: var(--p-resim-oran); max-width: 100%; overflow: hidden;
+  display: grid; place-items: center; border-radius: var(--kose-2); background: var(--girdi); border: var(--kenar-cizgi); color: var(--soluk); }
+.p-resim-on > svg { width: var(--simge-2); height: var(--simge-2); opacity: var(--sonuk); }
+.p-resim-on > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.p-resim-on:not(.dolu) > img, .p-resim-on.dolu > svg { display: none; }
+.p-resim-sec-alan > .bilgi { margin: var(--a15) 0 0; }
+/* Vitrinde sayfaya gömülü örnek */
+.p-alt-sayfa:not(.p-alt-perde > *) { animation: none; margin: 0 auto; border-bottom: var(--ayirici-cizgi); }
+
+/* ---------- Bildirim: vitrindeki yerinde örnek ---------- */
+.toast.p-yerinde { position: static; transform: none; opacity: 1; display: inline-flex; max-width: 100%; }
+
+/* ---------- Geniş pencere (program seçme gibi): alt düğmeler biraz aşağıda ---------- */
+.p-pencere.prog-kutu > .satir:last-child { margin-top: var(--a3); }
+
+/* ---------- Alt gezinme çubuğu (TASARIM.md 7e): sol %35 önceki panel · orta %30 Panel merkezi · sağ %35 sonraki panel ----------
+   Çizgi ayrılan yeri (--cubuk-yer) doldurur, üstte/altta --cubuk-bosluk kalır; orta --cubuk-orta-fark kadar ince. Tek başına dokunma alanı --cubuk-yuk (44). Sol/sağ önceki/sonraki panelin renginde, orta sabit ve nötr.
+   Basılı tutunca (.seriyor) orta parça kalınlaşır, içinde panellerin renkleri şerit olur; ortadaki çizginin üstündeki seçilir. */
+.p-altcubuk { position: relative; display: flex; align-items: stretch; gap: 0; height: var(--cubuk-yuk);  /* parçalar arasında ölü boşluk yok: aralık parçanın içinde */
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.p-ac-parca { flex: 35 1 0; min-width: 0; height: 100%; display: flex; align-items: center; padding: 0 var(--a0); border: none; background: none; cursor: pointer; }
+.p-ac-parca:disabled { cursor: default; }
+.p-ac-orta { flex-grow: 30; }
+.p-ac-parca > i { --ck: calc(var(--cubuk-yer) - 2 * var(--cubuk-bosluk)); position: relative; display: block; width: 100%; height: var(--ck); overflow: hidden; border-radius: var(--cubuk-kose);
+  background: var(--renk, var(--cizgi)); opacity: var(--cubuk-yan-opak); transition: height var(--sure-2) var(--egri-cik), opacity var(--sure-2); }
+.p-ac-parca.bos > i { background: var(--cizgi); }
+.p-ac-orta > i { --ck: calc(var(--cubuk-yer) - 2 * var(--cubuk-bosluk) - var(--cubuk-orta-fark)); opacity: 1; background: var(--cubuk-orta); }
+/* Orta parçanın ortasındaki iz: parçayla aynı köşe dili (keskin kenarlı bant değil), üstte/altta ince pay */
+.p-ac-orta > i::before { content: ""; position: absolute; left: 41%; width: 18%; top: var(--a0); bottom: var(--a0); border-radius: calc(var(--cubuk-kose) - var(--a0)); background: var(--cubuk-iz); }
+.p-altcubuk.seriyor .p-ac-orta > i::before { display: none; }
+.p-ac-orta.iyi > i::before { background: var(--durum-simge-iyi); }
+.p-ac-orta.kotu > i::before { background: var(--durum-simge-kotu); }
+.p-ac-orta.iyi > i::before, .p-ac-orta.kotu > i::before { box-shadow: 0 0 0 var(--a0) var(--zemin); } /* gri parçanın üstünde zemin payı: karşıtlık zemine göre hesaplanır */
+/* Telefondaki gerçek yeri (.alt-cubuk-kap, css/panel.css): kap --cubuk-yer kadar yer ayırır; dokunma alanı alt güvenli boşluğu da kapsar
+   ve --cubuk-tasma kadar yukarı görünmez taşar. Çizgi ayrılan yerin ortasında; basılı tutunca yukarı doğru kalınlaşır. */
+.alt-cubuk-kap > .p-altcubuk { position: absolute; left: var(--a3); right: var(--a3); bottom: 0; height: calc(100% + var(--cubuk-tasma)); }
+.alt-cubuk-kap .p-ac-parca { align-items: flex-end; }
+.alt-cubuk-kap .p-ac-parca > i { margin-bottom: calc((var(--cubuk-yer) - var(--ck)) / 2 + var(--cubuk-guvenli)); }
+:where(.p-ac-parca):active { transform: none; }
+.p-ac-serit { position: absolute; top: 0; bottom: 0; left: 0; display: none; }
+.p-ac-serit b { display: block; flex: none; height: 100%; background: var(--renk, var(--tus-zemin)); box-shadow: inset -1px 0 0 var(--kara-2); }
+/* Basılı gezinirken parmağın üstünde: panelin küçük görünüşü (panelKartlari'nın kartı, adı gizli) ve altında balonda adı. Yatay yeri JS verir
+   (parmağı izler, ekranın içinde kalır); kartın kendi ad satırı gizli: ad altta tek yerde. */
+.p-ac-onizleme { position: absolute; left: 50%; bottom: calc(100% - var(--a1)); transform: translateX(-50%); display: none; flex-direction: column; align-items: center;
+  gap: var(--a1); padding: 0 var(--a2); pointer-events: none; z-index: 2; } /* yan boşluk: ekran kenarında kart kenara yapışmaz */
+.p-ac-onizleme .p-kart { width: var(--hucre-3); transition: none; }
+.p-ac-onizleme .p-kart-ad { display: none; }
+.p-ac-onizleme .p-kart-ekran { box-shadow: var(--golge-2); }
+.p-ac-balon { display: block; max-width: calc(100vw - 2 * var(--a3)); overflow: hidden; text-overflow: ellipsis;
+  padding: var(--a1) var(--a3); border-radius: var(--kose-tam); background: var(--yuzey-ust, var(--yuzey2)); color: var(--yazi);
+  font-size: var(--boy-3); font-weight: var(--kalin-kalin); white-space: nowrap; box-shadow: var(--golge-2); }
+.p-altcubuk.seriyor .p-ac-sol > i, .p-altcubuk.seriyor .p-ac-sag > i { opacity: .2; }
+.p-altcubuk.seriyor .p-ac-orta > i { height: calc(var(--ck) + var(--cubuk-seri-ek)); background: var(--yuzey2); border-radius: var(--cubuk-kose); }
+.p-altcubuk.seriyor .p-ac-serit { display: flex; }
+.p-altcubuk.seriyor .p-ac-orta > i::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); z-index: 1;
+  background: var(--yazi); box-shadow: 0 0 0 1px var(--zemin); }
+.p-altcubuk.seriyor .p-ac-onizleme { display: flex; }
+
+/* ---------- Panel merkezi: başlıklar, panel ızgarası (simge + ad) ---------- */
+.p-merkez-baslik { margin: var(--a6) 0 var(--a25); font-weight: var(--kalin-cok); color: var(--soluk); } /* boy ve harf: temel.css "küçük başlık" */
+.p-merkez-baslik:first-child { margin-top: 0; }
+/* Paneller başlığı + sağda "Son paneller" (kart görünümü) */
+.p-merkez-bas-satir { display: flex; align-items: center; justify-content: space-between; gap: var(--a2); margin: var(--a6) 0 var(--a25); }
+.p-merkez-bas-satir:first-child { margin-top: 0; }
+.p-merkez-bas-satir .p-merkez-baslik { margin: 0; }
+.p-paneller { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--hucre-3), 1fr)); gap: var(--a3) var(--a2); }
+.p-panel-yer { display: contents; }
+.p-panel-oge { position: relative; display: grid; justify-items: center; align-content: start; gap: var(--a15); min-width: 0; min-height: var(--dokun);
+  padding: var(--a15) var(--a1); border: none; border-radius: var(--kose-3); background: none; color: var(--soluk);
+  font-size: var(--boy-2); font-weight: var(--kalin-kalin); text-align: center; }
+.p-panel-oge > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-panel-oge > i { width: calc(52 * var(--u)); height: calc(52 * var(--u)); border-radius: var(--kose-tus); display: grid; place-items: center; overflow: hidden;
+  background: var(--renk, var(--tus-zemin)); color: var(--ustune-acik); box-shadow: var(--tus-kabarti); }
+.p-panel-oge > i.koyu-yazi { color: var(--ustune-koyu); }
+.p-panel-oge > i svg { width: var(--simge-3); height: var(--simge-3); }
+.p-panel-oge > i img { width: 70%; height: 70%; object-fit: contain; }
+.p-panel-oge.soluk > i { opacity: .45; }
+.p-panel-oge.soluk { color: var(--silik); } /* ad okunur kalsın (4.5:1): sadece kutu sönük */
+.p-panel-oge.secili { color: var(--yazi); }
+.p-panel-oge.secili > i { box-shadow: 0 0 0 2px var(--yuzey-ust, var(--yuzey)), 0 0 0 4px var(--vurgu-cizgi); }
+@media (hover: hover) { button.p-panel-oge:hover { background: var(--yuzey2); color: var(--yazi); } }
+/* Sürükleyerek sıralama (Panel merkezi): basılı tutunca kutu kalkar, parmağı izler (konumu parcalar.js verir) */
+.p-panel-oge { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+/* Sıralanabilir ızgarada kutunun üstünde tarayıcı kaydırma başlatmaz (yoksa kalkan kutu sürüklenemez); aşağı çekme JS ile çalışır */
+.p-paneller.p-siralanir .p-panel-oge { touch-action: none; }
+.p-panel-oge img { -webkit-user-drag: none; }
+/* Kalkan kutu parmağı sadece transform ile anında izler: düğmelerin genel transform geçişi (tasarim.css) burada kapalı */
+.p-panel-yer.suruklenen .p-panel-oge { z-index: 2; color: var(--yazi); opacity: 1; transition: none; }
+.p-panel-yer.suruklenen .p-panel-oge > i { box-shadow: 0 0 0 2px var(--yuzey-ust, var(--yuzey)), 0 0 0 4px var(--vurgu-cizgi), var(--golge-3); }
+/* Kalkınca ötekiler geri çekilir: hangi kutunun tutulduğu gözle belli olsun */
+.p-paneller.suruklemede .p-panel-yer:not(.suruklenen) .p-panel-oge { opacity: .55; }
+/* Gizlenenler şeridi: tek sıra, sağa sola kayar (sadece yana kaydırma; dikey hareket sayfaya kalır) */
+.p-paneller.p-serit { display: flex; overflow-x: auto; gap: var(--a2); padding-bottom: var(--a1); overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+.p-paneller.p-serit .p-panel-oge { flex: none; width: calc(76 * var(--u)); }
+
+/* ---------- Kart görünümü (Parca.panelKartlari, TASARIM.md 7e): son paneller kart kart yan yana ----------
+   Kart = panelin adı + küçük görünüşü (düğmelerin rengi ve yeri). Yana: tarayıcının kaydırması; yukarı at: bu cihazda gizle. */
+.p-kartlar { display: flex; gap: var(--a3); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  padding: var(--a2) var(--a1) var(--a3); margin: 0 calc(-1 * var(--a1)); }
+.p-kart-yer { flex: none; scroll-snap-align: center; }
+.p-kart { display: grid; gap: var(--a2); width: clamp(132 * var(--u), 40vw, 188 * var(--u)); padding: 0; border: none; background: none; color: var(--yazi); text-align: left;
+  touch-action: pan-x; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer;
+  transition: transform var(--sure-3) var(--egri-cik), opacity var(--sure-3) var(--egri-cik); }
+.p-kart.cekiliyor { transition: none; }
+.p-kart.atiliyor { transform: translateY(-120%); opacity: 0; pointer-events: none; }
+:where(.p-kart):active { transform: none; }
+.p-kart-ad { display: flex; align-items: center; gap: var(--a2); min-width: 0; font-size: var(--boy-3); font-weight: var(--kalin-kalin); }
+.p-kart-ad > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-kart-ad > i { flex: none; width: var(--simge-4); height: var(--simge-4); border-radius: var(--kose-2); display: grid; place-items: center;
+  background: var(--renk, var(--tus-zemin)); color: var(--ustune-acik); }
+.p-kart-ad > i.koyu-yazi { color: var(--ustune-koyu); }
+.p-kart-ad > i svg { width: var(--simge-1); height: var(--simge-1); }
+.p-kart-ekran { display: block; aspect-ratio: 9 / 15; min-height: 0; overflow: hidden; container-type: inline-size; padding: var(--a2);
+  border-radius: var(--kose-4); border: var(--kenar-cizgi); box-shadow: var(--golge-2);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--renk, var(--yuzey2)) 24%, var(--zemin)), color-mix(in srgb, var(--renk, var(--yuzey2)) 7%, var(--zemin))); }
+.p-kart-izgara { display: grid; grid-template-columns: repeat(var(--sutun), 1fr); gap: var(--a0);
+  grid-auto-rows: calc((100cqw - (var(--sutun) - 1) * var(--a0)) / var(--sutun)); grid-auto-flow: row dense; }
+.p-kart-izgara > i { border-radius: var(--kose-1); background: var(--renk, var(--tus-zemin)); overflow: hidden; }
+.p-kart-izgara > i > img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.p-kart.secili .p-kart-ekran { box-shadow: 0 0 0 2px var(--yuzey-ust, var(--yuzey)), 0 0 0 4px var(--vurgu-cizgi); }
+@media (hover: hover) { button.p-kart:hover .p-kart-ekran { border-color: var(--cizgi-guclu); } }
+
+/* ---------- Açılır satır (Parca.acilir): başlık satırı + altında açılan içerik ---------- */
+.p-acilir { border-bottom: var(--ayirici-cizgi); }
+.p-acilir > .p-acilir-bas { border-bottom: none; }
+.p-acilir-sag { justify-content: flex-end; }
+.p-acilir-ok { flex: none; display: grid; place-items: center; width: var(--simge-3); color: var(--soluk); transition: transform var(--sure-2) var(--egri-cik); }
+.p-acilir-ok svg { width: var(--simge-2); height: var(--simge-2); }
+.p-acilir.acik .p-acilir-ok { transform: rotate(90deg); } /* tek açılır ok (1.28.1): kapalıda sağa, açıkta aşağı; .p-katla ile aynı çizim */
+.p-acilir-ok.bos { visibility: hidden; }
+/* Açılır özet (<details>/<summary>, Parca.ozetOku; 1.29.0): tarayıcının üçgeni yok, sağda aynı tek açılır ok */
+summary.p-ozet { list-style: none; display: flex; align-items: center; gap: var(--a2); cursor: pointer; hyphens: auto; overflow-wrap: anywhere; }
+summary.p-ozet::-webkit-details-marker { display: none; }
+summary.p-ozet > .p-acilir-ok { margin-left: auto; }
+details[open] > summary.p-ozet > .p-acilir-ok { transform: rotate(90deg); }
+/* Ayrıntı gözü (Parca.ayrinti): teknik ayrıntı kutusu varsayılan gizli */
+.p-ayrinti { margin-top: var(--a2); }
+.p-ayrinti[hidden] { display: none; }
+/* Açılır kart (Parca.katla): açıp kapatan yer sadece başlığın sağındaki ok düğmesi; dokunma hedefi --dokun, satır yüksekliğini büyütmez */
+.p-katla-bas { display: flex; align-items: center; gap: var(--a2); hyphens: auto; overflow-wrap: anywhere; }
+.p-katla { flex: none; margin-left: auto; display: grid; place-items: center; width: var(--dokun); height: var(--dokun); margin-block: calc((var(--dokun) - var(--simge-3)) / -2);
+  padding: 0; border: none; border-radius: var(--kose-3); background: none; color: var(--yazi); cursor: pointer; }
+.p-katla:hover { background: var(--yuzey2); }
+.p-katla svg { width: var(--simge-3); height: var(--simge-3); --simge-cizgi: var(--simge-cizgi-kalin); transform: rotate(90deg); transition: transform var(--sure-2) var(--egri-cik); }
+.kart.katli > .p-katla-bas .p-katla svg { transform: none; }
+.kart.katli > :not(h2) { display: none !important; }
+.kart.katli > h2 { margin-bottom: 0; }
+.p-acilir-ic { padding: 0 0 var(--a25) var(--a3); }
+.p-acilir-ic[hidden] { display: none; }
+.p-acilir-ic > .p-satir:last-child { border-bottom: none; }
+
+/* ---------- Sürükleyerek sıralanan liste (Parca.siraListesi) ---------- */
+.p-sira-liste { display: grid; }
+.p-sira-yer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--a2); border-bottom: var(--ayirici-cizgi); background: var(--yuzey); }
+.p-sira-yer > .p-satir { border-bottom: none; }
+.p-sira-yer.suruklenen { position: relative; z-index: 1; box-shadow: var(--golge-2); border-radius: var(--kose-2); }
+.p-sira-tut { min-width: var(--dokun); min-height: var(--dokun); padding: 0; display: grid; place-items: center; cursor: grab; touch-action: none; color: var(--soluk); }
+.p-sira-tut svg { width: var(--simge-2); height: var(--simge-2); }
+.p-sira-yer.suruklenen .p-sira-tut { cursor: grabbing; color: var(--yazi); }
+/* Parca.basiliSirala (sol menü, KD S8): kalkan öğe çerçeveyle belli olur; görünüşü başka türlü değişmez */
+.p-basili-sirala > .suruklenen { position: relative; z-index: 1; box-shadow: 0 0 0 2px var(--vurgu-cizgi), var(--golge-2); cursor: grabbing; }
+
+/* ---------- Sürükle-bırak adım dizici (makro düzenleyici): solda kaynak kutular, sağda sıra ---------- */
+.p-dizici { display: grid; grid-template-columns: minmax(var(--hucre-6), var(--hucre-7)) minmax(0, 1fr); gap: var(--a4); height: min(560 * var(--u), calc(100vh - 300 * var(--u))); min-height: calc(280 * var(--u)); text-align: left; }
+.p-dizici-palet, .p-dizici-sira { overflow-y: auto; min-height: 0; }
+.p-dizici-palet { display: flex; flex-direction: column; gap: var(--a1); padding-right: var(--a2); border-right: var(--kenar-cizgi); }
+.p-dizici-grup { font-size: var(--boy-2); font-weight: var(--kalin-cok); text-transform: uppercase; color: var(--vurgu-metin); margin: var(--a25) 0 var(--a0); }
+.p-dizici-grup:first-child { margin-top: 0; }
+.p-dizici-kaynak { display: flex; align-items: center; gap: var(--a2); width: 100%; min-height: calc(36 * var(--u)); padding: var(--a15) var(--a25); text-align: left;
+  background: var(--yuzey2); color: var(--yazi); border: 1px solid transparent; border-radius: var(--kose-3); font: inherit; font-size: var(--boy-3);
+  cursor: grab; user-select: none; touch-action: none; transition: background var(--sure-2) var(--egri-cik); }
+.p-dizici-kaynak:hover { background: var(--yuzey3); }
+.p-dizici-kaynak svg { width: var(--simge-2); height: var(--simge-2); flex: none; color: var(--vurgu-metin); }
+.p-dizici.dolu .p-dizici-kaynak { cursor: not-allowed; color: var(--silik); }
+.p-dizici-sira { list-style: none; margin: 0; padding: var(--a1); display: flex; flex-direction: column; gap: var(--a15);
+  background: var(--zemin); border-radius: var(--kose-4); }
+.p-dizici-bos { flex: 1; display: grid; }
+.p-dizici-bos .bos-durum { display: grid; place-content: center; justify-items: center; gap: var(--a2); }
+.p-dizici-kutu { background: var(--yuzey2); border: var(--kenar-cizgi); border-radius: var(--kose-3); outline: none; }
+.p-dizici-kutu:focus-visible { box-shadow: 0 0 0 2px var(--vurgu-cizgi); }
+.p-dizici-kutu.secili { border-color: var(--vurgu-cizgi); background: var(--yuzey); }
+.p-dizici-kutu.eksik { border-color: var(--sari); }
+.p-dizici-kutu.suruklenen { opacity: .45; }
+.p-dizici-bas { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: var(--a2);
+  padding: var(--a1) var(--a1) var(--a1) var(--a25); min-height: calc(40 * var(--u)); cursor: grab; user-select: none; touch-action: none; }
+.p-dizici-no { min-width: 1.6em; font-size: var(--boy-2); font-weight: var(--kalin-cok); color: var(--silik); font-variant-numeric: tabular-nums; }
+.p-dizici-on { display: grid; place-items: center; width: calc(28 * var(--u)); height: calc(28 * var(--u)); border-radius: var(--kose-2); background: var(--vurgu-zemin); color: var(--vurgu-metin); }
+.p-dizici-on svg { width: var(--simge-2); height: var(--simge-2); }
+.p-dizici-kutu.eksik .p-dizici-on { color: var(--sari); background: var(--yuzey3); }
+.p-dizici-yazi { font-weight: var(--kalin-orta); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-dizici-islem { display: flex; gap: var(--a0); opacity: 0; transition: opacity var(--sure-2) var(--egri-cik); }
+.p-dizici-kutu:hover .p-dizici-islem, .p-dizici-kutu:focus-within .p-dizici-islem, .p-dizici-kutu.secili .p-dizici-islem { opacity: 1; }
+.p-dizici-islem .dugme { min-height: calc(32 * var(--u)); min-width: calc(32 * var(--u)); padding: 0; display: grid; place-items: center; }
+.p-dizici-islem svg { width: var(--simge-1); height: var(--simge-1); }
+.p-dizici-ayar { padding: var(--a2) var(--a3) var(--a3); border-top: var(--ayirici-cizgi); cursor: auto; }
+.p-dizici-ayar .alan { margin-bottom: var(--a2); }
+.p-dizici-isaret { height: var(--a0); margin: calc(-1 * var(--a0)) 0; background: var(--vurgu-cizgi); border-radius: var(--kose-tam); flex: none; }
+.p-dizici-hayalet { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; display: flex; align-items: center; gap: var(--a2);
+  padding: var(--a15) var(--a3); background: var(--yuzey-ust); color: var(--yazi); border: 1px solid var(--vurgu-cizgi); border-radius: var(--kose-3);
+  box-shadow: var(--golge-1); font-size: var(--boy-3); font-weight: var(--kalin-orta); max-width: calc(260 * var(--u)); white-space: nowrap; overflow: hidden; }
+.p-dizici-hayalet svg { width: var(--simge-2); height: var(--simge-2); color: var(--vurgu-metin); flex: none; }
+body.p-dizici-suruklemede, body.p-dizici-suruklemede * { cursor: grabbing !important; }
+.p-dizici-tasi { display: none; }
+/* Dokunmatik (Sahip telefonda makro düzenleme): hedefler en az 44 px; kutulara dokunup kaydırınca sayfa kayar,
+   ekleme dokunarak, sıra yukarı/aşağı düğmeleriyle */
+@media (pointer: coarse) {
+  .p-dizici-kaynak { min-height: var(--dokun); touch-action: pan-y; }
+  .p-dizici-bas { min-height: var(--dokun); touch-action: pan-y; }
+  .p-dizici-islem { opacity: 1; }
+  .p-dizici-islem .dugme { min-height: var(--dokun); min-width: var(--dokun); }
+  .p-dizici-tasi { display: grid; }
+}
+@media (max-width: 760px) {
+  .p-dizici { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .p-dizici-palet { border-right: none; padding-right: 0; max-height: calc(200 * var(--u)); }
+  .p-dizici-islem { opacity: 1; }
+}
+
+/* ---------- Düzen önizlemesi (Parca.duzenOnizleme, TASARIM.md 7d): sahne şablonu / kamera konumu şeması ----------
+   Tuval oranı kutuyla birlikte gelir; kutular yüzde ile yerleşir. Renkler tasarım dilinden (kullanıcı içeriği değil). */
+.p-duzen { display: grid; gap: var(--a1); padding: var(--a1); border: 1px solid transparent; border-radius: var(--kose-2); background: none; color: var(--yazi); text-align: center; min-width: 0; }
+button.p-duzen { cursor: pointer; }
+button.p-duzen:hover { border-color: var(--cizgi); }
+.p-duzen.secili { border-color: var(--vurgu-cizgi); background: var(--vurgu-zemin); }
+.p-duzen-tuval { position: relative; display: block; width: 100%; overflow: hidden; border-radius: var(--kose-1); background: var(--zemin); border: var(--kenar-cizgi); }
+.p-duzen-tuval > i { position: absolute; box-sizing: border-box; display: grid; place-items: center; overflow: hidden; border-radius: var(--kose-1);
+  background: var(--yuzey2); border: var(--kenar-cizgi); font-style: normal; font-size: var(--boy-1); color: var(--soluk); }
+.p-duzen-tuval > i.ekran { background: var(--yuzey); }
+.p-duzen-tuval > i.vurgu, .p-duzen-tuval > i.kamera.vurgu { background: var(--vurgu-zemin); border-color: var(--vurgu-cizgi); }
+.p-duzen-tuval > i.ust { background: none; border: 2px solid var(--vurgu-cizgi); }
+.p-duzen-tuval > i.bant { background: var(--vurgu-zemin); border: none; }
+.p-duzen-tuval > i > span { padding: 0 var(--a1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.p-duzen-ad { font-size: var(--boy-2); font-weight: var(--kalin-kalin); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* ---------- Sayfa geçidi (Parca.sayfaGecidi, TASARIM.md 7d): içerik + sayfa noktaları ---------- */
+.p-gecit { display: flex; flex-direction: column; align-items: center; gap: var(--a2); max-width: 100%; }
+.p-gecit-alan { touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: var(--kose-3); max-width: 100%; }
+.p-gecit-alan[tabindex]:focus-visible { outline: 2px solid var(--vurgu-cizgi); outline-offset: 4px; }
+.p-gecit-alan > * { pointer-events: none; }
+.p-gecit-noktalar { display: flex; flex-wrap: wrap; justify-content: center; max-width: 100%; }
+.p-gecit-nokta { display: grid; place-items: center; width: calc(24 * var(--u)); height: calc(24 * var(--u)); padding: 0; border: none; background: none; cursor: pointer; }
+.p-gecit-nokta > i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: var(--renk, var(--soluk)); opacity: .55; box-shadow: 0 0 0 1px var(--cizgi); transition: transform var(--sure-2), opacity var(--sure-2); }
+.p-gecit-nokta:hover > i { opacity: .85; }
+.p-gecit-nokta.secili > i { opacity: 1; transform: scale(1.5); box-shadow: 0 0 0 2px var(--vurgu-cizgi); }
+.p-gecit-nokta:focus-visible { outline: 2px solid var(--vurgu-cizgi); border-radius: var(--kose-1); }
+.p-duzenler { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--hucre-4), 1fr)); gap: var(--a2); }
+
+/* İsim etiketi (TASARIM.md 7f; parcalar.js): sadece fareli bilgisayarda, üzerine gelince. Açılışı opaklıkla değil kaymayla (5. bölüm). */
+.p-ipucu { position: fixed; left: 0; top: 0; z-index: 300; max-width: var(--yan-sutun-en-dar); padding: var(--a1) var(--a25); border-radius: var(--kose-2);
+  background: var(--yuzey3); color: var(--yazi); border: var(--kenar-cizgi-guclu); box-shadow: var(--golge-2);
+  font-size: var(--boy-2); font-weight: var(--kalin-orta); line-height: var(--satir-orta); pointer-events: none; visibility: hidden; margin-top: var(--a0); }
+.p-ipucu.acik { visibility: visible; margin-top: 0; transition: margin-top var(--sure-2) var(--egri-cik); }
+/* Yan bantta (dikey menü) ipucu simgenin yanından kayarak çıkar (I10); "Hareketi azalt"ta süre 1 ms (tasarim.css) */
+.p-ipucu.yan { margin-top: 0; margin-left: calc(-1 * var(--a25)); }
+.p-ipucu.yan.acik { margin-left: 0; transition: margin-left var(--sure-3) var(--egri-cik); }
+/* Yan menünün başlıkları ve altlarında açılan maddeleri (Parca.menuGruplari, 1.37.0). Öğenin kendi görünüşü bandındır (programın katı);
+   maddeler aynı öğenin küçüğü: bandın öğe boyu jetonu (--menu-oge) burada --menu-alt-oge olur. Sığmayınca sadece bu kap kayar. */
+.p-menu-gruplar { display: flex; flex-direction: column; align-items: center; align-self: stretch; flex: 0 1 auto; min-height: 0; gap: var(--a1); padding-block: var(--a1);
+  overflow-x: hidden; overflow-y: auto; scrollbar-width: none; scroll-padding-block: var(--solma); }
+.p-menu-grup { display: flex; flex-direction: column; align-items: center; flex: none; width: 100%; gap: var(--a1); border-radius: var(--kose-4); }
+/* Açık grup: başlık ve maddeleri tek kutu. Bandın tam eni (uzun ad kenara binmez), kenar çizgisi içeriden (ölçü değişmez); siyah temalarda kutuyu o ayırır */
+.p-menu-grup.acik { background: var(--yuzey2); box-shadow: inset 0 0 0 1px var(--cizgi-guclu); }
+/* Açık sayfanın başlığı: seçili satırdaki sinyal çizgisi */
+.p-menu-grup > .burada { position: relative; }
+.p-menu-grup > .burada::after { content: ""; position: absolute; left: 0; top: 22%; height: 56%; width: var(--sinyal-kalin); background: var(--sinyal); }
+.p-menu-alt { --menu-oge: var(--menu-alt-oge); display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 100%; gap: var(--a1);
+  padding-block: var(--a1); }
+.p-menu-alt[hidden] { display: none; }
+
+/* ---------- Resim düzenleme penceresi (Parca.resimDuzenle; O12): çerçeve = çıktı, dama zemin = saydam yer ---------- */
+.onay-kutu.p-resim-kutu { width: min(560 * var(--u), 100%); max-height: calc(100vh - 40 * var(--u)); overflow-y: auto; }
+.p-resim-kap { display: flex; justify-content: center; margin: 0 0 var(--a3); }
+.p-resim-sahne { position: relative; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none;
+  border-radius: var(--kose-2); outline: 2px solid var(--vurgu-cizgi); outline-offset: 0; background-color: var(--dama-1);
+  background-image: linear-gradient(45deg, var(--dama-2) 25%, transparent 25%, transparent 75%, var(--dama-2) 75%),
+    linear-gradient(45deg, var(--dama-2) 25%, transparent 25%, transparent 75%, var(--dama-2) 75%);
+  background-size: 16px 16px; background-position: 0 0, 8px 8px; }
+.p-resim-sahne.tutuluyor { cursor: grabbing; }
+.p-resim-sahne:focus-visible { outline-width: 3px; }
+.p-resim-sahne img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; pointer-events: none; -webkit-user-drag: none; }
+.onay-kutu .p-resim-yakin { flex-wrap: nowrap; gap: var(--a2); align-items: center; }
+.onay-kutu .p-resim-yakin .dugme { flex: none; }
+.p-resim-yakin .p-kaydirici { flex: 1; min-width: 0; margin: 0; }
+.onay-kutu .p-resim-hizli { gap: var(--a2); margin: var(--a2) 0 0; }
+.onay-kutu.p-resim-kutu > .segment { margin: 0 0 var(--a3); }
+.p-resim-yakin .p-kaydirici > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ===== Medya kontrolü (Parca.medyaKontrol, O7; TASARIM.md 7d). Renk çevreden gelir (panel düğmesinde düğmenin yazı rengi);
+   çizgi ve zeminler currentColor'dan. Boyuta göre kap sorgusuyla sadeleşir: küçükte önce sanatçı/süre yazıları, sonra kapak ve
+   uygulama adı, en küçükte sadece oynat/duraklat kalır. ===== */
+.p-medya { container-type: size; width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: var(--a1);
+  padding: var(--a15); color: inherit; text-align: left; overflow: hidden; }
+.p-medya-ust { display: flex; align-items: center; gap: var(--a2); min-width: 0; }
+.p-medya-kapak { flex: none; width: calc(48 * var(--u)); height: calc(48 * var(--u)); border-radius: var(--kose-2); overflow: hidden; display: grid; place-items: center;
+  background: color-mix(in srgb, currentColor 14%, transparent); }
+.p-medya-kapak img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.p-medya-kapak svg { width: 50%; height: 50%; opacity: .7; }
+.p-medya-yazi { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+.p-medya-baslik { max-width: 100%; font-size: var(--boy-3); line-height: 1.2; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: break-word; }
+.p-medya-alt { max-width: 100%; font-size: var(--boy-2); opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-medya-uygulama { display: inline-flex; align-items: center; gap: var(--a1); max-width: 100%; min-height: calc(24 * var(--u)); margin-top: var(--a0); padding: 0 var(--a2);
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: var(--kose-tam); background: transparent; color: inherit; font: inherit; font-size: var(--boy-1); cursor: pointer; }
+.p-medya-uygulama[hidden] { display: none; }
+.p-medya-uygulama > span:first-child { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-medya-uygulama:disabled { cursor: default; }
+.p-medya-uygulama svg { width: var(--simge-1); height: var(--simge-1); flex: none; }
+.p-medya-sayi { font-variant-numeric: tabular-nums; }
+.p-medya-sure { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--a1); }
+.p-medya-sure[hidden] { display: none; }
+.p-medya-zaman { min-width: 3.2em; font-size: var(--boy-1); font-variant-numeric: tabular-nums; opacity: .8; }
+.p-medya-zaman:last-child { text-align: right; }
+.p-medya-cubuk { touch-action: none; width: 100%; min-height: calc(32 * var(--u)); margin: 0; accent-color: currentColor; cursor: pointer; }
+.p-medya-dugmeler { display: flex; justify-content: center; gap: var(--a2); }
+.p-medya-d { flex: 0 1 var(--dokun); min-width: var(--dokun); min-height: var(--dokun); display: grid; place-items: center; padding: 0; color: inherit; cursor: pointer;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: var(--kose-tam); background: color-mix(in srgb, currentColor 10%, transparent); }
+.p-medya-d[hidden] { display: none; }
+.p-medya-d.oynatDuraklat { background: color-mix(in srgb, currentColor 22%, transparent); }
+.p-medya-d svg { width: var(--simge-3); height: var(--simge-3); }
+.p-medya-d:disabled, .p-medya-cubuk:disabled { opacity: .35; cursor: default; }
+.p-medya.bos .p-medya-baslik { opacity: .7; }
+.p-medya-liste { display: grid; gap: var(--a1); }
+@container (max-height: 150px) {
+  .p-medya-alt, .p-medya-zaman { display: none; }
+  .p-medya-sure { grid-template-columns: minmax(0, 1fr); }
+  .p-medya-kapak { width: calc(36 * var(--u)); height: calc(36 * var(--u)); }
+}
+@container (max-height: 115px) { .p-medya-sure { display: none; } }
+@container (max-width: 160px) { .p-medya-kapak, .p-medya-uygulama { display: none; } }
+@container (max-width: 120px) or (max-height: 84px) {
+  .p-medya-ust, .p-medya-sure, .p-medya-d.onceki, .p-medya-d.sonraki, .p-medya-d.geri10, .p-medya-d.ileri10 { display: none; }
+}
+
+/* ===== Görevler (Parca.gorevListesi, O10a; TASARIM.md 7d): yayın listesinin maddeleri panel düğmesinin içinde. Renk çevreden
+   (düğmenin yazı rengi); çizgi ve zeminler currentColor'dan. Liste uzunsa kendi içinde kayar. ===== */
+.p-gorev { width: 100%; height: 100%; min-height: 0; display: flex; flex-direction: column; gap: var(--a1); padding: var(--a15); color: inherit; text-align: left; overflow: hidden; }
+.p-gorev-ust { display: flex; align-items: center; gap: var(--a2); min-width: 0; }
+.p-gorev-ad { flex: 1; min-width: 0; font-size: var(--boy-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-gorev-sayi { flex: none; font-size: var(--boy-1); font-variant-numeric: tabular-nums; opacity: .8; }
+.p-gorev-ekle { flex: none; width: var(--dokun); height: var(--dokun); display: grid; place-items: center; padding: 0; color: inherit; cursor: pointer;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: var(--kose-tam); background: color-mix(in srgb, currentColor 12%, transparent); }
+.p-gorev-ekle[hidden] { display: none; }
+.p-gorev-ekle svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.p-gorev-liste { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: var(--a1); }
+.p-gorev-madde { width: 100%; min-height: var(--dokun); display: flex; align-items: center; gap: var(--a2); padding: var(--a1) var(--a2); color: inherit; font: inherit; text-align: left; cursor: pointer;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: var(--kose-2); background: color-mix(in srgb, currentColor 8%, transparent); }
+.p-gorev-madde:disabled { cursor: default; }
+.p-gorev-kutu { flex: none; width: var(--simge-3); height: var(--simge-3); display: grid; place-items: center; border: 2px solid currentColor; border-radius: var(--kose-1); opacity: .85; }
+.p-gorev-kutu svg { width: var(--simge-2); height: var(--simge-2); --simge-cizgi: var(--simge-cizgi-kalin); }
+.p-gorev-yazi { min-width: 0; font-size: var(--boy-2); line-height: 1.25; overflow-wrap: break-word; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.p-gorev-madde.tamam { opacity: .6; }
+.p-gorev-madde.tamam .p-gorev-yazi { text-decoration: line-through; }
+.p-gorev-madde.tamam .p-gorev-kutu { background: color-mix(in srgb, currentColor 22%, transparent); }
+.p-gorev-bos { list-style: none; }
+
+/* ===== Görev çubuğu (Parca.gorevCubugu, 5. iş; TASARIM.md 7d). Tek düğme; renk çevreden (panel düğmesinde düğmenin yazı rengi,
+   Panel merkezinde yazı rengi). Solda program simgeleri (sığmayan "+N"), sağda kısa göstergeler. ===== */
+.p-gorev-cubugu { container-type: inline-size; width: 100%; height: 100%; min-height: var(--dokun); display: flex; color: inherit; }
+.p-gc-dugme { flex: 1; min-width: 0; min-height: var(--dokun); display: flex; align-items: center; gap: var(--a2); padding: var(--a1) var(--a2);
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: var(--kose-3);
+  background: color-mix(in srgb, currentColor 6%, transparent); color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.p-gc-dugme:disabled { cursor: default; }
+.p-gc-programlar { flex: 1 1 calc(30 * var(--u)); min-width: calc(30 * var(--u)); display: flex; align-items: center; gap: var(--a1); overflow: hidden; }
+.p-gc-program { flex: none; width: calc(30 * var(--u)); height: calc(30 * var(--u)); display: grid; place-items: center; border-radius: var(--kose-2);
+  background: color-mix(in srgb, currentColor 10%, transparent); font-size: var(--boy-1); font-weight: var(--kalin-kalin); font-variant-numeric: tabular-nums; }
+.p-gc-program[hidden] { display: none; }
+.p-gc-program img { width: var(--simge-3); height: var(--simge-3); object-fit: contain; display: block; }
+.p-gc-program svg { width: var(--simge-1); height: var(--simge-1); opacity: .7; }
+.p-gc-gostergeler { flex: 0 1 auto; min-width: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--a0) var(--a3); }
+.p-gc-gosterge { display: inline-flex; align-items: center; gap: var(--a1); font-size: var(--boy-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.p-gc-gosterge svg { width: var(--simge-1); height: var(--simge-1); opacity: .75; }
+.p-gc-gosterge.uyari b { color: var(--seviye-dikkat); }
+.p-gc-gosterge.kotu b { color: var(--seviye-sorun); }
+@container (max-width: 200px) { .p-gc-gosterge svg { display: none; } }
+/* Panel merkezinde (telefon genişliği) iki kat: üstte bütün program simgeleri, altta göstergeler (sığmayan alt satıra iner);
+   hiçbir şey kesilmez, büyük yazıda da. Program yoksa üst kat hiç yer kaplamaz. Geniş ekranda tek satır. */
+@container (max-width: 520px) {
+  .p-merkez-gorev-cubugu .p-gc-dugme { flex-direction: column; align-items: stretch; gap: var(--a2); padding: var(--a25) var(--a3); }
+  .p-merkez-gorev-cubugu .p-gc-programlar { flex: none; min-height: calc(30 * var(--u)); }
+  .p-merkez-gorev-cubugu .p-gc-programlar:not(:has(.p-gc-program:not([hidden]))) { display: none; }
+  .p-merkez-gorev-cubugu .p-gc-gostergeler { justify-content: flex-start; }
+}
+.p-merkez-gorev-cubugu .p-gc-gosterge { font-size: var(--boy-3); font-weight: var(--kalin-orta); }
+
+/* ===== Bölünmüş düğme (Parca.bolunmusDugme, 5b; TASARIM.md 7d). 2/4/6 ayrı küçük düğme; parçanın rengi kullanıcının
+   (--parca-renk), yoksa düğmenin rengi. Her parça en az --dokun. Dar parçada yazı gizlenir, simge kalır. ===== */
+.p-bolunmus { width: 100%; height: 100%; display: grid; gap: var(--a1); padding: var(--a1); }
+.p-bolunmus-d { container-type: size; min-width: var(--dokun); min-height: var(--dokun); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--a0); padding: var(--a1); overflow: hidden; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: var(--kose-2);
+  background: var(--parca-renk, color-mix(in srgb, currentColor 8%, transparent)); color: var(--ustune-acik); font: inherit; cursor: pointer; }
+.p-bolunmus-d.koyu-yazi { color: var(--ustune-koyu); }
+.p-bolunmus-d.renksiz { color: inherit; }
+.p-bolunmus-d:active { transform: scale(.96); }
+.p-bolunmus-d:disabled { cursor: default; }
+.p-bolunmus-d svg { width: var(--simge-2); height: var(--simge-2); flex: none; }
+.p-bolunmus-d img { width: 60%; height: 60%; min-height: 0; object-fit: contain; display: block; }
+.p-bolunmus-yazi { max-width: 100%; font-size: var(--boy-1); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@container (max-height: 60px) { .p-bolunmus-yazi { display: none; } }
+@container (max-width: 56px) { .p-bolunmus-yazi { display: none; } }
+
+/* ===== Widget kartı (Parca.widgetKart; Bilgisayar sayfası). Doluluk çubuğu seviye rengiyle (--seviye-*). ===== */
+.p-widget { display: flex; flex-direction: column; gap: var(--a1); min-width: 0; padding: var(--a3); border: var(--kenar-cizgi); border-radius: var(--kose-4); background: var(--yuzey); }
+.p-widget-baslik { margin: 0; display: flex; align-items: center; gap: var(--a15); font-size: var(--boy-2); font-weight: var(--kalin-orta); color: var(--soluk); }
+.p-widget-baslik svg { width: var(--simge-1); height: var(--simge-1); }
+.p-widget-ana { font-size: var(--boy-7); line-height: var(--satir-sik); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.p-widget.uyari .p-widget-ana { color: var(--seviye-dikkat); }
+.p-widget.kotu .p-widget-ana { color: var(--seviye-sorun); }
+.p-widget-cubuk { display: block; height: var(--seviye-kalinlik); border-radius: var(--kose-tam); background: var(--cizgi); overflow: hidden; }
+.p-widget-cubuk[hidden] { display: none; }
+.p-widget-cubuk i { display: block; height: 100%; border-radius: inherit; background: var(--seviye-iyi); transition: width var(--sure-3) var(--egri-cik); }
+.p-widget.uyari .p-widget-cubuk i { background: var(--seviye-dikkat); }
+.p-widget.kotu .p-widget-cubuk i { background: var(--seviye-sorun); }
+.p-widget-alt { font-size: var(--boy-2); color: var(--soluk); overflow-wrap: anywhere; }
+.p-widget-alt[hidden], .p-widget-liste[hidden] { display: none; }
+.p-widget-liste { list-style: none; margin: var(--a1) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--hucre-4), 1fr)); gap: var(--a1) var(--a3); }
+.p-widget-liste li { display: flex; align-items: center; gap: var(--a2); min-width: 0; min-height: calc(32 * var(--u)); font-size: var(--boy-3); }
+.p-widget-liste li span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p-widget-liste img, .p-widget-liste svg { flex: none; width: var(--simge-3); height: var(--simge-3); object-fit: contain; }
+.p-widgetler { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--hucre-5), 1fr)); gap: var(--a2); }
+.p-widgetler .p-widget.genis { grid-column: 1 / -1; }
+
+/* Kullanıcının düğme rengini taşıyan küçük kutu (panel.js dugmeRengi): zemin veri rengi (--renk), yazı/simge okunur renkte */
+:is(i, div).dugme-rengi { background: var(--renk); color: var(--ustune-acik); }
+:is(i, div).dugme-rengi.koyu-yazi { color: var(--ustune-koyu); }
+
+/* ---------- Pencere çubuğu (Parca.pencereCubugu; masaüstü çerçevesiz pencere) ----------
+   Zeminle aynı ton (ayrı bir dünya gibi durmaz), sürüklenebilir alan; tuşlar Windows ölçüsünde, kapat üzerine gelince görev-hata rengi. */
+.p-pencere-cubugu { position: fixed; top: 0; left: 0; right: 0; height: var(--pencere-cubugu); z-index: 90; display: flex; align-items: stretch;
+  background: var(--zemin); color: var(--soluk); -webkit-app-region: drag; user-select: none; }
+.p-pc-ad { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--a15); padding: 0 var(--a3); font-size: var(--boy-2); font-weight: var(--kalin-orta);
+  white-space: nowrap; overflow: hidden; }
+.p-pc-ad-yazi { min-width: 0; overflow: hidden; text-overflow: ellipsis; letter-spacing: var(--harf-buyuk); text-transform: uppercase; }
+/* Adın yanındaki rozet (ör. "beta 1.2.3"): çubuğa oturan ince, tema renginde hafif dolgulu etiket; dar pencerede kısalmaz, ad kısalır */
+.p-pc-ad > .rozet { flex: none; padding: var(--a0) var(--a2); line-height: 1.3; font-size: var(--boy-1); font-weight: var(--kalin-orta); text-shadow: none;
+  color: var(--vurgu-metin); background: color-mix(in srgb, var(--vurgu) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--vurgu) 38%, transparent); }
+.p-pc-tuslar { display: flex; -webkit-app-region: no-drag; }
+.p-pc-tus { width: var(--pencere-tus); height: 100%; display: grid; place-items: center; border: 0; padding: 0; background: transparent; color: inherit;
+  cursor: default; transition: background-color var(--sure-2), color var(--sure-2); }
+.p-pc-tus svg { width: var(--simge-1); height: var(--simge-1); }
+.p-pc-tus:hover { background: var(--yuzey2); color: var(--yazi); }
+.p-pc-tus:active { background: var(--yuzey3); }
+.p-pc-kapat:hover { background: var(--gorev-hata, var(--kirmizi)); color: var(--zemin); }
+.p-pc-tus:focus-visible { outline: 2px solid var(--vurgu); outline-offset: -2px; }
+.p-pencere-cubugu.p-pc-gomulu { position: relative; z-index: auto; -webkit-app-region: no-drag; }
+html.kendi-cubuk .uygulama, html.kendi-cubuk .karsilama, html.kendi-cubuk .ayar-menu { top: var(--pencere-cubugu); }
+/* Açılan pencereler ve perdeleri de çubuğun altında başlar (1.23.0, 13.12 not 10b: yan pencerenin üstü çubuğun arkasında kalıyordu).
+   --ust-pay: çubuğun kapladığı üst pay (çubuk yoksa 0) */
+:root { --ust-pay: 0px; }
+html.kendi-cubuk { --ust-pay: var(--pencere-cubugu); }
+html.kendi-cubuk :is(.perde, .onay-perde, .p-alt-perde) { top: var(--ust-pay); }
+html.kendi-cubuk .onay-kutu { max-height: calc(100dvh - var(--ust-pay) - 2 * var(--a5)); }
+@media (min-width: 761px) { html.kendi-cubuk:not(.gorunum-yonga) .panel { top: var(--ust-pay); } } /* Türkmorfizm görünüşünde: bilesenler.css 10 */
+/* Güvenli alan ölçer (baslat.js ekranYapisi): görünmez kutu, padding'i cihazın güvenli alan boşlukları; okunup atılır */
+.p-guvenli-olcer { position: fixed; left: 0; top: 0; visibility: hidden; pointer-events: none;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+/* Adım göstergesi (Parca.adimGostergesi, Ş9): geçilen adım vurgunun yarısı, seçili adım uzun çubuk, kalanlar çizgi rengi */
+.p-adimlar { display: flex; gap: var(--a15); justify-content: center; }
+.p-adimlar i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: var(--kose-1); background: var(--cizgi); transition: width var(--sure-2), background var(--sure-2); }
+.p-adimlar i.gecti { background: color-mix(in srgb, var(--vurgu) 50%, var(--cizgi)); }
+.p-adimlar i.secili { width: calc(24 * var(--u)); background: var(--vurgu); }
+/* Desen seçici (Parca.desenSecici, sayfa deseni): eşit kare karolar; karonun içinde desenin kendisi (motor .desenli), seçili halkalı */
+.p-desen-secici { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--dokun), 1fr)); gap: var(--a15); }
+.p-desen-karo { aspect-ratio: 1; min-height: var(--dokun); border: var(--kenar-cizgi); border-radius: var(--kose-3); background: var(--yuzey2);
+  display: grid; place-items: center; color: var(--soluk); padding: 0; }
+/* Karoda motifin tek bir bütün örneği tam ortada (Z7 C4): desen döşenmez, komşu motifin parçası girmez; "Desensiz" çarpısı uyarı kırmızısı */
+.gorunum-yonga .p-desen-karo.desenli::before, .p-desen-karo.desenli::before { --desen-opak: .5;
+  -webkit-mask: var(--desen-cini) center / 100% 100% no-repeat; mask: var(--desen-cini) center / 100% 100% no-repeat; }
+.p-desen-karo svg { width: var(--simge-2); height: var(--simge-2); }
+.p-desen-karo:not(.desenli) { color: var(--kirmizi); }
+.p-desen-karo.secili { border-color: var(--vurgu-cizgi); box-shadow: var(--halka-secili-ince); }
+/* Jeton ölçme sondası (Parca.sanalCihazYerlesim): görünmez, akışı etkilemez */
+.p-olcu-sondasi { position: absolute; visibility: hidden; pointer-events: none; height: 0; }
+
+/* ===== Bildirim zili ve listesi (Parca.zil, Parca.bildirimListesi, HG 2. parça; TASARIM.md 7d). Zil sol menünün altında menü öğesi
+   gibi durur (sadece bilgisayar); rozet okunmamış hata/uyarı sayısı. Liste zilin yanında, alta hizalı açılır. ===== */
+.p-zil { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--a1); min-height: var(--dokun);
+  padding: var(--a2) var(--a1); color: var(--soluk); background: none; border: none; border-radius: var(--kose-3); cursor: pointer; }
+.p-zil svg { width: var(--simge-3); height: var(--simge-3); }
+.p-zil:hover { color: var(--yazi); }
+.p-zil-rozet { position: absolute; top: var(--a1); left: calc(50% + var(--a15)); min-width: calc(18 * var(--u)); height: calc(18 * var(--u)); padding: 0 var(--a1);
+  display: grid; place-items: center; border-radius: var(--kose-tam); background: var(--gorev-uyari); color: var(--zemin); font-size: var(--boy-1); font-weight: var(--kalin-kalin); font-variant-numeric: tabular-nums; }
+.p-zil-rozet.hata { background: var(--gorev-hata); }
+.p-zil-rozet[hidden] { display: none; }
+/* Düğmede sayı rozeti (Parca.dugme({ sayi })): sağ üst köşeye taşar, zil rozetiyle aynı ölçü */
+.dugme.p-sayili { position: relative; overflow: visible; }
+.p-dugme-sayi { position: absolute; top: calc(-1 * var(--a1)); right: calc(-1 * var(--a1)); min-width: calc(18 * var(--u)); height: calc(18 * var(--u)); padding: 0 var(--a1);
+  display: grid; place-items: center; border-radius: var(--kose-tam); background: var(--vurgu); color: var(--vurgu-yazi); font-size: var(--boy-1); font-weight: var(--kalin-kalin); font-variant-numeric: tabular-nums; pointer-events: none; }
+.p-dugme-sayi[hidden] { display: none; }
+/* ---------- Akış (Parca.akis; canlı sohbet): kaydırılan liste + altta "yeni" düğmesi. Kapsayan kutu boyu verir (flex sütun). ---------- */
+.p-akis { position: relative; display: flex; flex-direction: column; min-height: 0; }
+.p-akis-liste { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: var(--a1); padding: var(--a2);
+  background: var(--yuzey); border: var(--kenar-cizgi); border-radius: var(--kose-4); } /* kart yüzeyi: yazı desenin üstünde çıplak durmaz */
+.p-akis-liste:focus-visible { outline: 2px solid var(--vurgu-cizgi); outline-offset: calc(-1 * var(--a0)); }
+.p-akis-satir { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--a2); align-items: start; padding: var(--a1) var(--a2); border-radius: var(--kose-2); }
+.p-akis-satir.olay { background: var(--yuzey2); border: var(--ayirici-cizgi); padding-block: var(--a2); }
+.p-akis-on { display: grid; place-items: center; color: var(--vurgu-metin); padding-top: var(--a0); }
+.p-akis-on svg { width: var(--simge-2); height: var(--simge-2); }
+.p-akis-on > .p-platform-etiketi { font-size: var(--boy-2); padding: var(--a0) var(--a15); } /* 1.33.0: platform etiketi (satırın başında) */
+.p-akis-ic { min-width: 0; overflow-wrap: anywhere; }
+.p-akis-olay { display: block; font-weight: var(--kalin-kalin); color: var(--vurgu-metin); }
+.p-akis-ust { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--a1); margin-inline-end: var(--a15); vertical-align: baseline; }
+.p-akis-ad { font-weight: var(--kalin-orta); }
+.p-akis-rozet { width: var(--simge-2); height: var(--simge-2); flex: none; object-fit: contain; border-radius: var(--kose-1); } /* 1.32.0: platform rozeti */
+.p-akis-metin { white-space: pre-wrap; }
+/* Sayı şeridi (Parca.sayiSeridi; PB 3. parça) */
+.p-sayi-seridi { display: flex; flex-wrap: wrap; align-items: center; gap: var(--a1); padding-block: var(--a1); font-variant-numeric: tabular-nums; }
+.p-sayi-seridi-on { display: grid; place-items: center; color: var(--vurgu-metin); }
+.p-sayi-seridi-on svg { width: var(--simge-2); height: var(--simge-2); }
+.p-akis-yeni { position: absolute; left: 50%; bottom: var(--a3); transform: translateX(-50%); box-shadow: var(--golge-2); }
+.p-bildirim-liste { position: fixed; z-index: 80; width: min(calc(360 * var(--u)), calc(100vw - 2 * var(--a2))); max-height: min(calc(480 * var(--u)), 80vh);
+  display: flex; flex-direction: column; gap: var(--a2); padding: var(--a3); background: var(--yuzey-ust); color: var(--yazi);
+  border: var(--kenar-cizgi); border-radius: var(--kose-3); box-shadow: var(--golge-2); }
+.p-bildirim-baslik { font-size: var(--boy-3); }
+.p-bildirim-ogeler { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: var(--a1); }
+.p-bildirim-oge { display: flex; align-items: flex-start; gap: var(--a2); padding: var(--a15) var(--a2); border-radius: var(--kose-2); font-size: var(--boy-2); line-height: 1.3; }
+.p-bildirim-oge svg { flex: none; width: var(--simge-2); height: var(--simge-2); color: var(--soluk); }
+.p-bildirim-oge.hata svg { color: var(--gorev-hata); }
+.p-bildirim-oge.uyari svg { color: var(--gorev-uyari); }
+.p-bildirim-oge.bilgi svg { color: var(--gorev-basari); }
+.p-bildirim-oge.yeni { background: var(--yuzey2); }
+.p-bildirim-metin { flex: 1; min-width: 0; overflow-wrap: break-word; }
+.p-bildirim-sayi { margin-left: var(--a2); font-size: var(--boy-1); color: var(--soluk); white-space: nowrap; }
+.p-bildirim-oge time { flex: none; color: var(--soluk); font-size: var(--boy-1); font-variant-numeric: tabular-nums; }
+.p-bildirim-bos { list-style: none; }
+.p-bildirim-alt { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--a2); }
+
+/* ---------- Sorun durumu (Parca.durum; Z5): bağlı değil / kapalı / bulunamadı / hata her yerde aynı parçadan ----------
+   Kart biçimi Parca.bos'un kendisidir (.bos-durum; OBS bölümündeki ekran), burada kuralı yok. Şerit ve satır: motif takımının sekiz köşeli
+   yıldızı (deniyorsa yükleniyor yıldızıyla aynı dönüş) + kalın söz + soluk "bağlanmayı deniyor" + sağda küçük düğme. */
+.p-durum-serit, .p-durum-satir { display: flex; align-items: center; gap: var(--a25); font-size: var(--boy-3); color: var(--yazi); }
+.p-durum-isaret { display: inline-flex; flex: none; color: var(--gorev-uyari); }
+.p-durum-hata .p-durum-isaret { color: var(--gorev-hata); }
+.p-durum-isaret > svg { width: var(--simge-3); height: var(--simge-3); }
+.p-durum-soz { flex: 1; min-width: 0; overflow-wrap: break-word; } /* dar yerde söz alta sarar, kesilmez */
+.p-durum-soz b { font-weight: var(--kalin-kalin); }
+.p-durum-alt { color: var(--soluk); }
+.p-durum-alt::before { content: " · "; }
+.p-durum-serit > .dugme, .p-durum-satir > .dugme { flex: none; }
+/* Şerit: kart ailesinden ince kutu (içerik alanında durur; yeri programın katında) */
+.p-durum-serit { background: var(--yuzey); border: var(--kenar-cizgi); border-radius: var(--kose-4); padding: var(--a15) var(--a3); min-height: var(--dokun); box-sizing: border-box; }
+.gorunum-yonga .p-durum-serit { border-color: transparent; box-shadow: var(--y-kart-golge); }
+
+/* ---------- Program etiketi (Parca.programEtiketi; yongastream DK 1): rozetin nötr türü ----------
+   Yüzey + ince çizgi + yazı rengi: her temada okunur, programın kendi rengini (OBS mavisi gibi) taşımaz. Başta programın simgesi.
+   .p-program-kopuk: programı bağlı olmayan öğe sönük; etiket (kimlik) olduğu gibi kalır. Düğmenin kendi rengi/resmi değişmez, sadece sönükleşir. */
+.rozet.program { flex: none; gap: var(--a1); padding: var(--a0) var(--a15); border-radius: var(--kose-2); background: var(--yuzey2); color: var(--yazi);
+  box-shadow: var(--halka-cizgi-ince-ic); font-size: var(--boy-1); font-weight: var(--kalin-orta); line-height: 1.2; }
+.rozet.program > img, .rozet.program > svg { width: var(--simge-1); height: var(--simge-1); flex: none; object-fit: contain; }
+/* ---------- Etiket (Parca.rozet(yazi, "etiket"); Z7 C2): kısa ad, dolu renkli zemin, beyaz yazı; rengi --etiket-renk (paletten ya da programın
+   etiket jetonu, ör. --etiket-benim). Desen üstü halesini (bilesenler.css 2) miras almaz: renkli zeminde hale parlama gibi görünür. ---------- */
+.rozet.etiket { flex: none; justify-content: center; padding: var(--a1) var(--a2); border-radius: var(--kose-2); background: var(--etiket-renk, var(--islem-notr));
+  color: var(--ustune-acik); font-style: normal; font-size: var(--boy-1); font-weight: var(--kalin-kalin); line-height: 1; white-space: nowrap; text-shadow: none; }
+.p-program-kopuk > :not(.rozet.program):not(:has(.rozet.program)), .p-program-kopuk > :has(> .rozet.program) > :not(.rozet.program) { opacity: var(--sonuk); }
+
+/* ---------- Süren iş (Parca.mesgul; C): düğmede motif takımının sekiz köşeli yıldızı döner, düğmenin simgesinin yerinde ----------
+   Dönüş bağlantı şeridindekiyle aynı (yildizDon). İş sürerken düğme basılmaz (parça tıklamayı yutar). */
+.dugme.p-mesgul { display: inline-flex; align-items: center; justify-content: center; gap: var(--a2); cursor: progress; }
+.dugme.p-mesgul > svg { display: none; }
+.p-mesgul-isaret { display: inline-flex; flex: none; }
+.p-mesgul-isaret > svg { width: var(--simge-2); height: var(--simge-2); } /* dönüş: .p-bekle-don (bilesenler.css 9) */
+
+/* ===== Tam ekran dokunmatik yüzey paneli (Parca.dokunmatikPanel, iş kartı E, E3; TASARIM.md 7d). Yüzey bütün alanı alır (dik ve yan
+   ekranda aynı); tek klavye düğmesi sağ alt köşede yüzeyin üstünde durur, alan çalmaz. Görünüş paneldeki dokunmatik yüzey düğmesinin
+   yüzeyiyle aynı aile. ===== */
+.p-dokunmatik-panel { width: 100%; height: 100%; min-height: 0; }
+.p-dp-alan { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; }
+.p-dp-yuzey { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; border-radius: var(--kose-4);
+  background: var(--yuzey); box-shadow: var(--halka-cizgi); cursor: grab; }
+.p-dp-yuzey.donuyor { cursor: grabbing; box-shadow: var(--halka-ak-3-ince); }
+.p-dp-yuzey.surukle { box-shadow: inset 0 0 0 2px var(--ustune-acik); }
+.p-dp-klavye { position: absolute; right: var(--a2); bottom: var(--a2); z-index: 1; }
+.p-dp-klavye[aria-pressed=true] { box-shadow: var(--halka-secili); }
+/* Telefonun klavyesini açan yazı kutusu: görünmez ama odak alabilir (display: none odak almaz) */
+.p-dp-girdi { position: absolute; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.p-dokunmatik-panel.islevsiz .p-dp-yuzey { cursor: default; }
+/* ===== Pencereler paneli (Parca.pencerelerPanel, iş kartı L; TASARIM.md 7d). Ekranlar yan yana (sığmazsa şerit yatay kayar), her ekranın
+   kartında o ekrandaki programlar panel ızgarası gibi (simge + ad); altta Başlat listesi. ===== */
+.p-pencereler { display: grid; gap: var(--a3); align-content: start; min-width: 0; width: 100%; }
+/* Ekranlar sığdığı kadar yan yana (her kartta en az --pn-ekran-sutun program yan yana), dar ekranda alt alta tam genişlik (1.22.0, 13.12 not 4).
+   Kart çekmecedir; program listesi --pn-liste-boy kadar (iki sıra) ve kendi içinde kayar: Başlat ekranın dışına itilmez */
+.p-pencereler { --pn-ekran-sutun: 3; --pn-liste-boy: calc(2 * var(--hucre-3) + var(--a3)); }
+.p-pn-ekranlar { display: grid; gap: var(--a2); align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--pn-ekran-sutun) * var(--hucre-3) + (var(--pn-ekran-sutun) - 1) * var(--a2) + 2 * var(--kart-bosluk))), 1fr)); }
+.p-pn-liste { max-height: var(--pn-liste-boy); overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin; }
+.p-pn-ekran > h2 .p-pn-sayi { margin-inline-start: var(--a15); color: var(--soluk); font-weight: var(--kalin-normal); }
+.p-pencereler .kart { margin: 0; min-width: 0; }
+.p-pn-bos { margin: 0; padding: var(--a3) 0; color: var(--soluk); text-align: center; }
+.p-pencereler.islevsiz .p-panel-oge { cursor: default; }
+
+/* ---- Grup çerçevesi (Parca.grupCercevesi; TASARIM.md 7d): kendi hücrelerini kaplar, çizgi ve hafif yüzey hücre arasındaki boşluğun
+   ortasından (::before), başlık üst kenarın üstünde küçük sekme. İçindekiler ayrı öğeler, çerçevenin üstünde. Panelde dokunmaya kapalı. ---- */
+.p-grup { --grup-pay: calc(var(--bosluk, var(--a2)) / 2); position: relative; z-index: 0; pointer-events: none; min-width: 0; min-height: 0; }
+.p-grup::before { content: ""; position: absolute; inset: calc(var(--grup-pay) * -1); border: var(--kenar-cizgi-guclu); border-radius: var(--kose-tus);
+  background: var(--yuzey2); opacity: .55; pointer-events: none; }
+.p-grup-baslik { position: absolute; z-index: 1; top: calc(var(--grup-pay) * -1); left: var(--a3); max-width: calc(100% - 2 * var(--a3)); transform: translateY(-50%);
+  padding: 0 var(--a15); border: var(--kenar-cizgi-guclu); border-radius: var(--kose-tam); background: var(--yuzey); color: var(--yazi);
+  font-size: var(--boy-1); font-weight: var(--kalin-orta); line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Başlık üst kenardan taştığı için ilk satırda çerçeve olan ızgara üstte başlık payı ayırır */
+.p-grup-alani { padding-top: calc(var(--boy-1) * .9); }
+/* Düzenleyici: seçilir, taşınır; seçiliyken çizgi vurgu renginde */
+.p-grup.p-grup-secilir { pointer-events: auto; cursor: grab; touch-action: none; }
+.p-grup.p-grup-secilir.secili::before { border: 2px solid var(--vurgu); opacity: 1; background: var(--vurgu-zemin); }
+
+/* ---------- Üstüne gelince önizleme (Parca.uzerindeOnizleme; OG): arkadaki bütün ekran hafif bulanık, önizleme en önde ve net ---------- */
+/* Katmanlar fare olayı almaz; pencerenin içindeki katman satırın altında kalır (satır net ve seçili görünür) */
+.p-onizle-perde { position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0; transition: opacity var(--sure-3) var(--egri-cik);
+  backdrop-filter: blur(var(--derinlik-bulanik)); -webkit-backdrop-filter: blur(var(--derinlik-bulanik)); }
+.p-onizle-perde.ic { position: absolute; z-index: 1; border-radius: inherit; }
+.p-onizle-perde.acik { opacity: 1; }
+.p-pencere:has(> .p-onizle-perde.ic) { position: relative; }
+.onay-perde { transition: backdrop-filter var(--sure-3) var(--egri-cik); }
+.onay-perde.p-onizle-arka { backdrop-filter: blur(var(--derinlik-bulanik)); -webkit-backdrop-filter: blur(var(--derinlik-bulanik)); }
+.p-onizle-satir { position: relative; z-index: 2; background: var(--yuzey); box-shadow: 0 0 0 2px var(--vurgu-cizgi); border-radius: var(--kose-3); }
+.p-onizle-kutu { position: fixed; z-index: 91; margin: 0 var(--a4); width: min(calc(360 * var(--u)), calc(100vw - 2 * var(--a4))); aspect-ratio: 16 / 9; overflow: hidden; pointer-events: none;
+  border-radius: var(--kose-3); border: var(--kenar-cizgi); box-shadow: var(--golge-3); background-color: var(--dama-1);
+  background-image: linear-gradient(45deg, var(--dama-2) 25%, transparent 25%, transparent 75%, var(--dama-2) 75%),
+    linear-gradient(45deg, var(--dama-2) 25%, transparent 25%, transparent 75%, var(--dama-2) 75%);
+  background-size: 16px 16px; background-position: 0 0, 8px 8px;
+  opacity: 0; transform: scale(.96); transition: opacity var(--sure-3) var(--egri-cik), transform var(--sure-3) var(--egri-cik); }
+.p-onizle-kutu.acik { opacity: 1; transform: none; }
+.p-onizle-kutu iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; color-scheme: normal; }
+.p-onizle-kutu > .p-duzen { width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .p-onizle-perde, .onay-perde.p-onizle-arka { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .p-onizle-kutu { transform: none; }
+}
+
+/* Sütunlar (Parca.sutunlar, 1.20.0): öğe kendi sütununda, kendi boyu kadar satır kaplar (satır birimi --u; dikey boşluk öğenin
+   payına eklenir). Bir çekmece açılınca sadece kendi sütunu kayar; sütunlar arasında boş alan kalmaz */
+.p-sutunlar { grid-auto-flow: row dense; grid-auto-rows: var(--u); row-gap: 0; align-items: start; }
+
+/* Açılır menü (Parca.menu: sağ tık, "…"; 1.30.0'da duzenleyici.css'ten taşındı) */
+.dz-menu { position: fixed; z-index: 40; background: var(--yuzey); border: var(--kenar-cizgi); border-radius: var(--kose-3); padding: var(--a15); display: flex; flex-direction: column; gap: var(--a1);
+  box-shadow: var(--golge-2); min-width: calc(190 * var(--u)); }
+.dz-menu button { display: flex; align-items: center; gap: var(--a25); text-align: left; background: none; border: none; border-radius: var(--kose-2); padding: var(--a25) var(--a3); font-weight: var(--kalin-kalin); min-height: calc(40 * var(--u)); }
+.dz-menu button svg { width: var(--simge-2); height: var(--simge-2); flex: none; color: var(--soluk); }
+/* Bayrak (motifler.js bayrak(kod); DL 14.12): 3:2, simge yüksekliğinde; ince kenar açık zeminde beyaz şeritleri belli eder */
+.p-bayrak, .dugme svg.p-bayrak, .p-secim-resim-bos { width: calc(1.5 * var(--simge-2)); height: var(--simge-2); flex: none; }
+.p-bayrak { border-radius: var(--kose-1); outline: var(--kenar-cizgi); }
+.p-bayrak .by-k { fill: var(--bayrak-kirmizi); } .p-bayrak .by-b { fill: var(--bayrak-beyaz); } .p-bayrak .by-s { fill: var(--bayrak-siyah); }
+.p-bayrak .by-l { fill: var(--bayrak-lacivert); } .p-bayrak .by-m { fill: var(--bayrak-mavi); } .p-bayrak .by-a { fill: var(--bayrak-sari); }
+.p-bayrak .by-y { fill: var(--bayrak-yesil); } .p-bayrak .by-bc { fill: none; stroke: var(--bayrak-beyaz); } .p-bayrak .by-kc { fill: none; stroke: var(--bayrak-kirmizi); }
+/* Kısa not (Parca.kisaNot): alanın altında tek soluk satır */
+.p-kisa-not { margin: calc(-1 * var(--a15)) 0 var(--a3); font-size: var(--boy-2); color: var(--soluk); overflow-wrap: anywhere; }
+.satir + .p-kisa-not { margin-top: 0; } /* düğme satırının altında yukarı çekilmez (düğmeye binmez) */
+.p-kisa-not .p-kisa-not-bag { margin-inline-start: var(--a1); font-size: inherit; vertical-align: baseline; }
+/* Simgeli seçim (Parca.alan, resimli seçenekler): seçim kutusunun görünüşü (temel.css + bilesenler.css oku), içinde resim + yazı */
+.p-simgeli-secim { display: flex; align-items: center; gap: var(--a25); text-align: start; font: inherit; color: inherit; cursor: pointer; }
+/* Simgeli seçimin penceresi (DA 14.12): satırlar alt alta, resim + yazı başa hizalı (uzun listede pencere kutusu kendisi kayar) */
+.p-secim-pencere .uc-secenek > .dugme.simgeli { justify-content: flex-start; }
+.p-simgeli-secim > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dz-menu button.tehlike svg { color: currentColor; }
+.dz-menu button:hover { background: var(--yuzey2); }
+.dz-menu button.tehlike { color: var(--kirmizi); }
+.dz-menu .p-menu-baslik { padding: var(--a15) var(--a3) var(--a1); font-size: var(--boy-3); }
+.dz-menu button.secili { background: var(--yuzey2); box-shadow: inset 3px 0 0 var(--vurgu-cizgi); }
+.dz-menu button.secili svg { color: var(--vurgu-metin); }

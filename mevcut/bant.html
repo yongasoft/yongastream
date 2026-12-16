@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>yongastream · Bilgi bandı</title>
+<!-- OBS'te saydam bir katman: kullanıcının bilgi bandı ("!discord", "!clip"… her biri isteğe bağlı simge/GIF ile). Hangi bant olduğu
+     adreste (?bant=kimlik). Tanım ve görünüş (ortak yayın ekranı görünüşü: ekran-gorunus.js) ile açık/kapalı durumu sunucudan gelir
+     (sunucu/yayin-ekranlari.js). Bant açılınca kayarak belirir, kapanınca kaybolur. Öğeler: sırayla (biri gider biri gelir), hepsi yan
+     yana ya da kayan şerit. Kullanıcıdan gelen yazı textContent ile girer; resimler sadece gömülü (data:). -->
+<link rel="stylesheet" href="ekran-gorunus.css">
+<style>
+  #kutu { flex-direction: row; align-items: center; gap: .6em; opacity: 0; transform: translateY(.6em); visibility: hidden;
+    transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s; }
+  #kutu.acik { opacity: 1; transform: none; visibility: visible; transition: opacity .45s ease, transform .45s ease; }
+  #kutu.kayan-kip { width: 100%; }
+  #kutu .yg-baslik { flex: none; font-size: 1em; }
+  #ogeler { display: flex; align-items: center; min-width: 0; flex: 1 1 auto; }
+  .kip-hepsi #ogeler { flex-wrap: wrap; gap: .35em 1.1em; }
+  .kip-sirayla #ogeler { position: relative; overflow: hidden; }
+  .kip-kayan #ogeler { overflow: hidden; }
+  .serit { display: flex; align-items: center; gap: 1.6em; padding-right: 1.6em; flex: none; white-space: nowrap; }
+  .serit.akiyor { animation: ak var(--sure, 20s) linear infinite; }
+  @keyframes ak { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .oge { display: inline-flex; align-items: center; gap: .4em; min-width: 0; }
+  .oge-resim { height: 1.4em; width: auto; max-width: 4em; object-fit: contain; flex: none; }
+  .oge-yazi { overflow-wrap: anywhere; }
+  .kip-kayan .oge-yazi { overflow-wrap: normal; }
+  .kip-sirayla .oge { animation: gel .5s ease-out; }
+  @keyframes gel { from { opacity: 0; transform: translateY(.5em); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<div class="yg-alan" id="alan"><div class="yg-kutu" id="kutu"><div class="yg-baslik" id="baslik"></div><div id="ogeler"></div></div></div>
+<script src="canli.js"></script>
+<script src="ekran-gorunus.js"></script>
+<script>
+  var alan = document.getElementById("alan"), kutu = document.getElementById("kutu");
+  var baslikEl = document.getElementById("baslik"), ogelerEl = document.getElementById("ogeler");
+  var kimlik = new URLSearchParams(location.search).get("bant") || "";
+  var RESIM = /^data:image\/(png|jpeg|webp|gif);base64,/;
+  var tanim = null, acik = false, sira = 0, zaman = null;
+
+  function ogeYap(o) {
+    var s = document.createElement("span"); s.className = "oge";
+    if (o.resim && RESIM.test(o.resim)) { var i = document.createElement("img"); i.className = "oge-resim"; i.alt = ""; i.src = o.resim; s.appendChild(i); }
+    if (o.yazi) { var y = document.createElement("span"); y.className = "oge-yazi"; y.textContent = String(o.yazi).slice(0, 60); s.appendChild(y); }
+    return s;
+  }
+  function ogeler() { return tanim && Array.isArray(tanim.ogeler) ? tanim.ogeler : []; }
+  function siradakiGoster() {
+    var l = ogeler(); ogelerEl.textContent = "";
+    if (!l.length) return;
+    sira = sira % l.length;
+    ogelerEl.appendChild(ogeYap(l[sira]));
+    sira++;
+  }
+  function icerikCiz() {
+    clearInterval(zaman); zaman = null;
+    ogelerEl.textContent = "";
+    if (!tanim) return;
+    var kip = ["sirayla", "hepsi", "kayan"].indexOf(tanim.akis) >= 0 ? tanim.akis : "sirayla";
+    ["sirayla", "hepsi", "kayan"].forEach(function (k) { kutu.classList.toggle("kip-" + k, k === kip); });
+    kutu.classList.toggle("kayan-kip", kip === "kayan");
+    var l = ogeler();
+    if (kip === "hepsi") l.forEach(function (o) { ogelerEl.appendChild(ogeYap(o)); });
+    else if (kip === "kayan") {
+      // Şerit iki kez yan yana: yarısı kadar kayınca başa döner (kesintisiz akış). Hız yazı boyuna göre sabit.
+      var s = document.createElement("div"); s.className = "serit";
+      for (var n = 0; n < 2; n++) l.forEach(function (o) { s.appendChild(ogeYap(o)); });
+      ogelerEl.appendChild(s);
+      requestAnimationFrame(function () {
+        var boy = parseFloat(getComputedStyle(kutu).fontSize) || 36;
+        s.style.setProperty("--sure", Math.max(4, (s.scrollWidth / 2) / (boy * 2.5)) + "s");
+        s.classList.add("akiyor");
+      });
+    } else {
+      sira = 0; siradakiGoster();
+      if (l.length > 1) zaman = setInterval(siradakiGoster, Math.max(2, Math.min(30, +tanim.ogeSure || 5)) * 1000);
+    }
+  }
+  function ciz() {
+    if (!tanim) { kutu.classList.remove("acik"); return; }
+    var g = tanim.gorunus || {};
+    yongaGorunus(alan, kutu, g);
+    yongaBaslik(baslikEl, g);
+    icerikCiz();
+    kutu.classList.toggle("acik", acik && (ogeler().length > 0 || baslikEl.style.display !== "none"));
+  }
+  function durum(a) {
+    a = !!a;
+    if (a === acik) return;
+    acik = a;
+    // Her açılışta sıra baştan; kapalıyken sırayla değişim durur
+    if (acik) icerikCiz(); else { clearInterval(zaman); zaman = null; }
+    kutu.classList.toggle("acik", acik && !!tanim && (ogeler().length > 0 || baslikEl.style.display !== "none"));
+  }
+  // ?deneme=1: sunucuya bağlanmaz; Düzenleyici'deki canlı önizleme tanımı postMessage ile yollar (bant hep açık görünür)
+  if (!yongaOnizleme("bantOnizleme", function (d) { tanim = d.bant || null; acik = true; ciz(); })) {
+    window.yongaCanli({ komut: function (tur, veri) {
+      if (tur === "yayinEkranTanim") { tanim = (veri.bantlar || []).filter(function (x) { return x.id === kimlik; })[0] || null; ciz(); }
+      else if (tur === "bantDurum") { var b = (veri.liste || []).filter(function (x) { return x.id === kimlik; })[0]; durum(b && b.acik); }
+    } });
+  }
+</script>
+</body>
+</html>

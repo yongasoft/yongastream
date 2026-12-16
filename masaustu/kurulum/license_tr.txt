@@ -1,0 +1,42 @@
+﻿YONGASTREAM - KURMADAN ÖNCE OKU
+
+NE İŞE YARAR
+yongastream, telefonunu ya da tabletini bilgisayarının kumandasına çevirir.
+- Yayın: OBS'te sahne, ses, kaynak, yayın ve kayıt; mola ve başlangıç ekranları, uyarılar.
+- Bilgisayar: kısayol ve makrolar, program açma, ses ayarı, dokunmatik yüzey ve klavye.
+- Hesaplar: istersen yayın platformu hesaplarını bağlar, sohbeti ve olayları gösterirsin.
+OBS ve hesaplar isteğe bağlıdır; ikisi olmadan da çalışır.
+
+NEREYE BAĞLANIR
+- Telefonun: ev ağın (Wi-Fi) üzerinden ve sadece senin onayladığın cihaz. Bunun için bilgisayarda iki kapı (port) açılır: 8787 ve 8788; Windows güvenlik duvarında yalnız "Özel ağ" için. Modemde ayar gerekmez.
+- OBS: bu bilgisayardaki OBS'e, OBS'in kendi bağlantı özelliğiyle (WebSocket).
+- Yayın platformları (bugün Twitch; YouTube yakında, ileride başkaları eklenebilir): sadece sen hesabını bağlarsan. Girişi platformun kendi sayfasında yaparsın, şifreni program görmez. Program hesabını sadece okur; sohbete yazmaz.
+- Çoklu yayın: sadece sen açarsan, yayının senin yazdığın adreslere gider.
+- Yayın önizlemesi ve internet bağlantıları: sadece sen açarsan.
+- Yeni sürüm haberi: program günde en çok bir kez GitHub'a yeni sürüm var mı diye bakar. Hiçbir bilgin gönderilmez; GitHub internet adresini (IP) görür. Kendiliğinden indirmez, kurmaz. Baştan açıktır; kapatmak için: Ayarlar > Genel > Hakkında > "Yeni sürümü haber ver".
+yongastream veri toplamaz, reklam göstermez, üyelik istemez. Her bağlantının listesi, programın altyapısının (Electron) kendiliğinden yaptıkları dahil: github.com/yongasoft/yongastream, PRIVACY.tr.md
+
+OBS'TE NE YAPAR
+- Bağlantı şifresini OBS'in ayar dosyasından okur.
+- "OBS'i bağla" düğmesine basarsan OBS'in bağlantı özelliğini (WebSocket) senin yerine açar.
+- Sahne ve kaynaklarına sadece senin bastığın düğme ya da kurduğun otomasyon için dokunur: ekler, değiştirir ya da siler.
+
+BİLGİLERİN NEREDE
+- Hepsi bu bilgisayarda: %APPDATA%\yongastream (kurgu işaretleri OBS'in kayıt klasöründe)
+- Programa yazdığın OBS şifresi, yayın anahtarları ve hesap girişleri şifreli saklanır, telefona gönderilmez.
+- Telefondan gelen komutlar sadece şifreli bağlantıdan kabul edilir; program bunun için bu bilgisayara özel bir güvenlik sertifikası üretir.
+
+BİLMEN GEREKENLER
+- Bu bir beta sürümüdür; eksikleri ve hataları olabilir.
+- Düğmeler gerçek yayınını yönetir. Yayını başlat/durdur gibi düğmeleri basılı tutmalı yap.
+- Kafe, yurt, otel gibi ortak Wi-Fi'de kullanma.
+- Program imzasızdır; Windows "tanınmayan uygulama" uyarısı gösterebilir.
+- Sadece resmî sayfadan indir: github.com/yongasoft/yongastream
+
+LİSANS
+- Kendi yayınların için ücretsizdir. Para kazandığın yayında da kullanabilirsin.
+- Satılamaz, paralı bir ürünün ya da hizmetin parçası yapılamaz. Şirketler işlerinde kullanmak için önce izin ister.
+- Kodunu herkes okuyabilir. Olduğu gibi sunulur, garanti verilmez.
+- Tam metin: kurulum klasöründeki LICENSE ve programda Ayarlar > Genel > Hakkında.
+
+"Kabul Ediyorum"a basarak yukarıdaki şartları ve tam lisansı (LICENSE) kabul edersin.

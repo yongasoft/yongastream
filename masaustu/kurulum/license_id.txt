@@ -1,0 +1,42 @@
+﻿YONGASTREAM - BACA SEBELUM MEMASANG
+
+KEGUNAANNYA
+yongastream mengubah ponsel atau tablet Anda menjadi remote untuk komputer Anda.
+- Siaran: adegan, audio, sumber, siaran, dan rekaman di OBS; layar jeda dan layar pembuka, notifikasi siaran.
+- Komputer: pintasan dan makro, membuka program, volume, panel sentuh, dan papan ketik.
+- Akun: jika mau, Anda menghubungkan akun platform siaran untuk menampilkan chat dan peristiwa.
+OBS dan akun bersifat opsional; program tetap berfungsi tanpa keduanya.
+
+TERHUBUNG KE MANA
+- Ponsel Anda: lewat jaringan rumah (Wi-Fi), dan hanya perangkat yang Anda setujui. Untuk itu dua port dibuka di komputer: 8787 dan 8788; di Windows Firewall hanya untuk "Jaringan privat". Router tidak perlu diatur.
+- OBS: OBS di komputer ini, lewat fitur koneksi milik OBS sendiri (WebSocket).
+- Platform siaran (saat ini Twitch; YouTube segera hadir, nanti bisa bertambah): hanya jika Anda menghubungkan akun. Anda masuk di halaman platform itu sendiri; program tidak pernah melihat kata sandi Anda. Program hanya membaca akun Anda; tidak menulis di chat.
+- Multistream: hanya jika Anda mengaktifkannya, siaran dikirim ke alamat yang Anda tulis.
+- Pratinjau siaran dan tautan internet: hanya jika Anda membukanya.
+- Pemberitahuan versi baru: paling banyak sekali sehari program menanyakan ke GitHub apakah ada versi baru. Tidak ada data Anda yang dikirim; GitHub melihat alamat internet (IP) Anda. Program tidak mengunduh atau memasang apa pun sendiri. Aktif sejak awal; untuk mematikannya: Pengaturan > Umum > Tentang > "Beri tahu jika ada versi baru".
+yongastream tidak mengumpulkan data, tidak menampilkan iklan, dan tidak meminta pendaftaran. Semua koneksi tercantum dalam daftar, termasuk yang dilakukan sendiri oleh fondasi program (Electron): github.com/yongasoft/yongastream, PRIVACY.md (dalam bahasa Inggris)
+
+YANG DILAKUKAN DI OBS
+- Membaca kata sandi koneksi dari berkas pengaturan OBS.
+- Jika Anda menekan "Hubungkan OBS", program mengaktifkan fitur koneksi OBS (WebSocket) untuk Anda.
+- Adegan dan sumber Anda hanya disentuh untuk tombol yang Anda tekan atau otomatisasi yang Anda buat: ditambah, diubah, atau dihapus.
+
+DI MANA INFORMASI ANDA
+- Semuanya di komputer ini: %APPDATA%\yongastream (penanda edit: folder rekaman OBS)
+- Kata sandi OBS yang Anda tulis di program, kunci siaran, dan data masuk akun disimpan terenkripsi dan tidak dikirim ke ponsel.
+- Perintah dari ponsel hanya diterima lewat koneksi terenkripsi; untuk itu program membuat sertifikat keamanan khusus untuk komputer ini.
+
+YANG PERLU ANDA KETAHUI
+- Ini versi beta; mungkin ada kekurangan dan kesalahan.
+- Tombol mengendalikan siaran Anda yang sebenarnya. Atur tombol seperti mulai/hentikan siaran agar harus ditekan lama.
+- Jangan gunakan di Wi-Fi bersama seperti kafe, asrama, atau hotel.
+- Program ini tidak ditandatangani; Windows mungkin menampilkan peringatan "aplikasi tidak dikenal".
+- Unduh hanya dari halaman resmi: github.com/yongasoft/yongastream
+
+LISENSI
+- Gratis untuk siaran Anda sendiri, juga jika kanal Anda menghasilkan uang.
+- Tidak boleh dijual atau dijadikan bagian dari produk atau layanan berbayar. Perusahaan harus meminta izin dahulu sebelum memakainya dalam usaha.
+- Siapa pun dapat membaca kodenya. Disediakan apa adanya, tanpa jaminan.
+- Teks lengkap: LICENSE di folder pemasangan dan di program pada Pengaturan > Umum > Tentang.
+
+Dengan menekan "Saya Setuju", Anda menerima ketentuan di atas dan lisensi lengkap (LICENSE).

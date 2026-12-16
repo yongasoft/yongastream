@@ -1,0 +1,12 @@
+#!/bin/sh
+# Commit öncesi hızlı denetim (kart W). Asıl iş araclar/commit-oncesi.mjs içinde.
+if ! command -v node >/dev/null 2>&1; then
+  echo "UYARI: node bulunamadı, commit öncesi denetim ATLANDI." >&2
+  exit 0
+fi
+root="$(git rev-parse --show-toplevel)"
+node "$root/araclar/commit-oncesi.mjs"
+code=$?
+if [ "$code" -eq 1 ]; then exit 1; fi
+if [ "$code" -ne 0 ]; then echo "UYARI: commit öncesi denetim kendi hatasıyla durdu (kod $code), commit engellenmedi." >&2; fi
+exit 0

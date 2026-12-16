@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Mola Ekranı</title>
+<style>
+  :root { --yesil: #53FC18; --koyu: #0B0E0F; --parlama: rgba(83,252,24,.45); }
+  .arkaplan { position: absolute; inset: 0; background-size: cover; background-position: center; display: none; }
+  .arkaplan::after { content: ""; position: absolute; inset: 0; background: rgba(5,7,8,.62); }
+  .logo { max-height: 150px; max-width: 520px; margin-bottom: 40px; display: none; object-fit: contain; }
+  html, body {
+    margin: 0; width: 1920px; height: 1080px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 40%, #15201a 0%, #07090a 70%);
+    font-family: "Segoe UI", "Inter", Arial, sans-serif; color: #fff;
+  }
+  /* Resim yokken arka plan boş siyah durmasın: tema renginde belirgin, yavaş kayan ızgara ve hafif ışık.
+     Ortada (yazıların altında) ızgara soluklaşır ki yazı okunur kalsın. Resim varken ızgara çok hafif kalır. */
+  .izgara {
+    position: absolute; inset: 0; opacity: .28;
+    background-image: linear-gradient(var(--yesil) 2px, transparent 2px),
+                      linear-gradient(90deg, var(--yesil) 2px, transparent 2px);
+    background-size: 80px 80px;
+    animation: kay 12s linear infinite;
+    -webkit-mask-image: radial-gradient(ellipse 55% 50% at 50% 45%, rgba(0,0,0,.25) 0%, #000 100%);
+    mask-image: radial-gradient(ellipse 55% 50% at 50% 45%, rgba(0,0,0,.25) 0%, #000 100%);
+  }
+  .izgara::after {
+    content: ""; position: absolute; inset: 0; opacity: .35;
+    background: radial-gradient(ellipse 60% 55% at 50% 45%, var(--yesil) 0%, transparent 70%);
+  }
+  .arkaplan[style*="block"] ~ .izgara { opacity: .08; }
+  .arkaplan[style*="block"] ~ .izgara::after { display: none; }
+  @keyframes kay { to { background-position: 0 80px, 80px 0; } }
+  .orta {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+  }
+  .etiket {
+    background: var(--yesil); color: var(--koyu); font-weight: 900;
+    font-size: 40px; letter-spacing: 6px; padding: 14px 44px; border-radius: 999px;
+    box-shadow: 0 0 60px var(--parlama);
+  }
+  h1 { font-size: 120px; font-weight: 900; margin: 40px 0 0; letter-spacing: 2px; }
+  .sayac {
+    font-size: 220px; font-weight: 900; color: var(--yesil); margin: 10px 0 0;
+    font-variant-numeric: tabular-nums; text-shadow: 0 0 50px var(--parlama);
+  }
+  .sayac.bitti { animation: nabiz 1s ease-in-out infinite; }
+  @keyframes nabiz { 50% { transform: scale(1.06); } }
+  .alt { font-size: 44px; opacity: .85; margin-top: 20px; }
+  .noktalar span { animation: yanson 1.4s infinite; opacity: 0; }
+  .noktalar span:nth-child(2) { animation-delay: .2s; }
+  .noktalar span:nth-child(3) { animation-delay: .4s; }
+  @keyframes yanson { 30%, 60% { opacity: 1; } }
+  .hatirlatma {
+    position: absolute; bottom: 60px; left: 0; right: 0; text-align: center;
+    font-size: 36px; opacity: .9;
+  }
+  .hatirlatma b { color: var(--yesil); }
+
+  /* --- Ayar paneli: sadece fare ekranın üzerindeyken görünür (OBS'te "Etkileşim") --- */
+  .panel {
+    position: absolute; top: 30px; right: 30px; width: 520px;
+    background: rgba(10,14,12,.94); border: 2px solid var(--yesil); border-radius: 22px;
+    padding: 26px 28px; font-size: 26px; box-shadow: 0 10px 60px rgba(0,0,0,.6);
+    opacity: 0; pointer-events: none; transition: opacity .25s;
+  }
+  body.ayar .panel { opacity: 1; pointer-events: auto; }
+  .panel h2 { margin: 0 0 16px; font-size: 28px; color: var(--yesil); letter-spacing: 2px; }
+  .panel .satir { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; }
+  .panel button {
+    font: inherit; font-size: 24px; font-weight: 800; cursor: pointer;
+    background: #1b231f; color: #fff; border: 2px solid #2e3a33; border-radius: 12px;
+    padding: 8px 16px;
+  }
+  .panel button:hover { border-color: var(--yesil); }
+  .panel button.secili { background: var(--yesil); color: var(--koyu); border-color: var(--yesil); }
+  .panel input[type=text] {
+    font: inherit; font-size: 24px; width: 100%; box-sizing: border-box;
+    background: #1b231f; color: #fff; border: 2px solid #2e3a33; border-radius: 12px; padding: 8px 12px;
+  }
+  .panel label { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .panel input[type=checkbox] { width: 28px; height: 28px; accent-color: var(--yesil); }
+  .panel .not { font-size: 20px; opacity: .6; margin-top: 6px; }
+</style>
+</head>
+<body>
+  <div class="arkaplan" id="arkaplan"></div>
+  <div class="izgara"></div>
+  <div class="orta">
+    <img class="logo" id="logo" alt="">
+    <div class="etiket" id="etiket">MOLA</div>
+    <h1 id="baslik" data-t="m.mola.baslik">Kısa bir mola veriyorum</h1>
+    <div class="sayac" id="sayac">2:00</div>
+    <div class="alt" id="alt"><span id="altYazi" data-t="m.mola.alt">birazdan buradayım</span><span class="noktalar"><span>.</span><span>.</span><span>.</span></span></div>
+  </div>
+  <div class="hatirlatma"><span id="hatirlatmaYazi" data-t="m.mola.hatirlatma">Bu arada takip etmeyi unutma</span> <b>♥</b></div>
+
+  <div class="panel" id="panel">
+    <h2 data-t="m.panel.ayarlar">AYARLAR</h2>
+    <div class="satir" id="tipler">
+      <button data-tip="mola" data-t="m.panel.mola">Mola</button>
+      <button data-tip="ara" data-t="m.panel.kisaAra">Kısa Ara</button>
+      <button data-tip="basliyor" data-t="m.panel.basliyor">Başlıyor</button>
+    </div>
+    <div class="satir" id="sureler">
+      <button data-dk="1" data-t="m.panel.dk1">1 dk</button>
+      <button data-dk="2" data-t="m.panel.dk2">2 dk</button>
+      <button data-dk="3" data-t="m.panel.dk3">3 dk</button>
+      <button data-dk="5" data-t="m.panel.dk5">5 dk</button>
+      <button data-dk="10" data-t="m.panel.dk10">10 dk</button>
+      <button data-dk="15" data-t="m.panel.dk15">15 dk</button>
+    </div>
+    <div class="satir">
+      <button id="eksi" data-t="m.panel.eksi1">− 1 dk</button>
+      <button id="arti" data-t="m.panel.arti1">+ 1 dk</button>
+      <button id="yeniden" data-t="m.panel.bastan">↻ Baştan başlat</button>
+    </div>
+    <div class="satir"><input type="text" id="baslikGir" placeholder="Başlık yazısı" data-t-yer="m.panel.baslikYazisi"></div>
+    <div class="satir">
+      <label><input type="checkbox" id="sesAcik"> <span data-t="m.panel.sesCal">Süre bitince ses çal</span></label>
+    </div>
+    <div class="not" data-t="m.panel.molaNot">Ayarlar kaydedilir, sahneye bir dahaki geçişinde de geçerli olur.</div>
+  </div>
+
+<script src="/dil/dil.js"></script>
+<script src="canli.js"></script>
+<script>
+  // ---- Varsayılanlar ve kayıt ----
+  var p = new URLSearchParams(location.search);
+  // Yayına giden yazı: dil dosyasından (dil.js yüklenemezse Türkçe)
+  function Y(k, d) { try { return window.T ? T(k) : d; } catch (e) { return d; } }
+  var VARSAYILAN = {
+    mola:     { dk: 2, baslik: Y("a.ekranlar.kisaBirMolaVeriyorum", "Kısa bir mola veriyorum"), etiket: Y("a.ekranlar.mola", "MOLA"), alt: Y("a.ekranlar.birazdanBuradayim", "birazdan buradayım") }, // dil-tr (yedek)
+    ara:      { dk: 0, baslik: Y("a.ekranlar.sahneGeciliyor", "Sahne geçiliyor"), etiket: Y("a.ekranlar.kisaAra2", "KISA ARA"), alt: Y("a.ekranlar.hemenDonuyoruz", "hemen dönüyoruz") }, // dil-tr (yedek)
+    basliyor: { dk: 5, baslik: Y("a.ekranlar.yayinBirazdanBasliyor", "Yayın birazdan başlıyor"), etiket: Y("a.ekranlar.yayinBasliyor", "YAYIN BAŞLIYOR"), alt: Y("a.ekranlar.birazdanBasliyoruz", "birazdan başlıyoruz") } // dil-tr (yedek)
+  };
+  var ANAHTAR = "molaEkrani_v1";
+  function oku() { try { return JSON.parse(localStorage.getItem(ANAHTAR)) || {}; } catch (e) { return {}; } }
+  function yaz(d) { try { localStorage.setItem(ANAHTAR, JSON.stringify(d)); } catch (e) {} }
+
+  var kayit = oku();
+  // Yayın Paneli'nden yeni bir adres geldiyse (v değişti), eski kayıt yerine adresteki ayarlar geçerli olur
+  if (p.get("v") && kayit.v !== p.get("v")) kayit = { v: p.get("v") };
+  var tip = p.get("tip") || "mola";
+  if (!VARSAYILAN[tip]) tip = "mola";
+  var adresTipi = tip;
+  function ayar(t) {
+    var k = (kayit[t] = kayit[t] || {}), bu = t === adresTipi;
+    if (k.dk == null) k.dk = bu && p.get("dk") ? parseFloat(p.get("dk")) : VARSAYILAN[t].dk;
+    if (k.baslik == null) k.baslik = bu && p.get("baslik") ? p.get("baslik") : VARSAYILAN[t].baslik;
+    if (k.ses == null) k.ses = bu && p.get("ses") === "0" ? false : true;
+    return k;
+  }
+
+  // ---- Görünüm: renk, logo, arka plan, alt yazı (adresten) ----
+  function renkUygula(r) {
+    r = (r || "").replace("#", "");
+    if (/^[0-9a-fA-F]{6}$/.test(r)) {
+      var n = parseInt(r, 16);
+      document.documentElement.style.setProperty("--yesil", "#" + r);
+      document.documentElement.style.setProperty("--parlama", "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + ",.45)");
+      var parlak = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000;
+      document.documentElement.style.setProperty("--koyu", parlak > 140 ? "#0B0E0F" : "#ffffff");
+    }
+  }
+  (function () {
+    var r = (p.get("renk") || "").replace("#", "");
+    if (/^[0-9a-fA-F]{6}$/.test(r)) {
+      var n = parseInt(r, 16);
+      document.documentElement.style.setProperty("--yesil", "#" + r);
+      document.documentElement.style.setProperty("--parlama", "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + ",.45)");
+      // Açık renklerde etiket yazısı koyu, koyu renklerde beyaz kalsın
+      var parlak = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000;
+      document.documentElement.style.setProperty("--koyu", parlak > 140 ? "#0B0E0F" : "#ffffff");
+    }
+    var logo = p.get("logo");
+    if (logo) { var l = document.getElementById("logo"); l.src = logo; l.style.display = "block"; l.onerror = function () { l.style.display = "none"; }; }
+    var ap = p.get("arkaplan");
+    if (ap) { var a = document.getElementById("arkaplan"); a.style.backgroundImage = "url(" + JSON.stringify(ap) + ")"; a.style.display = "block"; }
+    if (p.get("hatirlatma") !== null) document.getElementById("hatirlatmaYazi").textContent = p.get("hatirlatma");
+  })();
+
+  var $ = function (id) { return document.getElementById(id); };
+  var bitis = 0, zamanlayici = null, calindi = false;
+
+  // ---- Ekranı çiz ----
+  function uygula(sifirla) {
+    var k = ayar(tip), v = VARSAYILAN[tip];
+    $("etiket").textContent = tip === adresTipi && p.get("etiket") !== null ? p.get("etiket") : v.etiket;
+    $("baslik").textContent = k.baslik;
+    $("altYazi").textContent = tip === adresTipi && p.get("alt") !== null ? p.get("alt") : v.alt;
+    $("baslikGir").value = k.baslik;
+    $("sesAcik").checked = k.ses;
+    document.querySelectorAll("#tipler button").forEach(function (b) { b.classList.toggle("secili", b.dataset.tip === tip); });
+    document.querySelectorAll("#sureler button").forEach(function (b) { b.classList.toggle("secili", parseFloat(b.dataset.dk) === k.dk); });
+    var sayacli = tip !== "ara";
+    $("sayac").style.display = sayacli ? "" : "none";
+    $("sureler").style.display = sayacli ? "" : "none";
+    if (sifirla) baslat();
+    kayit.sonTip = tip; yaz(kayit);
+  }
+
+  function baslat() {
+    clearTimeout(zamanlayici);
+    calindi = false;
+    $("sayac").classList.remove("bitti");
+    if (tip === "ara") return;
+    bitis = Date.now() + ayar(tip).dk * 60000;
+    tik(); sayacBildir();
+  }
+
+  // Telefondaki düğmeler kalan süreyi göstersin diye programa bildirir (her saniye değil, sadece değişince)
+  function sayacBildir() {
+    if (!window.yongaBildir || !ekranId) return;
+    yongaBildir({ tip: "sayac", ekran: ekranId, sayacli: tip !== "ara", kalan: Math.max(0, bitis - Date.now()), yayinda: yayinda });
+  }
+  function tik() {
+    var kalan = Math.max(0, Math.round((bitis - Date.now()) / 1000));
+    var m = Math.floor(kalan / 60), s = kalan % 60;
+    $("sayac").textContent = m + ":" + (s < 10 ? "0" : "") + s;
+    if (kalan === 0) {
+      $("sayac").classList.add("bitti");
+      $("altYazi").textContent = tip === "basliyor" ? Y("m.mola.basliyoruz", "başlıyoruz") : Y("m.mola.geliyorum", "geliyorum, geliyorum"); // dil-tr (yedek)
+      // Zil sadece ekran yayındayken çalar: OBS ekranı arka planda açık tutar, sesi Masaüstü Ses ile yayına gidebilir (canli.js yongaSesCalabilir)
+      if (!calindi && ayar(tip).ses && (window.yongaSesCalabilir ? yongaSesCalabilir() : yayinda !== false)) { calindi = true; zil(); }
+      return;
+    }
+    zamanlayici = setTimeout(tik, 250);
+  }
+
+  // Süre bitince kısa iki tonlu zil (dosya gerekmez)
+  var canliZil = null; // yongastream'de seçilen zil sesi (canlı bağlantıda gelir)
+  function zil() {
+    if (canliZil && window.yongaZil) return yongaZil(canliZil);
+    try {
+      var C = window.AudioContext || window.webkitAudioContext, ctx = new C();
+      [[880, 0], [1320, 0.18]].forEach(function (n) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sine"; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, ctx.currentTime + n[1]);
+        g.gain.exponentialRampToValueAtTime(0.35, ctx.currentTime + n[1] + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + n[1] + 0.6);
+        o.connect(g).connect(ctx.destination);
+        o.start(ctx.currentTime + n[1]); o.stop(ctx.currentTime + n[1] + 0.65);
+      });
+    } catch (e) {}
+  }
+
+  // ---- Panel olayları ----
+  document.querySelectorAll("#tipler button").forEach(function (b) {
+    b.onclick = function () { tip = b.dataset.tip; uygula(true); };
+  });
+  document.querySelectorAll("#sureler button").forEach(function (b) {
+    b.onclick = function () { ayar(tip).dk = parseFloat(b.dataset.dk); uygula(true); };
+  });
+  // +/- sadece o anki sayacı uzatır/kısaltır, kayıtlı süreyi değiştirmez
+  $("arti").onclick = function () {
+    bitis = Math.max(bitis, Date.now()) + 60000; calindi = false;
+    $("sayac").classList.remove("bitti"); $("altYazi").textContent = VARSAYILAN[tip].alt;
+    clearTimeout(zamanlayici); tik(); sayacBildir();
+  };
+  $("eksi").onclick = function () {
+    if (bitis - Date.now() <= 60000) return;
+    bitis -= 60000; clearTimeout(zamanlayici); tik(); sayacBildir();
+  };
+  $("yeniden").onclick = function () { uygula(true); };
+  $("baslikGir").oninput = function () { ayar(tip).baslik = this.value; $("baslik").textContent = this.value; yaz(kayit); };
+  $("sesAcik").onchange = function () { ayar(tip).ses = this.checked; yaz(kayit); };
+
+  // Panel: fare hareket edince görünür, 3 sn hareketsizlikte gizlenir
+  var gizle;
+  document.addEventListener("mousemove", function () {
+    document.body.classList.add("ayar");
+    clearTimeout(gizle);
+    gizle = setTimeout(function () { document.body.classList.remove("ayar"); }, 3000);
+  });
+  document.addEventListener("mouseleave", function () { document.body.classList.remove("ayar"); });
+
+  // OBS: Sahne YAYINA girdiğinde sayacı baştan başlat (sayfa yenilenmeden, ayarlar kaybolmadan).
+  // Stüdyo Modu'nda önizlemede durmak sayacı başlatmaz; sadece yayına geçiş başlatır.
+  // yongastream önizlemesi: resimler adres yerine mesajla gelir (büyük resimler adrese sığmaz)
+  window.addEventListener("message", function (e) {
+    var d = e.data; if (!d || d.tip !== "ekranGorsel") return;
+    var l = document.getElementById("logo"), a = document.getElementById("arkaplan");
+    if (d.logo) { l.src = d.logo; l.style.display = "block"; } else if (d.logo === "") l.style.display = "none";
+    if (d.arkaplan) { a.style.backgroundImage = "url(" + JSON.stringify(d.arkaplan) + ")"; a.style.display = "block"; } else if (d.arkaplan === "") a.style.display = "none";
+  });
+  var yayinda = null; // OBS bu kaynağı yayında gösteriyor mu (bilinmiyorsa null)
+  window.addEventListener("obsSourceActiveChanged", function (e) {
+    yayinda = !!(e && e.detail && e.detail.active);
+    // Yayından çıkınca sayaç durur (arka planda bitip zil çalmasın); yeniden yayına girince baştan başlar
+    if (yayinda) uygula(true); else { clearTimeout(zamanlayici); sayacBildir(); }
+  });
+
+  // ---- yongastream canlı bağlantı: adres ?ekran=<kimlik> ----
+  // Ayarlar sunucudan gelir; tarayıcı hafızasındaki eski ayarlar ve sayfadaki ayar paneli kullanılmaz.
+  var ekranId = p.get("ekran"), ilkCanli = true, sonDk = null;
+  if (ekranId && window.yongaCanli) {
+    $("panel").style.display = "none";
+    try { localStorage.removeItem(ANAHTAR); } catch (e) {}
+    yongaCanli({
+      ayarlar: function (E) {
+        var e = (E.liste || []).filter(function (x) { return x.id === ekranId; })[0];
+        if (!e) { $("baslik").textContent = Y("m.mola.silinmis", "Bu ekran yongastream'de silinmiş"); return; } // dil-tr (yedek)
+        var g = E.genel || {};
+        tip = adresTipi = e.tip === "sayacsiz" ? "ara" : (/başl|basl|start/i.test(e.ad || "") ? "basliyor" : "mola");
+        VARSAYILAN[tip] = { dk: e.dk || 0, baslik: e.baslik || "", etiket: e.etiket || "", alt: e.alt || "" };
+        kayit = {}; kayit[tip] = { dk: e.dk || 0, baslik: e.baslik || "", ses: e.ses !== false };
+        canliZil = e.zil || null;
+        renkUygula(g.renk);
+        $("hatirlatmaYazi").textContent = g.hatirlatma || "";
+        var l = $("logo"), a = $("arkaplan");
+        if (g.logoOnizleme) { l.src = g.logoOnizleme; l.style.display = "block"; } else l.style.display = "none";
+        if (e.arkaplanOnizleme) { a.style.backgroundImage = "url(" + JSON.stringify(e.arkaplanOnizleme) + ")"; a.style.display = "block"; } else a.style.display = "none";
+        // Süre değiştiyse sayaç yeni süreyle baştan başlar; sadece yazı değiştiyse sayaç kaldığı yerden devam eder
+        var dkDegisti = sonDk !== null && sonDk !== (e.dk || 0);
+        sonDk = e.dk || 0;
+        uygula(ilkCanli || dkDegisti); ilkCanli = false;
+      },
+      baglaninca: function () { setTimeout(sayacBildir, 300); },
+      komut: function (tur, veri) {
+        if (yayinda === false || tip === "ara") return; // sadece yayında görünen sayaçlı ekran etkilenir
+        if (tur === "molaUzat") $("arti").onclick();
+        if (tur === "molaKisalt") $("eksi").onclick();
+      }
+    });
+  } else {
+    uygula(true);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+﻿YONGASTREAM - VOR DER INSTALLATION LESEN
+
+WOFÜR ES DA IST
+yongastream macht dein Handy oder Tablet zur Fernbedienung für deinen PC.
+- Stream: Szenen, Ton, Quellen, Streamen und Aufnehmen in OBS; Pausen- und Startbildschirme, Hinweise.
+- PC: Tastenkürzel und Makros, Programme öffnen, Lautstärke, Touchpad und Tastatur.
+- Konten: Wenn du möchtest, verbindest du deine Konten bei Streaming-Plattformen und zeigst Chat und Ereignisse an.
+OBS und Konten sind freiwillig; es funktioniert auch ohne beides.
+
+WOMIT ES SICH VERBINDET
+- Dein Handy: über dein Heimnetz (WLAN) und nur ein Gerät, das du freigegeben hast. Dafür werden am PC zwei Ports geöffnet: 8787 und 8788; in der Windows-Firewall nur für „Privates Netzwerk“. Am Router musst du nichts einstellen.
+- OBS: mit dem OBS auf diesem PC, über die eigene Verbindungsfunktion von OBS (WebSocket).
+- Streaming-Plattformen (heute Twitch; YouTube kommt demnächst, später können weitere dazukommen): nur wenn du dein Konto verbindest. Du meldest dich auf der Seite der Plattform an; das Programm sieht dein Passwort nie. Es liest dein Konto nur; in den Chat schreibt es nicht.
+- Multistream: Nur wenn du es einschaltest, geht dein Stream an die Adressen, die du eingetragen hast.
+- Stream-Vorschau und Internet-Links: nur wenn du sie öffnest.
+- Hinweis auf neue Versionen: Höchstens einmal am Tag fragt das Programm bei GitHub nach, ob es eine neue Version gibt. Es werden keine Daten von dir gesendet; GitHub sieht deine Internetadresse (IP). Von selbst lädt oder installiert es nichts. Standardmäßig eingeschaltet; ausschalten: Einstellungen > Allgemein > Info > "Über neue Versionen informieren".
+yongastream sammelt keine Daten, zeigt keine Werbung und verlangt keine Registrierung. Alle Verbindungen sind aufgelistet, auch die, die der Unterbau des Programms (Electron) von selbst herstellt: github.com/yongasoft/yongastream, PRIVACY.md (Englisch)
+
+WAS ES IN OBS MACHT
+- Es liest das Verbindungspasswort aus der Einstellungsdatei von OBS.
+- Wenn du auf „OBS verbinden“ klickst, schaltet es die Verbindungsfunktion von OBS (WebSocket) für dich ein.
+- Deine Szenen und Quellen rührt es nur für eine Taste an, die du drückst, oder für eine Automation, die du eingerichtet hast: Es fügt hinzu, ändert oder löscht.
+
+WO DEINE DATEN LIEGEN
+- Alles liegt auf diesem PC: %APPDATA%\yongastream (Schnittmarken: Aufnahmeordner von OBS)
+- Ein OBS-Passwort, das du im Programm eingibst, Streamschlüssel und Kontoanmeldungen werden verschlüsselt gespeichert und nicht ans Handy gesendet.
+- Befehle vom Handy werden nur über eine verschlüsselte Verbindung angenommen; dafür erstellt das Programm ein Sicherheitszertifikat, das nur für diesen PC gilt.
+
+WAS DU WISSEN SOLLTEST
+- Dies ist eine Beta-Version; es können Funktionen fehlen und Fehler auftreten.
+- Die Tasten steuern deinen echten Stream. Stelle Tasten wie Stream starten/beenden so ein, dass man sie gedrückt halten muss.
+- Nutze es nicht in gemeinsam genutzten WLANs, etwa im Café, Wohnheim oder Hotel.
+- Das Programm ist nicht signiert; Windows kann vor einer „unbekannten App“ warnen.
+- Lade es nur von der offiziellen Seite herunter: github.com/yongasoft/yongastream
+
+LIZENZ
+- Kostenlos für deine eigenen Streams, auch wenn du mit deinem Kanal Geld verdienst.
+- Es darf nicht verkauft und nicht Teil eines kostenpflichtigen Produkts oder Dienstes werden. Firmen müssen vor der geschäftlichen Nutzung fragen.
+- Den Code kann jeder lesen. Es wird ohne Gewährleistung bereitgestellt, so wie es ist.
+- Vollständiger Text: LICENSE im Installationsordner und im Programm unter Einstellungen > Allgemein > Info.
+
+Mit einem Klick auf „Annehmen“ stimmst du den oben stehenden Bedingungen und der vollständigen Lizenz (LICENSE) zu.

@@ -1,0 +1,214 @@
+yongastream
+Copyright (c) 2026 YongaSoft
+
+Required Notice: Copyright (c) 2026 YongaSoft (https://github.com/yongasoft)
+Required Notice: yongastream is licensed under the PolyForm Noncommercial License 1.0.0 together with the YongaSoft Additional Terms. Both are in the LICENSE file that comes with the software, and both apply to every copy, changed or not.
+
+This file has two parts:
+
+  Part 1  YongaSoft Additional Terms
+  Part 2  PolyForm Noncommercial License 1.0.0, unchanged
+
+Part 1 adds to Part 2. It does not change the wording of Part 2. If the two
+ever disagree, Part 1 applies. The plain-language explanation in the README is
+a summary for readers; it is not part of these terms.
+
+
+======================================================================
+Part 1: YongaSoft Additional Terms
+======================================================================
+
+1. Your own streams: allowed, even if you earn money
+
+Using the software as a tool to prepare, run, record or edit your own live
+streams, recordings and videos is use for a permitted purpose, even when your
+channel earns income (for example from subscriptions, donations, advertising
+or sponsorship). The same applies to people who help you with your channel,
+such as moderators and editors, while they use the software for that channel.
+
+This permission is about the content you make with the software. It does not
+cover companies, agencies or other organizations using the software in their
+business; for them, see section 5.
+
+2. Selling: not allowed
+
+None of the following is a permitted purpose:
+
+  (a) selling, renting or licensing the software or any copy of it, changed
+      or not, or charging for access to it or for downloading it;
+  (b) including the software, or any part of it, in a product or service
+      that is offered for a fee or other payment;
+  (c) offering the software, or anything based on it, to others as a hosted
+      or managed service for a fee or other payment;
+  (d) presenting the software, or anything based on it, as a paid product.
+
+3. Changing and sharing: allowed, free of charge only
+
+You may change the software and add your own features to it for any
+permitted purpose. You may share it with others, changed or not, but only
+free of charge (section 2 always applies), and only together with this
+whole LICENSE file, both parts, including the Required Notice lines. Do not
+add conditions that take away anything these terms allow the people you
+share with. If you share a changed version, you must also make its source
+code available, free of charge, to everyone you share it with.
+
+If you share a changed version, give it a different name, do not use the
+yongastream logo or the yongastream application icon, and say clearly that
+it is not the official version.
+
+4. Names and logo
+
+These terms do not give you any right to use the names "yongastream",
+"Yonga" or "YongaSoft", the yongastream logo or the application icons,
+except to say truthfully where the software comes from (for example "based
+on yongastream").
+
+5. Anything else: ask
+
+YongaSoft may offer the software to anyone on other terms, including a
+commercial license. If you would like to do something these terms do not
+allow, such as using the software in a company, write to
+contact@yongasoft.com.
+
+6. Third-party parts
+
+Third-party components that come with the software remain under their own
+licenses, listed in THIRD-PARTY-LICENSES.md. These terms do not change them.
+
+
+======================================================================
+Part 2: PolyForm Noncommercial License 1.0.0
+Unchanged copy of https://polyformproject.org/licenses/noncommercial/1.0.0.txt
+======================================================================
+
+# PolyForm Noncommercial License 1.0.0
+
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
+
+## Acceptance
+
+In order to get any license under these terms, you must agree
+to them as both strict obligations and conditions to all
+your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license for the
+software to do everything you might do with the software
+that would otherwise infringe the licensor's copyright
+in it for any permitted purpose.  However, you may
+only distribute the software according to [Distribution
+License](#distribution-license) and make changes or new works
+based on the software according to [Changes and New Works
+License](#changes-and-new-works-license).
+
+## Distribution License
+
+The licensor grants you an additional copyright license
+to distribute copies of the software.  Your license
+to distribute covers distributing the software with
+changes and new works permitted by [Changes and New Works
+License](#changes-and-new-works-license).
+
+## Notices
+
+You must ensure that anyone who gets a copy of any part of
+the software from you also gets a copy of these terms or the
+URL for them above, as well as copies of any plain-text lines
+beginning with `Required Notice:` that the licensor provided
+with the software.  For example:
+
+> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
+
+## Changes and New Works License
+
+The licensor grants you an additional copyright license to
+make changes and new works based on the software for any
+permitted purpose.
+
+## Patent License
+
+The licensor grants you a patent license for the software that
+covers patent claims the licensor can license, or becomes able
+to license, that you would infringe by using the software.
+
+## Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for
+the benefit of public knowledge, personal study, private
+entertainment, hobby projects, amateur pursuits, or religious
+observance, without any anticipated commercial application,
+is use for a permitted purpose.
+
+## Noncommercial Organizations
+
+Use by any charitable organization, educational institution,
+public research organization, public safety or health
+organization, environmental protection organization,
+or government institution is use for a permitted purpose
+regardless of the source of funding or obligations resulting
+from the funding.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the
+law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of
+your licenses to anyone else, or prevent the licensor from
+granting licenses to anyone else.  These terms do not imply
+any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or
+contributes to infringement of any patent, your patent license
+for the software granted under these terms ends immediately. If
+your company makes such a claim, your patent license ends
+immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have
+violated any of these terms, or done anything with the software
+not covered by your licenses, your licenses can nonetheless
+continue if you come into full compliance with these terms,
+and take practical steps to correct past violations, within
+32 days of receiving notice.  Otherwise, all your licenses
+end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without
+any warranty or condition, and the licensor will not be liable
+to you for any damages arising out of these terms or the use
+or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these
+terms, and the **software** is the software the licensor makes
+available under these terms.
+
+**You** refers to the individual or entity agreeing to these
+terms.
+
+**Your company** is any legal entity, sole proprietorship,
+or other kind of organization that you work for, plus all
+organizations that have control over, are under the control of,
+or are under common control with that organization.  **Control**
+means ownership of substantially all the assets of an entity,
+or the power to direct its management and policies by vote,
+contract, or otherwise.  Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the
+software under these terms.
+
+**Use** means anything you do with the software requiring one
+of your licenses.

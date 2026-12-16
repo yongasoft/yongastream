@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>yongastream · Yayın listesi</title>
+<!-- OBS'te saydam bir katman: kullanıcının yayın listesi (başlık + görsel, altında maddeler). Hangi liste olduğu adreste (?liste=kimlik).
+     Görünüş (ortak yayın ekranı görünüşü: ekran-gorunus.js) ve maddeler sunucudan gelir (sunucu/listeler.js); madde tamamlanınca
+     sayfa yenilenmeden güncellenir. Tamamlanan madde: üstü çizili, sadece işaret, soluk ya da gizli (listenin ayarı). -->
+<link rel="stylesheet" href="ekran-gorunus.css">
+<style>
+  #kutu { display: none; }
+  #kutu.acik { display: flex; }
+  #maddeler { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .22em; min-width: 0; }
+  #maddeler:empty { display: none; }
+  .madde { display: flex; align-items: baseline; gap: .45em; min-width: 0; transition: opacity .3s; }
+  .yg-hiza-orta .madde { justify-content: center; }
+  .yg-hiza-sag .madde { justify-content: flex-end; }
+  .isaret { flex: none; width: .9em; height: .9em; box-sizing: border-box; border: .1em solid currentColor; border-radius: .2em;
+    position: relative; top: .08em; }
+  .numara .isaret { width: auto; height: auto; border: 0; top: 0; min-width: 1.2em; text-align: right; font-variant-numeric: tabular-nums; }
+  .numara .isaret::before { content: attr(data-no) "."; }
+  .tamam .isaret::after { content: ""; position: absolute; left: .26em; top: .02em; width: .26em; height: .5em; border: solid currentColor;
+    border-width: 0 .12em .12em 0; transform: rotate(45deg); }
+  .numara .tamam .isaret::after { display: none; }
+  .yazi { overflow-wrap: anywhere; min-width: 0; }
+  .bicim-ciz .tamam .yazi { text-decoration: line-through; text-decoration-thickness: .09em; }
+  .bicim-ciz .tamam { opacity: .55; }
+  .bicim-soluk .tamam { opacity: .4; }
+  .bicim-gizle .tamam { display: none; }
+  .madde.yeni-tamam .isaret { animation: sek .45s ease-out; }
+  @keyframes sek { 0% { transform: scale(1.6); } 100% { transform: scale(1); } }
+</style>
+</head>
+<body>
+<div class="yg-alan" id="alan"><div class="yg-kutu" id="kutu"><div class="yg-baslik" id="baslik"></div><ol id="maddeler"></ol></div></div>
+<script src="canli.js"></script>
+<script src="ekran-gorunus.js"></script>
+<script>
+  var alan = document.getElementById("alan"), kutu = document.getElementById("kutu");
+  var baslikEl = document.getElementById("baslik"), maddelerEl = document.getElementById("maddeler");
+  var kimlik = new URLSearchParams(location.search).get("liste") || "";
+  var tanim = null, maddeler = [], onceTamam = null;
+
+  function ciz() {
+    if (!tanim) { kutu.classList.remove("acik"); return; }
+    var g = tanim.gorunus || {};
+    yongaGorunus(alan, kutu, g);
+    yongaBaslik(baslikEl, g);
+    var bicim = ["ciz", "isaret", "soluk", "gizle"].indexOf(tanim.tamamBicim) >= 0 ? tanim.tamamBicim : "ciz";
+    ["ciz", "isaret", "soluk", "gizle"].forEach(function (b) { kutu.classList.toggle("bicim-" + b, b === bicim); });
+    kutu.classList.toggle("numara", !!tanim.numara);
+    // Yeni tamamlanan madde kısa bir hareketle işaretlenir (ilk çizimde değil)
+    var simdi = {}; maddeler.forEach(function (m) { if (m.tamam) simdi[m.id] = true; });
+    maddelerEl.textContent = "";
+    maddeler.forEach(function (m, i) {
+      var li = document.createElement("li");
+      li.className = "madde" + (m.tamam ? " tamam" : "") + (m.tamam && onceTamam && !onceTamam[m.id] ? " yeni-tamam" : "");
+      var is = document.createElement("span"); is.className = "isaret"; is.setAttribute("data-no", String(i + 1));
+      var y = document.createElement("span"); y.className = "yazi"; y.textContent = String(m.yazi || "").slice(0, 120);
+      li.appendChild(is); li.appendChild(y); maddelerEl.appendChild(li);
+    });
+    onceTamam = simdi;
+    var bos = baslikEl.style.display === "none" && !maddeler.some(function (m) { return !(m.tamam && bicim === "gizle"); });
+    kutu.classList.toggle("acik", !bos);
+  }
+  // ?deneme=1: sunucuya bağlanmaz; Düzenleyici → Yayın listeleri panelindeki canlı önizleme görünüşü ve maddeleri postMessage ile yollar
+  if (!yongaOnizleme("listeOnizleme", function (d) {
+    tanim = { gorunus: d.gorunus || {}, tamamBicim: d.tamamBicim, numara: d.numara === true };
+    maddeler = Array.isArray(d.maddeler) ? d.maddeler : []; onceTamam = null; ciz();
+  })) {
+    window.yongaCanli({ komut: function (tur, veri) {
+      if (tur === "listeGorunus") { tanim = (veri.liste || []).filter(function (x) { return x.id === kimlik; })[0] || null; ciz(); }
+      else if (tur === "listeMaddeler") {
+        var l = (veri.liste || []).filter(function (x) { return x.id === kimlik; })[0];
+        maddeler = l && Array.isArray(l.maddeler) ? l.maddeler : []; ciz();
+      }
+    } });
+  }
+</script>
+</body>
+</html>

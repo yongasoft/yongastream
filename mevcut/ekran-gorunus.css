@@ -1,0 +1,19 @@
+/* yongastream: yayın ekranlarının ORTAK görünüşü (O10; mevcut/ekran-gorunus.js çizer). Sayfa saydam; kutu içeriği kadar,
+   ekranda seçilen yerde. Renk, yazı tipi, boy, dış çizgi ve gölge değişkenlerden gelir (kullanıcının ayarı). */
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+.yg-alan { position: fixed; inset: 2.2vw; display: flex; align-items: flex-start; justify-content: flex-start; }
+.yg-kutu { box-sizing: border-box; max-width: 100%; max-height: 100%; overflow: hidden; display: flex; flex-direction: column; gap: .35em;
+  font: 700 var(--yg-boy, 36px)/1.25 var(--yg-tip, "Segoe UI", system-ui, sans-serif); color: var(--yg-yazi, #fff);
+  text-shadow: var(--yg-golge, none); text-align: var(--yg-hiza, left);
+  background-size: cover; background-position: center; border-radius: .35em; }
+.yg-kutu.yg-zeminli { padding: .55em .8em; }
+.yg-kutu.yg-koseli { border-radius: 0; }
+.yg-baslik { display: flex; align-items: center; gap: .4em; font-size: 1.3em; font-weight: 900; line-height: 1.15; min-width: 0;
+  background-size: cover; background-position: center; border-radius: .25em; }
+.yg-hiza-orta .yg-baslik { justify-content: center; }
+.yg-hiza-sag .yg-baslik { justify-content: flex-end; }
+.yg-baslik-resim { height: 1.6em; width: auto; max-width: 8em; object-fit: contain; flex: none; }
+.yg-baslik.yg-resim-ust { flex-direction: column; gap: .2em; }
+.yg-baslik.yg-resim-ust .yg-baslik-resim { height: 3.2em; max-width: 100%; }
+.yg-baslik.yg-resim-arka { min-height: 2.2em; padding: .35em .6em; }
+.yg-baslik-yazi { overflow-wrap: anywhere; }

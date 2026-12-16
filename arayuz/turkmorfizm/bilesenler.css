@@ -1,0 +1,299 @@
+/* Türkmorfizm 1.0.0 · bilesenler.css · ORTAK BİLEŞEN KURALLARI (ortak kütüphane; BENIOKU.md)
+   turkmorfizm.css'ten ve parcalar.css'ten sonra yüklenir. Her seçici .gorunum-yonga ile başlar. Değerler sadece değişkenlerden; elle renk/px yok.
+   Motifler işlevlidir (süs değil): desen = zemin, ikat = "açık", çintemani = "kayıtta/yayında", sedef = "Sahip", yıldız = "bekle",
+   Çuvaş şeridi = "açılan pencere", kaya resmi = "boş", lale = "kaydedildi". Menüde ve bölüm başlıklarında motif yok.
+   Programa özel öğeler (menü, panel düğmesi, programın pencereleri) programın kendi dosyasında (yongastream: css/yonga.css).
+   Bölüm numaraları eski yonga.css ile aynı tutuldu (TASARIM.md 7b-3 göndermeleri için). */
+
+/* ---------- 1. Yüzey hiyerarşisi: çizgi yerine ton farkı; 60-30-10 ----------
+   %60 zemin (tema zemini + silik desen) · %30 yüzey (kart, üst çubuk, menü, pencere) · %10 vurgu (seçili, ana düğme, CANLI).
+   Kullanıcının düğme renkleri bu hesaba girmez (içerik). Bir ekranda tek güçlü motif (kilim/çini/yıldız üst üste binmez).
+   Kündekari kart: cam/neumorfizm yerine çerçeveli modül; ince ışık çerçeve + dışta koyu derz (--y-kart-golge), kartlar eşit derzle dizilir. */
+.gorunum-yonga .kart { border-color: transparent; box-shadow: var(--y-kart-golge); }
+/* Bölüm başlıkları sade: BÜYÜK HARF, harf aralıklı, ikincil renk (altın bant ve başlık altı dalga yok) */
+.gorunum-yonga .kart h2 { color: var(--soluk); }
+.gorunum-yonga .dugme { border-color: transparent; }
+.gorunum-yonga .dugme.ana:not(.kirmizi-ana) { background: var(--vurgu-dolgu); color: var(--vurgu-dolgu-yazi); }
+.gorunum-yonga .dugme.ana { box-shadow: var(--dugme-golge); }
+/* Tehlike ayrışması (Z3-46): tema rengi tehlike dolgusuna çok yakınsa (Parca.tehlikeAyir ölçer, html.tehlike-ayri) son onay
+   düğmesi biçim değiştirir: dolu yerine yüzey zemin + kırmızı çerçeve ve yazı. Ana düğme tema renginde kalır, ikisi karışmaz. */
+html.tehlike-ayri.gorunum-yonga .dugme.kirmizi-ana { background: var(--yuzey); color: var(--kirmizi); box-shadow: var(--halka-tehlike); }
+.gorunum-yonga .dugme.duz { background: none; }
+/* İkincil düğme (ana ve düz değil) ince ayırıcı kenarıyla zeminden/karttan seçilir (Z7 B4/C6). Seçicinin ağırlığı tek sınıf (:where):
+   seçili, tehlike, sürükleme gibi her özel hâl kendi gölgesini koyar, bu kural onları ezmez. */
+:where(.gorunum-yonga) .dugme:where(:not(.ana):not(.duz)) { box-shadow: var(--dugme-kenar); }
+@media (hover: hover) {
+  .gorunum-yonga .dugme:not(.ana):not(.duz):not(:disabled):not(.hap-secili):hover { /* seçili düğme üstüne gelince de seçili görünür (1.28.1) */ border-color: transparent; background: var(--yuzey3); }
+  .gorunum-yonga .dugme.duz:hover { border-color: transparent; color: var(--yazi); }
+}
+
+/* ---------- 2. Arka plan deseni: silik sekizgen çini + kündekari (OLED'de belirgin; Ayarlar → Desen kapalıysa html.desen-yok) ----------
+   Desen ayrı bir katmanda (maske): rengi temadan (--desen-renk), içerik ve kartlar üstünde kalır. */
+html.gorunum-yonga body::before, .gorunum-yonga .desenli::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--desen-renk); opacity: var(--desen-opak);
+  -webkit-mask: var(--desen-cini) 0 0 / var(--desen-boy) repeat; mask: var(--desen-cini) 0 0 / var(--desen-boy) repeat; }
+.gorunum-yonga .desenli { position: relative; isolation: isolate; }
+.gorunum-yonga .desenli::before { position: absolute; z-index: -1; border-radius: inherit; }
+html.gorunum-yonga.desen-yok body::before, .gorunum-yonga.desen-yok .desenli::before, .desen-yok .gorunum-yonga.desenli::before { content: none; }
+/* Yazı desenin üstünde çıplak durmaz (Z5-5): hiçbir yüzeyin içinde olmayan yazı (Parca.desenUstu [data-desen-ustu] işaretler) zemin renginde
+   yumuşak bir halenin üstünde durur, desen harflerin çevresinde geri çekilir. Kart, düğme, kutu içindeki yazıya dokunmaz. Desen kapalıysa hale yok. */
+html.gorunum-yonga { --desen-hale: 0 0 calc(1 * var(--u)) var(--zemin), 0 0 calc(3 * var(--u)) var(--zemin), 0 0 calc(6 * var(--u)) var(--zemin), 0 0 calc(10 * var(--u)) var(--zemin); }
+html.gorunum-yonga.desen-yok { --desen-hale: none; }
+.gorunum-yonga [data-desen-ustu] { text-shadow: var(--desen-hale); }
+/* Hale içerideki yüzeye (rozet, düğme, kutu) miras geçmez: onların zemini var. */
+.gorunum-yonga [data-desen-ustu] :is([class*="rozet"], button, input, select, textarea, kbd) { text-shadow: none; }
+/* ---------- 3. Bölmeli seçim ve sekmeler: desensiz; seçili = öne çıkmış temiz hap ----------
+   Seçili hap yuvasında tam ortalı (karar 8.12): gölgede dikey kayma yok (--y-hap-golge), yuva içi gölge her yandan eşit (--y-yuva-golge),
+   içerik flex ile iki eksende ortalı, satır yüksekliği sık (yazının üst/alt boşluğu eşit). */
+.gorunum-yonga .segment, .gorunum-yonga .p-sekmeler:not(.dikey) { border-color: transparent; border-radius: var(--kose-tam); background: var(--yuzey2); box-shadow: var(--y-yuva-golge); }
+.gorunum-yonga .segment button, .gorunum-yonga .p-sekmeler:not(.dikey) button { display: inline-flex; align-items: center; justify-content: center; gap: var(--a15); line-height: var(--satir-sik); text-align: center; border-radius: var(--kose-tam); transition: background-color var(--sure-2), color var(--sure-2), box-shadow var(--sure-2); }
+/* Kap köşesi tek satır yüksekliğine göre (P3, karar 8.12): çok satırlı seçimde kap ovale dönmez; iç hapla eş merkezli (öğe yarıçapı + iç boşluk), her köşe ayarında aynı simetri */
+.gorunum-yonga .segment { border-radius: min(var(--kose-tam), calc(20 * var(--u) + var(--a1))); }
+.gorunum-yonga .segment button, .gorunum-yonga .p-sekmeler:not(.dikey) button { color: var(--sekme-yazi); }
+.gorunum-yonga .segment button.secili, .gorunum-yonga .p-sekmeler button.secili, .gorunum-yonga .hap-secili {
+  background: var(--sekme-secili-zemin); color: var(--sekme-secili-yazi); box-shadow: var(--y-hap-golge), var(--y-secili-isik); }
+.gorunum-yonga .p-sekmeler.dikey button.secili { border-radius: var(--kose-3); }
+
+
+/* ---------- 4. Liste satırında seçili: sol kenarda ince sinyal çizgisi (satır biçimli öğe) ---------- */
+.gorunum-yonga .p-yanliste button.secili, .gorunum-yonga .p-satir.secili, .gorunum-yonga .satir-secili {
+  border-color: transparent; box-shadow: var(--y-secili-isik);
+  background:
+    linear-gradient(var(--sinyal), var(--sinyal)) left center / var(--sinyal-kalin) 56% no-repeat,
+    radial-gradient(ellipse at left, var(--sinyal-isik), transparent 70%) left center / var(--a3) 80% no-repeat,
+    var(--yuzey2);
+}
+
+/* ---------- 5. Aç/kapa anahtarı: yuvası içe gömülü (ölçülü iç gölge), topuz hafif kabarık; açıkken zemin Özbek ikatı (abr) ----------
+   Kontrast (her temada ≥3:1): kapalıda yuva kenarı --cizgi-guclu, topuz --soluk (yazı rengi kadar belirgin); açıkta topuz
+   --vurgu-dolgu-yazi (ana renkli düğmenin yazısıyla aynı çift). Köşe --kose-tam (Keskin'de köşeli). */
+.gorunum-yonga input.anahtar { border-radius: var(--kose-tam);
+  box-shadow: inset 0 0 0 1px var(--cizgi-guclu), inset 0 2px 4px var(--kara-2), inset 0 -1px 0 var(--ak-1); }
+.gorunum-yonga input.anahtar::after { border-radius: var(--kose-tam); background: var(--anahtar-topuz-isik), var(--soluk);
+  box-shadow: 0 1px 2px var(--kara-2), 0 2px 5px -1px var(--kara-1), inset 0 -1px 1px var(--kara-1); }
+.gorunum-yonga input.anahtar:checked { background: var(--desen-ikat) center / calc(24 * var(--u)) auto repeat, var(--vurgu-dolgu);
+  box-shadow: inset 0 2px 4px var(--kara-2), inset 0 0 0 1px var(--kara-1); }
+/* Küçük anahtar (varsayılan boy) sade ikat; büyük boy (.anahtar-buyuk, ör. vitrin) tam ikat (korunacak) */
+.gorunum-yonga input.anahtar:not(.anahtar-buyuk):checked { background: var(--ikat-sade) center / 100% 100% no-repeat, var(--vurgu-dolgu); }
+.gorunum-yonga input.anahtar:checked::after { background: var(--anahtar-topuz-isik), color-mix(in srgb, var(--vurgu-dolgu-yazi) 80%, var(--vurgu-dolgu)); transform: translateX(calc(18 * var(--u))); }
+
+/* ---------- 7. KAYIT / CANLI: çintemani (üçgen dizili üç nokta, sırayla yanıp söner) ----------
+   Rozetin noktası (Parca.rozet(…, "canli", true), Parca.tusRozet(…, "kayit"|"yayinda", true)) üç noktaya döner: i + ::before + ::after. */
+.gorunum-yonga .rozet.canli > i {
+  position: relative; flex: none; width: 1.05em; height: .95em; border-radius: 0; background: none; animation: none; }
+.gorunum-yonga .rozet.canli > i::before, .gorunum-yonga .rozet.canli > i::after {
+  content: ""; position: absolute; width: .38em; height: .38em; border-radius: 50%; background: currentColor; animation: cintemani var(--sure-nabiz-yavas) var(--egri-gidip) infinite; }
+.gorunum-yonga .rozet.canli > i::before { left: .335em; top: 0; }
+.gorunum-yonga .rozet.canli > i::after { left: 0; bottom: 0;
+  box-shadow: .67em 0 0 currentColor; animation-delay: calc(var(--sure-nabiz-yavas) / 3); }
+@keyframes cintemani { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+.gorunum-yonga .rozet.canli { position: relative; overflow: hidden; }
+
+/* ---------- 8. Sahip rozeti: sedef parıltısı (yavaş renk akışı) + tezhip altını kenar ---------- */
+.gorunum-yonga .rozet.sahip, .rozet.sahip { color: var(--sedef-yazi); border: 1.5px solid transparent;
+  background: var(--sedef) 0 0 / 300% 100% padding-box, var(--tezhip) border-box; animation: sedefAk var(--sure-sedef) linear infinite; }
+@keyframes sedefAk { to { background-position: 300% 0, 0 0; } }
+
+/* ---------- 9. Bekleme (yükleniyor, taranıyor, bağlanıyor, süren iş): dönen sekiz köşeli Selçuklu yıldızı, bütün programda tek çizim
+   (Parca.bekleIsareti → Parca.yildiz, Parca.yukleniyor, Parca.mesgul, Parca.durum; sadece bekleme göstergelerinde) ---------- */
+.p-yildiz { display: inline-flex; align-items: center; gap: var(--a2); color: var(--vurgu-metin); }
+.p-yildiz svg { width: var(--simge-3); height: var(--simge-3); flex: none; }
+/* Silme simgesi (simgeler.js SIMGE_TEHLIKE → svg.s-tehlike; 13.12 not 9b): her düğmede, menüde, satırda tehlike renginde; dolu kırmızı
+   (son onay) düğmede düğmenin yazı rengi */
+svg.s-tehlike { color: var(--silme-simge-renk); }
+.dugme.kirmizi-ana > svg.s-tehlike { color: inherit; }
+/* Bekleme işaretinin dönüşü (Parca.bekleIsareti; yükleniyor, süren iş düğmesi, bağlanıyor şeridi): tek kural */
+.p-bekle-don { animation: yildizDon var(--sure-nabiz-yavas) linear infinite; }
+.p-yildiz.buyuk svg { width: var(--a12); height: var(--a12); }
+.p-yildiz span { color: var(--soluk); font-size: var(--boy-3); }
+@keyframes yildizDon { to { transform: rotate(360deg); } }
+/* Parca.yukleniyor: Türkmorfizm'de yıldız + etiket, Sade'de iskelet satırları */
+.p-yukleniyor > .p-yildiz { display: none; }
+.gorunum-yonga .p-yukleniyor > .p-yildiz { display: flex; justify-content: center; padding: var(--a4) 0; }
+.gorunum-yonga .p-yukleniyor > .iskelet-grup { display: none; }
+
+/* Durum simgesi (1.19.0, 13.12; 1.16.0 durum karesinin yerine): öğenin kendisi (kare, boy, renk) öbürleriyle aynı kalır; sadece simgenin
+   durum şekli (.s-durum işaretli şekil; simgede yoksa bütün şekiller) içi dolu yeşil/kırmızı olur. Menüde: yongastream ortak.js "OBS durumu" */
+.p-durum-simge.iyi svg .s-durum, .p-durum-simge.iyi svg:not(:has(.s-durum)) > * { fill: var(--durum-simge-iyi); stroke: var(--durum-simge-iyi); }
+.p-durum-simge.kotu svg .s-durum, .p-durum-simge.kotu svg:not(:has(.s-durum)) > * { fill: var(--durum-simge-kotu); stroke: var(--durum-simge-kotu); }
+/* Tek büyük nokta (KD S1 ek 5): durum şeklinin çevresindeki iç çizgi (.s-durum-ic) durum varken gizlenir, nokta onun yerini doldurur;
+   dış çizgiler simgenin rengiyle kalır. Yarıçap simgenin kendi 24'lük çizim ölçüsünde (canli: iç dalganın yarıçapı) */
+.p-durum-simge:is(.iyi, .kotu) svg .s-durum-ic { display: none; }
+.p-durum-simge:is(.iyi, .kotu) svg circle.s-durum { r: 5px; }
+/* İsteğe bağlı şekil farkı (Parca.durumSimge cizik: true; varsayılan kapalı): çizik, altındaki zemin renkli payla dolu şekilden ayrılır */
+.p-durum-simge.kotu svg > path.s-cizik-alt.s-cizik-alt { fill: none; stroke: var(--zemin); stroke-width: 6; }
+.p-durum-simge.kotu svg > path.s-cizik.s-cizik { fill: none; stroke: var(--durum-simge-kotu); stroke-width: var(--simge-cizgi); }
+
+/* ---------- 10. Açılır pencere (Z7 M, 1.17.0–1.18.0; köşebent 1.23.0): Çuvaş nakışı şeridi ALTTA (halı kenarı gibi; bir kademe kalın, renkleri
+   temadan), pencere sayfadan dört dış köşedeki köşebentle ayrılır (--pencere-ayrim-renk, --pencere-kose-*; tek renk), arkası hafif bulanık (11) ----------
+   Pencere türleri: ortada açılan (.onay-kutu: mesaj, onay, Parca.pencere), alttan açılan (.p-alt-sayfa), yandan açılan (.panel, Parca.yanPanel),
+   karşılama (.krs-kutu). Şerit ortada açılanda ve karşılamada içeriğin sonunda (uzun pencere kayınca en altta görünür, yazının üstüne binmez).
+   Köşebent (13.12 not 10–11): pencerenin kendi kenar bandında (görünmez kenar, kalınlığı --pencere-kose-kalin) çizilir ve köşe yuvarlaklığını
+   izler (dış yarıçap = pencerenin köşesi: --pk-ust üst, --pk-alt alt köşeler). İçerik, kaydırma çubuğu ve alttaki Kaydet şeridi kenar bandının
+   içinde kalır: köşebende hiçbir şey binmez, içerideki parçalarda köşebent olmaz. Arka plan katmanıdır: zemin background-color ile verilir
+   (background kısaltması köşebentleri siler; içerideki bir parça zemini "inherit" ile alacaksa sadece background-color'u alır). */
+.gorunum-yonga :is(.onay-kutu, .p-alt-sayfa, .panel, .krs-kutu) {
+  --pk-u: var(--pk-ust, var(--kose-5)); --pk-a: var(--pk-alt, var(--kose-5)); --pk-k: var(--pencere-kose-kalin); --pk-l: var(--pencere-kose-boy);
+  --pk-r: var(--pencere-ayrim-renk); --pk-c: linear-gradient(var(--pk-r), var(--pk-r));
+  border: var(--pk-k) solid transparent; border-radius: var(--pk-u) var(--pk-u) var(--pk-a) var(--pk-a);
+  background-image:
+    radial-gradient(circle at 100% 100%, transparent calc(var(--pk-u) - var(--pk-k)), var(--pk-r) calc(var(--pk-u) - var(--pk-k)), var(--pk-r) var(--pk-u), transparent var(--pk-u)),
+    radial-gradient(circle at 0 100%, transparent calc(var(--pk-u) - var(--pk-k)), var(--pk-r) calc(var(--pk-u) - var(--pk-k)), var(--pk-r) var(--pk-u), transparent var(--pk-u)),
+    radial-gradient(circle at 100% 0, transparent calc(var(--pk-a) - var(--pk-k)), var(--pk-r) calc(var(--pk-a) - var(--pk-k)), var(--pk-r) var(--pk-a), transparent var(--pk-a)),
+    radial-gradient(circle at 0 0, transparent calc(var(--pk-a) - var(--pk-k)), var(--pk-r) calc(var(--pk-a) - var(--pk-k)), var(--pk-r) var(--pk-a), transparent var(--pk-a)),
+    var(--pk-c), var(--pk-c), var(--pk-c), var(--pk-c), var(--pk-c), var(--pk-c), var(--pk-c), var(--pk-c);
+  background-size: var(--pk-u) var(--pk-u), var(--pk-u) var(--pk-u), var(--pk-a) var(--pk-a), var(--pk-a) var(--pk-a),
+    calc(var(--pk-l) - var(--pk-u)) var(--pk-k), var(--pk-k) calc(var(--pk-l) - var(--pk-u)), calc(var(--pk-l) - var(--pk-u)) var(--pk-k), var(--pk-k) calc(var(--pk-l) - var(--pk-u)),
+    calc(var(--pk-l) - var(--pk-a)) var(--pk-k), var(--pk-k) calc(var(--pk-l) - var(--pk-a)), calc(var(--pk-l) - var(--pk-a)) var(--pk-k), var(--pk-k) calc(var(--pk-l) - var(--pk-a));
+  background-position: left top, right top, left bottom, right bottom,
+    left var(--pk-u) top 0, left 0 top var(--pk-u), right var(--pk-u) top 0, right 0 top var(--pk-u),
+    left var(--pk-a) bottom 0, left 0 bottom var(--pk-a), right var(--pk-a) bottom 0, right 0 bottom var(--pk-a);
+  background-repeat: no-repeat; background-origin: border-box; background-clip: border-box; }
+.gorunum-yonga .p-alt-sayfa { --pk-alt: 0px; } /* ekranın alt kenarına oturur */
+/* Kenar kalınlığı tarayıcıda tam piksele yuvarlanır; köşebent aynı kalınlıkta olsun diye o da tam piksel (yoksa kol iç boşluğa taşar) */
+@supports (width: round(down, 1.5px, 1px)) { .gorunum-yonga :is(.onay-kutu, .p-alt-sayfa, .panel, .krs-kutu) { --pk-k: max(1px, round(down, var(--pencere-kose-kalin), 1px)); } }
+/* Yan pencere (Parca.yanPanel): bilgisayarda sağ üstte, kenarlardan ayrık, içeriği kadar boylu (uzunsa kendi içinde kayar) yüzen pencere;
+   telefonda alttan açılan sayfa gibi (alt köşeler ekran kenarında) */
+@media (min-width: 761px) {
+  .gorunum-yonga .panel { top: calc(var(--ust-pay) + var(--a3)); right: var(--a3); bottom: auto; max-height: calc(100dvh - var(--ust-pay) - 2 * var(--a3)); }
+}
+@media (max-width: 760px) { .gorunum-yonga .panel { --pk-alt: 0px; } }
+.gorunum-yonga .onay-kutu, .gorunum-yonga .p-alt-sayfa {
+  background-color: var(--yuzey-ust); border-color: transparent; box-shadow: var(--y-ust-golge); }
+.gorunum-yonga :is(.onay-kutu, .krs-kutu)::after { content: ""; display: block; flex: none; height: var(--serit-boy); pointer-events: none;
+  margin: var(--a5) calc(var(--pencere-kose-boy) + var(--a2) - var(--pencere-kose-kalin) - var(--a6)) calc(var(--a35) - var(--a6)); /* köşebent kolundan --a2 içeride */
+  background: linear-gradient(var(--serit-renk) var(--serit-bolum), var(--serit-renk-alt) 0);
+  -webkit-mask: var(--serit-cuvas) center / auto 100% repeat-x; mask: var(--serit-cuvas) center / auto 100% repeat-x; }
+.gorunum-yonga .krs-kutu::after { margin-bottom: calc(var(--a35) - var(--a5)); } /* karşılamanın alt boşluğu --a5 (temel.css) */
+
+/* ---------- 11. Cam: sadece üstte açılanlarda ---------- */
+.gorunum-yonga .toast { background: var(--yuzey-ust); color: var(--yazi); box-shadow: var(--y-yuzen-golge); }
+.gorunum-yonga .toast-dugme { background: var(--yuzey3); color: var(--vurgu-metin); }
+.gorunum-yonga .p-ipucu { background: var(--yuzey-ust); color: var(--yazi); box-shadow: var(--y-yuzen-golge); }
+.gorunum-yonga .p-ipucu { border-radius: var(--kose-3); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (prefers-reduced-transparency: no-preference) and (prefers-reduced-motion: no-preference) {
+    .gorunum-yonga:not(.cam-yok) .onay-kutu, .gorunum-yonga:not(.cam-yok) .p-alt-sayfa, .gorunum-yonga:not(.cam-yok) .toast, .gorunum-yonga:not(.cam-yok) .p-ipucu {
+      background-color: var(--cam-zemin);
+      -webkit-backdrop-filter: blur(var(--cam-bulanik)) saturate(var(--cam-doygun));
+      backdrop-filter: blur(var(--cam-bulanik)) saturate(var(--cam-doygun)); }
+    .gorunum-yonga:not(.cam-yok) .toast, .gorunum-yonga:not(.cam-yok) .p-ipucu { background-color: var(--cam-zemin-yogun); }
+  }
+}
+.gorunum-yonga .p-alt-sayfa { border-color: transparent; }
+/* Renkli zemin seçeneği (10): camın da üstünde (yüzey pencere renginden hafif alır) */
+/* Arka bulanıklık (Z7 M): pencere öne gelince arkadaki sayfa hafif bulanır (OG kalıbı, --derinlik-bulanik); perdenin karartması hep durur.
+   Zayıf cihazda (.cam-yok: az çekirdek ya da az bellek, tema-erken.js), "hareketi azalt"ta ve "saydamlığı azalt"ta sadece karartma */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @media (prefers-reduced-transparency: no-preference) and (prefers-reduced-motion: no-preference) {
+    .gorunum-yonga:not(.cam-yok) :is(.onay-perde, .p-alt-perde, .karsilama, .perde) {
+      -webkit-backdrop-filter: blur(var(--derinlik-bulanik)); backdrop-filter: blur(var(--derinlik-bulanik)); }
+  }
+}
+.gorunum-yonga .p-tutamac i { background: var(--cizgi-guclu); }
+
+/* ---------- 12. Boş ekran: tek kalıp (Parca.bos): ortada tek kaya resmi, altında kısa başlık, tek "Ekle" düğmesi ----------
+   Çerçeve ve ikinci desen yok: ekranın tek motifi kaya resmidir, zemin deseni zaten arkada (bir ekranda tek güçlü motif). */
+.gorunum-yonga .bos-durum { border: none; background: none; box-shadow: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--a2); }
+.gorunum-yonga .bos-durum b { margin: 0; }
+.gorunum-yonga .bos-durum > .dugme { margin: 0; }
+/* Boş durumun tek çizimi kaya resmi (kutulu simge yok: düğme sanılıyordu, 13.12 not 37); her yerde aynı boyda */
+.bos-durum > .bos-kaya { display: block; width: min(calc(116 * var(--u)), 50%); height: auto; margin: 0 auto; color: var(--soluk); opacity: var(--kaya-opak, .55); }
+
+/* ---------- 13. Kaydedildi: küçük lale açılması (Parca.lale, Parca.bildirim(…, { lale: true })) ---------- */
+.p-lale { display: inline-block; flex: none; width: var(--simge-2); height: var(--simge-2); vertical-align: middle; }
+.toast .p-lale { margin-right: var(--a15); }
+.p-lale .lale-sap { stroke: var(--lale-yaprak); stroke-dasharray: 12; stroke-dashoffset: 12; animation: laleSap var(--sure-3) var(--egri-cik) forwards; }
+.p-lale .lale-yaprak { fill: var(--lale-renk); transform-box: fill-box; transform: scale(0); animation: laleAc var(--sure-4) var(--egri-yay) forwards; }
+.p-lale .lale-yaprak.sol { transform-origin: 100% 100%; animation-delay: var(--sure-2); }
+.p-lale .lale-yaprak.sag { transform-origin: 0 100%; animation-delay: var(--sure-2); }
+.p-lale .lale-yaprak.orta { transform-origin: 50% 100%; animation-delay: var(--sure-1); }
+@keyframes laleSap { to { stroke-dashoffset: 0; } }
+@keyframes laleAc { to { transform: scale(1); } }
+
+/* ---------- 14. Renk seçici: yuvarlak daire değil, köşeli renk kartları ---------- */
+/* Adsız (düğme, sayfa, kütüphane, yayın ekranı renkleri): eşit genişlikte köşeli renk kartları ızgarası. Renkler kullanıcının içeriği,
+   sadece çerçeve değişir: kart üst ışığı, seçilide çift halka (iç zemin rengi + dış --yazi) */
+.gorunum-yonga .renkler:not(.adli) { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(40 * var(--u)), 1fr)); gap: var(--a15); }
+.gorunum-yonga .renkler button, .gorunum-yonga .renkler .ozel-renk { width: auto; height: auto; min-height: calc(36 * var(--u)); border: 0; border-radius: var(--kose-3);
+  box-shadow: inset 0 1px 0 var(--ak-2), inset 0 0 0 1px var(--kara-1), 0 0 0 1px var(--cizgi); transition: box-shadow var(--sure-2), transform var(--sure-2) var(--egri-yay); }
+.gorunum-yonga .renkler button.secili, .gorunum-yonga .renkler .ozel-renk.secili { box-shadow: inset 0 0 0 2px var(--yuzey), 0 0 0 2px var(--yazi); }
+.gorunum-yonga .renkler button:active { transform: scale(.94); }
+@media (pointer: coarse) { .gorunum-yonga .renkler button, .gorunum-yonga .renkler .ozel-renk { min-height: var(--dokun); } }
+.gorunum-yonga .renkler.adli { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(92 * var(--u))), 1fr)); }
+/* Telefonda renk kartları 2 sütun: 10 pastel, 8 güçlü, 2 nötr hep çift; hiçbir grupta kart yalnız kalmaz (P3, karar 8.12) */
+@media (max-width: 480px) { .gorunum-yonga .renkler.adli { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gorunum-yonga .renkler.adli button, .gorunum-yonga .renkler.adli .ozel-renk { width: auto; height: auto; min-height: var(--dokun); display: flex; align-items: flex-end;
+  padding: var(--a15) var(--a2); border-radius: var(--kose-3); font-size: var(--boy-1); font-weight: var(--kalin-orta); text-align: left; line-height: var(--satir-sik); }
+.gorunum-yonga .renkler.adli .renk-ad { color: var(--ustune-koyu); }
+.gorunum-yonga .renkler.adli .koyu-renk .renk-ad { color: var(--ustune-acik); }
+.gorunum-yonga .renkler.adli .ozel-renk { justify-content: center; align-items: center; }
+/* Gruplu renk kartları (Parca.renkSecici gruplar): yeni grup yeni satırdan, arada bir derz boşluğu (pasteller / güçlüler) */
+.renkler .renk-grup-ayirici { display: block; grid-column: 1 / -1; flex-basis: 100%; height: var(--a1); }
+
+/* ---------- Sadece ekran okuyucu (.p-okuyucu): görünmez ama okunur (ör. menüdeki seçili ada taşınan sayfa başlığı); taşma bekçisi atlar ---------- */
+.p-okuyucu { position: absolute !important; width: 1px; height: 1px; margin: 0 !important; padding: 0 !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 !important; box-shadow: none !important; }
+/* Durum yazısı rengi (sınıfla; ekran satır içi renk yazmaz) ve yerini koruyan görünmezlik */
+.p-yazi-iyi { color: var(--durum-iyi); }
+.p-yazi-kotu { color: var(--kirmizi); }
+.p-yer-tutar { visibility: hidden; }
+/* Panel düğmesi OLED'de kendi renginde hafif parlama (OLED'in beğenilen parlaması düğmeye de; --renk düğmenin verisi) */
+.gorunum-yonga.tema-oled .tus, html[data-tema="oled"].gorunum-yonga:not(.gorunum-sade) .tus { box-shadow: var(--tus-cerceve), 0 0 calc(14 * var(--u)) calc(-4 * var(--u)) color-mix(in srgb, var(--renk, var(--vurgu)) 40%, transparent); }
+
+/* ---------- Kaydırma çubuğunun yeri (Z-16, karar 9.12) ----------
+   Dikey kaydırılan her sütun ve panelde çubuğun yeri baştan ayrılı: içerik uzayıp çubuk belirince (ya da kaybolunca) genişlik ve sol kenar
+   kıpırdamaz, yazı yeniden kırılmaz. Kaydırılan alan Parca.kaydirSolma ile işaretlenir (.p-kaydir); motorun kendi kaydırılan parçaları da
+   burada. Dokunmatikte çubuk içeriğin üstünde durduğu için yer ayrılmaz (görünüm değişmez). */
+.p-kaydir, .panel, .p-alt-sayfa, .p-dizici-palet, .p-dizici-sira, .p-gorev-liste { scrollbar-gutter: stable; }
+
+/* ---------- Kaydırma solması (Parca.kaydirSolma; Z-10, Z-11, karar 9.12) ----------
+   Kaydırılan içerik kenarda maskeyle saydamlaşır: altındaki gerçek zemin ve desen görünür (üstüne düz renk bant çizilmez, keskin sınır yok).
+   Solma sadece o yönde daha içerik varken (.kaydir-ust / .kaydir-alt): aşağıda içerik olduğunun işareti. Yapışkan çubuk (Kaydet çubuğu,
+   arama) tam görünür; çubuğun dışındaki kenar boşluğunda içerik görünmez. "Aşağıda devamı var" okunun şeridinde de içerik görünmez
+   (ok yazı örtmez; Z3-21). Sadece fareli bilgisayarda (telefon görünümü değişmez). */
+@media (hover: hover) and (pointer: fine) {
+  .p-kaydir { --kaydir-ust-bos: 0px; --kaydir-ust-cubuk: 0px; --kaydir-alt-bos: 0px; --kaydir-alt-cubuk: 0px; --ky-su: 0px; --ky-sa: 0px;
+    --kaydir-ok-alt: 0px; --kaydir-ok-boy: 0px;
+    --ky-u2: calc(var(--kaydir-ust-bos) + var(--kaydir-ust-cubuk)); --ky-a2: calc(var(--kaydir-alt-bos) + var(--kaydir-alt-cubuk));
+    --ky-o2: max(var(--ky-a2), calc(var(--kaydir-ok-alt) + var(--kaydir-ok-boy))); /* okun şeridi: içerik orada görünmez (Z3-21) */
+    -webkit-mask: linear-gradient(to bottom, transparent var(--kaydir-ust-bos), black var(--kaydir-ust-bos), black var(--ky-u2), transparent var(--ky-u2), black calc(var(--ky-u2) + var(--ky-su))) top / 100% 51% no-repeat,
+      linear-gradient(to top, transparent var(--kaydir-alt-bos), black var(--kaydir-alt-bos), black var(--ky-a2), transparent var(--ky-a2), transparent var(--ky-o2), black calc(var(--ky-o2) + var(--ky-sa))) bottom / 100% 51% no-repeat;
+    mask: linear-gradient(to bottom, transparent var(--kaydir-ust-bos), black var(--kaydir-ust-bos), black var(--ky-u2), transparent var(--ky-u2), black calc(var(--ky-u2) + var(--ky-su))) top / 100% 51% no-repeat,
+      linear-gradient(to top, transparent var(--kaydir-alt-bos), black var(--kaydir-alt-bos), black var(--ky-a2), transparent var(--ky-a2), transparent var(--ky-o2), black calc(var(--ky-o2) + var(--ky-sa))) bottom / 100% 51% no-repeat; }
+  .p-kaydir.kaydir-ust { --ky-su: var(--solma); }
+  .p-kaydir.kaydir-alt { --ky-sa: var(--solma); }
+  /* "Aşağıda devamı var" oku (Z-18): alanın alt ortasında, solmanın üstünde; yer parçadan (--ok-x, --ok-y: alanın görünen alt kenarı) */
+  .p-kaydir-ok { --ok-pay: var(--a2); }
+  .p-kaydir-ok:not([hidden]) { display: grid; position: fixed; left: var(--ok-x); top: calc(var(--ok-y) - var(--ok-pay)); transform: translate(-50%, -100%); z-index: 20;
+    border-radius: var(--kose-tam); border: var(--kenar-cizgi); background: var(--yuzey); box-shadow: var(--golge-tutamac-2); animation: p-kaydir-ok-gel var(--sure-3) var(--egri-cik); }
+  @keyframes p-kaydir-ok-gel { from { opacity: 0; } }
+}
+.p-kaydir-ok[hidden] { display: none; }
+/* Dokunmatikte ok yok (Z7 F, 1.15.1): kural .dugme.simgeli'nin display'inden ağır olmalı; yoksa ok body'nin sol üstünde, uygulamanın arkasında kalır */
+@media not ((hover: hover) and (pointer: fine)) { html .dugme.p-kaydir-ok { display: none; } }
+
+/* ---------- Yatay şerit solması (Z3-29) ----------
+   Yana kaydırılan şerit (sekmeler, seçim şeridi, sayfa şeridi; kaydırma çubuğu gizli) sağda ya da solda devamı varsa o kenarda
+   zemine solar: şeridin bittiği yerde kesik yazı "devamı var" diye okunur. Kaydırma konumunu tarayıcı izler (scroll-timeline; kenar
+   boyları kayıtlı değişkenlerle akar, maske şeridin kendi kuralında: kare içindeki maske donuyor). Şerit sığıyorsa zaman çizgisi çalışmaz,
+   kenarlar 0 kalır, görünüş değişmez. Maske kutunun dışını kırptığı için dışa gölge düşen şeritlere (alt menü) konmaz. */
+@property --ys-sol { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --ys-sag { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@supports (animation-timeline: scroll()) {
+  .segment, .p-sekmeler:not(.dikey), .sayfalar { animation: p-yatay-solma linear both; animation-timeline: scroll(self inline);
+    -webkit-mask-image: linear-gradient(to right, transparent, black var(--ys-sol), black calc(100% - var(--ys-sag)), transparent);
+    mask-image: linear-gradient(to right, transparent, black var(--ys-sol), black calc(100% - var(--ys-sag)), transparent); }
+}
+@keyframes p-yatay-solma {
+  0% { --ys-sol: 0px; --ys-sag: var(--solma); }
+  8% { --ys-sol: var(--solma); }
+  92% { --ys-sag: var(--solma); }
+  100% { --ys-sol: var(--solma); --ys-sag: 0px; }
+}
+
+/* Açılır kutu oku (1.21.0, 13.12 not 7b): bütün tek seçimli açılır kutularda sistemin oku yerine tema renginde dolu ok (--acilir-ok-*) */
+select:not([multiple]):not([size]), .p-simgeli-secim { appearance: none; -webkit-appearance: none; padding-inline-end: calc(var(--a3) + 3 * var(--acilir-ok-boy));
+  background-image: linear-gradient(45deg, transparent 50%, var(--acilir-ok-renk) 50%), linear-gradient(135deg, var(--acilir-ok-renk) 50%, transparent 50%);
+  background-position: calc(100% - var(--a3) - var(--acilir-ok-boy)) 50%, calc(100% - var(--a3)) 50%;
+  background-size: var(--acilir-ok-boy) var(--acilir-ok-boy); background-repeat: no-repeat; }
+select:not([multiple]):not([size]):disabled { --acilir-ok-renk: var(--silik); }

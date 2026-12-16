@@ -1,0 +1,17 @@
+{
+  "aciklama": "Sıkı motor bekçisinin izinli listesi (Q, 8.12.2026). Buradaki her sayı ekranda motoru atlayan, bilerek kalan yazımdır (P3 sonu 8.12.2026: marka renkleri, CSS gelmeden önceki zemin, OBS ekranı varsayılanları; ayrıntı arsiv/isler/P3-turkmorfizm-ekran-cilasi.md). Sayı sadece düşer: npm run tasarim-denetim -- --izinli-dusur. Artırmak yasak; zorunluysa gerekçesi TASARIM.md 0e'ye yazılır.",
+  "dosyalar": {
+    "arayuz/index.html": {
+      "istisna": 2
+    },
+    "arayuz/js/ekranlar.js": {
+      "istisna": 7
+    },
+    "arayuz/js/panel.js": {
+      "istisna": 2
+    },
+    "arayuz/kurulum.html": {
+      "istisna": 1
+    }
+  }
+}

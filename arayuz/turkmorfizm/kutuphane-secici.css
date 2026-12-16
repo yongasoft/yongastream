@@ -1,0 +1,22 @@
+/* Türkmorfizm · kutuphane-secici.css · Kütüphane seçici (Parca.kutuphaneSecici, kutuphane-secici.js; TASARIM.md 7d "Kütüphane seçici").
+   Pencere Parca.pencere; içinde başlıklar + küçük önizleme ızgarası. Önizlemedeki resim kullanıcının içeriğidir; çerçeve tasarım dilinden.
+   Yükleme: parcalar.css'ten sonra. */
+.p-kut-ikili { display: contents; }
+.onay-kutu.p-kut-pencere { width: min(560 * var(--u), 100%); max-height: calc(100vh - 40 * var(--u)); display: flex; flex-direction: column; }
+.p-kut { min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--a2); text-align: left; margin: 0 0 var(--a3); }
+.p-kut-baslik { margin: var(--a2) 0 0; font-size: var(--boy-2); font-weight: var(--kalin-kalin); color: var(--soluk); letter-spacing: var(--harf-buyuk); text-transform: uppercase; }
+.p-kut-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--satir-ad-en-dar), 1fr)); gap: var(--a2); }
+.p-kut-oge { display: flex; flex-direction: column; align-items: stretch; gap: var(--a1); min-width: 0; padding: var(--a1); border-radius: var(--kose-3);
+  background: var(--yuzey); border: var(--kenar-cizgi); color: var(--yazi); font: inherit; cursor: pointer;
+  transition: border-color var(--sure-2) var(--egri-cik), transform var(--sure-1) var(--egri-cik); }
+.p-kut-oge:hover { border-color: var(--vurgu-cizgi); }
+.p-kut-oge:active { transform: scale(var(--cokme)); }
+.p-kut-oge:focus-visible { outline: 2px solid var(--odak); outline-offset: 1px; }
+.p-kut-oge[aria-busy="true"] { opacity: var(--sonuk); }
+.p-kut-on { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--kose-2); background: var(--yuzey2); color: var(--vurgu-metin); overflow: hidden; }
+.p-kut-on > svg { width: var(--simge-4); height: var(--simge-4); }
+.p-kut-on > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity var(--sure-2) var(--egri-cik); }
+.p-kut-on.hazir > img { opacity: 1; }
+.p-kut-on.hazir > svg { visibility: hidden; }
+.p-kut-izgara.ses .p-kut-on { aspect-ratio: auto; height: var(--satir-on); }
+.p-kut-ad { font-size: var(--boy-2); line-height: var(--satir-sik); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }

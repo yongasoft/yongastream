@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>yongastream · Sayaç</title>
+<!-- OBS'te saydam bir katman: kullanıcının sayacı (ölüm, galibiyet…) adı ve değeriyle. Hangi sayaç olduğu adreste (?sayac=kimlik).
+     Görünüş ortak yayın ekranı görünüşüdür (ekran-gorunus.js: zemin rengi/resmi, yazı rengi, dış çizgi, yazı tipi, boy, yer) + sayaca
+     özgü: kendi resmi (logo; solda / sağda / üstte), adın sayıya göre yeri (solda / sağda / üstte / altta), ad görünsün mü.
+     Görünüş sadece tanım değişince, ad ve değer her değişimde sunucudan gelir (sunucu/sayaclar.js); sayfa yenilenmeden güncellenir. -->
+<link rel="stylesheet" href="ekran-gorunus.css">
+<style>
+  #kutu { display: none; flex-direction: row; align-items: center; gap: .45em; }
+  #kutu.acik { display: flex; }
+  #kutu.resim-ust { flex-direction: column; gap: .2em; }
+  #kutu.resim-sag #resim { order: 2; }
+  #resim { display: none; height: 1.9em; width: auto; max-width: 6em; object-fit: contain; flex: none; }
+  #kutu.resimli #resim { display: block; }
+  #kutu.resim-ust #resim { height: 2.6em; max-width: 8em; }
+  #yazilar { display: flex; align-items: baseline; gap: .45em; min-width: 0; }
+  #yazilar.ad-sag { flex-direction: row-reverse; }
+  #yazilar.ad-ust, #yazilar.ad-alt { flex-direction: column; align-items: center; gap: 0; }
+  #yazilar.ad-alt { flex-direction: column-reverse; }
+  .yg-hiza-sol #yazilar.ad-ust, .yg-hiza-sol #yazilar.ad-alt { align-items: flex-start; }
+  .yg-hiza-sag #yazilar.ad-ust, .yg-hiza-sag #yazilar.ad-alt { align-items: flex-end; }
+  #ad { opacity: .9; font-weight: 700; overflow-wrap: anywhere; }
+  #deger { font-size: 1.35em; font-weight: 900; font-variant-numeric: tabular-nums; }
+  #deger.oynat { animation: sek .35s ease-out; }
+  @keyframes sek { 0% { transform: scale(1.25); } 100% { transform: scale(1); } }
+</style>
+</head>
+<body>
+<div class="yg-alan" id="alan"><div class="yg-kutu" id="kutu"><img id="resim" alt=""><span id="yazilar"><span id="ad"></span><span id="deger"></span></span></div></div>
+<script src="canli.js"></script>
+<script src="ekran-gorunus.js"></script>
+<script>
+  var alan = document.getElementById("alan"), kutu = document.getElementById("kutu"), yazilar = document.getElementById("yazilar");
+  var adEl = document.getElementById("ad"), degerEl = document.getElementById("deger"), resimEl = document.getElementById("resim");
+  var kimlik = new URLSearchParams(location.search).get("sayac") || "";
+  var gorunus = null, sayac = null, sonDeger = null;
+
+  function gorunusUygula(g) {
+    g = g || {};
+    yongaGorunus(alan, kutu, g);
+    // Kendi resmi (logo): sadece gömülü resim; yeri yazının solu, sağı ya da üstü
+    var res = typeof g.resim === "string" && /^data:image\/(png|jpeg|webp|gif);base64,/.test(g.resim) ? g.resim : "";
+    if (res) { if (resimEl.getAttribute("src") !== res) resimEl.src = res; } else resimEl.removeAttribute("src");
+    var yer = ["sol", "sag", "ust"].indexOf(g.resimYer) >= 0 ? g.resimYer : "sol";
+    kutu.classList.toggle("resimli", !!res);
+    kutu.classList.toggle("resim-sag", !!res && yer === "sag"); kutu.classList.toggle("resim-ust", !!res && yer === "ust");
+    var adYer = ["sol", "sag", "ust", "alt"].indexOf(g.adYer) >= 0 ? g.adYer : "sol";
+    ["sol", "sag", "ust", "alt"].forEach(function (y) { yazilar.classList.toggle("ad-" + y, y === adYer); });
+    adEl.style.display = g.yaziGoster === false ? "none" : "";
+  }
+  function ciz() {
+    if (!gorunus || !sayac) { kutu.classList.remove("acik"); return; }
+    adEl.textContent = String(sayac.ad || "").slice(0, 40);
+    var d = String(sayac.deger);
+    if (sonDeger !== null && d !== sonDeger) { degerEl.classList.remove("oynat"); void degerEl.offsetWidth; degerEl.classList.add("oynat"); }
+    degerEl.textContent = d; sonDeger = d;
+    kutu.classList.add("acik");
+  }
+  // ?deneme=1: sunucuya bağlanmaz; Düzenleyici → Sayaçlar'daki canlı önizleme görünüşü, adı ve değeri postMessage ile yollar
+  if (!yongaOnizleme("sayacOnizleme", function (d) {
+    gorunus = d.gorunus || {}; gorunusUygula(gorunus); sayac = { ad: d.ad, deger: d.deger }; sonDeger = null; ciz();
+  })) {
+    window.yongaCanli({ komut: function (tur, veri) {
+      var x = (veri.liste || []).filter(function (y) { return y.id === kimlik; })[0] || null;
+      if (tur === "sayacGorunus") { gorunus = x ? x.gorunus || {} : null; if (gorunus) gorunusUygula(gorunus); ciz(); }
+      else if (tur === "sayaclar") { sayac = x; ciz(); }
+    } });
+  }
+</script>
+</body>
+</html>

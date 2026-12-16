@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr" class="gorunum-yonga">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e0f"> <!-- tasarim-istisna: tarayıcı çubuğu rengi (tasarim.css --zemin) -->
+<meta name="referrer" content="no-referrer">
+<title data-t="kurulum.js.baslik">yongastream kurulum</title>
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<!-- Ş9 şablonu (TASARIM.md): Karşılama'nın kutusu + Çuvaş şeridi + adım göstergesi; sayfanın kendi stili yok, hepsi motordan -->
+<link rel="stylesheet" href="turkmorfizm/olcu.css">
+<link rel="stylesheet" href="css/tasarim.css">
+<link rel="stylesheet" href="turkmorfizm/turkmorfizm.css">
+<link rel="stylesheet" href="css/temel.css">
+<link rel="stylesheet" href="turkmorfizm/parcalar.css">
+<link rel="stylesheet" href="turkmorfizm/bilesenler.css">
+<link rel="stylesheet" href="css/yonga.css">
+</head>
+<body>
+<main class="karsilama">
+<div class="krs-kutu">
+  <div id="adimGostergesi"></div>
+  <div class="krs-sayfa">
+  <h2 id="baslik" data-t="kurulum.genel.telefonuBaglama">Telefonu bağlama</h2>
+  <p data-t-html="kurulum.genel.panelinTelefondaUygulamaGibi">Panelin telefonda <b>uygulama gibi</b> açılması ve yayın sırasında <b>ekranın kararmaması</b> için bağlantının şifreli olması gerekiyor. Bunun için telefona bir kez, bu bilgisayarın güvenlik sertifikasını yüklüyoruz.</p>
+
+  <p class="krs-not gizli" id="izSatir" data-t="kurulum.js.parmakIziKarsilastir">Telefonda sertifikanın ayrıntısındaki SHA-256 parmak izi (uzun harf-rakam dizisi), bilgisayarda Paneller → Cihazlar → Bağlantı güvenliği satırındakiyle aynı olmalı. Farklıysa yükleme.</p>
+  <p class="krs-not" id="durum" role="status"><span data-t="kurulum.genel.kontrolEdiliyor">Kontrol ediliyor…</span></p>
+
+  <div id="adimlar">
+    <div class="segment" role="tablist">
+      <button data-os="android" data-t="kurulum.genel.android">Android</button>
+      <button data-os="ios" data-t="kurulum.genel.iphoneIpad">iPhone / iPad</button>
+      <button data-os="bilgisayar" data-t="h.genel.bilgisayar">Bilgisayar</button>
+    </div>
+
+    <div class="kart" data-os="android">
+      <h2 data-t="kurulum.genel.android4AdimBir">Android: 4 adım, bir kez</h2>
+      <ol>
+        <li data-t-html="kurulum.genel.asagidakiSertifikayiIndirDugmesi">Aşağıdaki <b>Sertifikayı indir</b> düğmesine bas. Dosya telefonun İndirilenler klasörüne iner. <b>İndirilen dosyaya dokunup açma</b>: öyle açınca Android onu sadece "Wi-Fi sertifikası" olarak yükler ve işe yaramaz. "Ayarlardan yükleyin" gibi bir uyarı çıkarsa Tamam de.</li>
+        <li><span data-t-html="kurulum.genel.ayarlarYeriGit">Telefonun <b>Ayarlar</b> uygulamasından CA sertifikası yükleme yerine git:</span><br>
+          <span data-t-html="kurulum.genel.samsungAyarlarGuvenlikVe"><b>Samsung:</b> Ayarlar → Güvenlik ve gizlilik → Diğer güvenlik ayarları → (aşağı kaydır, "Kimlik bilgisi deposu" başlığı) <b>Cihaz depolama alanından yükle</b> → <b>CA sertifikası</b>.<br>
+          <b>Diğer Android'ler:</b> Ayarlar → Güvenlik → Şifreleme ve kimlik bilgileri → Sertifika yükle → <b>CA sertifikası</b>. Ayarlar'daki arama kutusuna "sertifika yükle" yazmak da işe yarar.</span></li>
+        <li><span data-t-html="kurulum.genel.yineDeYukleDokun"><b>Yine de yükle</b>'ye dokun, ekran kilidi şifreni gir, İndirilenler'den <b>yongastream-sertifika.crt</b> dosyasını seç.</span><br>
+          <span data-t="kurulum.genel.telefondaEkranKilidiPin">Telefonda ekran kilidi (PIN, desen) yoksa Android sertifika yüklemeye izin vermez.</span></li>
+        <li data-t="kurulum.genel.buSayfayaGeriDon">Bu sayfaya geri dön. Sertifikayı görünce kendiliğinden devam eder.</li>
+      </ol>
+    </div>
+
+    <div class="kart gizli" data-os="ios">
+      <h2 data-t="kurulum.genel.iphoneIpad4Adim">iPhone / iPad: 4 adım, bir kez</h2>
+      <ol>
+        <li data-t-html="kurulum.genel.buSayfayiSafariDe">Bu sayfayı <b>Safari</b>'de aç (Chrome'da çalışmaz). <b>Sertifikayı indir</b>'e bas, çıkan soruda <b>İzin Ver</b> de.</li>
+        <li data-t-html="kurulum.genel.ayarlarIAcEn"><b>Ayarlar</b>'ı aç; en üstte <b>Profil indirildi</b> yazar. Ona dokun → <b>Yükle</b> → şifreni gir → <b>Yükle</b>.</li>
+        <li data-t-html="kurulum.genel.ayarlarGenelHakkindaEn"><b>Ayarlar → Genel → Hakkında</b>, en altta <b>Sertifika Güvenilirlik Ayarları</b> → <b>yongastream yerel</b> anahtarını aç.</li>
+        <li data-t-html="kurulum.genel.safariYeDonSertifikayi">Safari'ye dön. Sertifikayı görünce kendiliğinden devam eder. Sonra Paylaş → <b>Ana Ekrana Ekle</b> ile uygulama gibi kullanırsın. Ana ekrandan ilk açtığında bilgisayardaki 8 harfli kodu bir kez daha yaz.</li>
+      </ol>
+    </div>
+
+    <div class="kart gizli" data-os="bilgisayar">
+      <h2 data-t="kurulum.genel.macBaslik">Mac: 4 adım, bir kez</h2>
+      <ol>
+        <li data-t-html="kurulum.genel.pcIndir">Aşağıdaki <b>Sertifikayı indir</b> düğmesine bas.</li>
+        <li data-t-html="kurulum.genel.macEkle"><b>Anahtar Zinciri Erişimi</b> uygulamasını aç (Spotlight'ta ara), <b>oturum açma</b> anahtar zincirini seç ve indirilen dosyayı pencereye sürükle.</li>
+        <li data-t-html="kurulum.genel.macGuven">Listede <b>yongastream yerel</b>'e çift tıkla, <b>Güven</b>'in yanındaki oku aç, en üstteki kutuda <b>Her Zaman Güven</b>'i seç. Pencereyi kapat; Mac sorarsa şifreni gir.</li>
+        <li data-t="kurulum.genel.buSayfayaGeriDon">Bu sayfaya geri dön. Sertifikayı görünce kendiliğinden devam eder.</li>
+      </ol>
+    </div>
+
+    <div class="kart gizli" data-os="bilgisayar">
+      <h2 data-t="kurulum.genel.winBaslik">Windows: 4 adım, bir kez</h2>
+      <ol>
+        <li data-t-html="kurulum.genel.pcIndir">Aşağıdaki <b>Sertifikayı indir</b> düğmesine bas.</li>
+        <li data-t-html="kurulum.genel.winYukle">İndirilen dosyayı aç, <b>Sertifika Yükle</b>'ye bas, <b>Geçerli Kullanıcı</b> seçiliyken <b>İleri</b> de.</li>
+        <li data-t-html="kurulum.genel.winDepo">Depolama alanını kendin seç: <b>Gözat</b> → <b>Güvenilen Kök Sertifika Yetkilileri</b>. Sonuna kadar ilerle, çıkan soruda <b>Evet</b> de.</li>
+        <li data-t="kurulum.genel.buSayfayaGeriDon">Bu sayfaya geri dön. Sertifikayı görünce kendiliğinden devam eder.</li>
+      </ol>
+    </div>
+
+    <div class="krs-alt">
+      <a class="dugme ana" id="indir" href="/yongastream-sertifika.crt" download data-t="kurulum.genel.sertifikayiIndir">Sertifikayı indir</a>
+      <button class="dugme" id="kontrol" data-t="kurulum.genel.yukledimKontrolEt">Yükledim, kontrol et</button>
+    </div>
+
+    <div class="kart">
+      <h2 data-t="kurulum.genel.buSertifikaNeYapar">Bu sertifika ne yapar?</h2>
+      <p data-t-html="kurulum.genel.sadeceTelefonunBuBilgisayarla">Sadece telefonun <b>bu bilgisayarla</b> şifreli konuşmasını sağlar. Ev ağı adresleriyle sınırlıdır: internetteki hiçbir site için geçerli değildir, telefonun başka bağlantılarını göremez ve değiştiremez. İstediğin zaman telefonun ayarlarından (Güvenilen kimlik bilgileri / Profiller) silebilirsin.</p>
+    </div>
+
+    <p class="krs-not" id="sifresizSatir"><span data-t="kurulum.genel.sertifikaIstemiyorsan">Sertifika yüklemek istemiyorsan</span> <a id="sertifikasiz" href="/?sertifikasiz=1" data-t="kurulum.genel.sifresizDevamEt">şifresiz devam et</a>. <span data-t="kurulum.genel.sifresizSonuc">O zaman panel sadece durumu gösterir: düğmeler çalışmaz, ayar değişmez, uygulama olarak kurulmaz ve ekran kendi kendine kararabilir.</span></p>
+  </div>
+  </div>
+</div>
+</main>
+<script src="js/isletim-turu.js"></script>
+<script src="dil/dil.js"></script>
+<script src="turkmorfizm/dil.js"></script>
+<script src="turkmorfizm/simgeler.js"></script>
+<script src="turkmorfizm/motifler.js"></script>
+<script src="turkmorfizm/parcalar.js"></script>
+<script src="turkmorfizm/parcalar-durum.js"></script>
+<script src="turkmorfizm/parcalar-girdi.js"></script>
+<script src="turkmorfizm/parcalar-pencere.js"></script>
+<script src="turkmorfizm/parcalar-panel.js"></script>
+<script src="turkmorfizm/parcalar-duzen.js"></script>
+<script src="turkmorfizm/parcalar-bilgisayar.js"></script>
+<script>
+(function () {
+  // Eşleştirme kodu adresin "#" sonrasında gelir: tarayıcı onu sunucuya göndermez (şifresiz istekte ağdan okunamaz)
+  var kod = new URLSearchParams(location.hash.slice(1)).get("eslestir");
+  var port = 8788, hedef = null, bitti = false, deneme = null;
+  // ?yeni=1: sertifika yenileme (sunucu/sertifika.js geçiş). Telefon eski sertifikayla uygulamayı açabiliyor; yeni sertifika yüklenir,
+  // kurulum portundaki şifreli adresle denenir, sonra uygulamaya dönülür.
+  var yeni = new URLSearchParams(location.search).get("yeni") === "1";
+  // Kod adreste kalmasın (ekran görüntüsü, geçmiş)
+  try { if (kod) history.replaceState(null, "", location.pathname); } catch (e) {}
+  if (kod) document.getElementById("sertifikasiz").href = "/?sertifikasiz=1#eslestir=" + encodeURIComponent(kod);
+
+  var gosterge = Parca.adimGostergesi({ sayi: 2, secili: 0 }); document.getElementById("adimGostergesi").replaceWith(gosterge);
+  function durum(tur, metin) {
+    var d = document.getElementById("durum");
+    d.className = "krs-not" + (tur === "iyi" ? " p-yazi-iyi" : tur === "kotu" ? " p-yazi-kotu" : ""); d.lastChild.textContent = metin;
+    if (tur === "iyi") gosterge.sec(1);
+  }
+  function osSec(os) {
+    document.querySelectorAll("[data-os]").forEach(function (e) {
+      if (e.tagName === "BUTTON") e.classList.toggle("secili", e.dataset.os === os);
+      else e.classList.toggle("gizli", e.dataset.os !== os);
+    });
+  }
+  osSec(isletimTuru());
+  document.querySelectorAll(".segment button").forEach(function (b) { b.onclick = function () { osSec(b.dataset.os); }; });
+
+  // Sertifika yüklü mü? Şifreli adrese istek at: telefon sertifikaya güveniyorsa istek geçer, güvenmiyorsa hata verir.
+  function kontrol(elle) {
+    if (bitti) return;
+    durum("", T("kurulum.genel.kontrolEdiliyor"));
+    var url = (deneme || "https://" + location.hostname + ":" + port) + "/saglik?t=" + Date.now();
+    var zaman = new Promise(function (_, red) { setTimeout(function () { red(new Error("zaman aşımı")); }, 4000); }); // dil-tr
+    Promise.race([fetch(url, { mode: "no-cors", cache: "no-store" }), zaman]).then(function () {
+      bitti = true;
+      durum("iyi", T("kurulum.js.yuklu"));
+      document.getElementById("adimlar").classList.add("gizli");
+      setTimeout(function () { location.replace(hedef); }, 700);
+    }, function () {
+      durum("kotu", elle ? T("kurulum.js.gorunmuyor") : T("kurulum.js.yukluDegil"));
+    });
+  }
+
+  fetch("/kurulum-bilgi.json", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return {}; }).then(function (b) {
+    if (b.httpsPort) port = b.httpsPort;
+    if (yeni && b.gecis && b.port) {
+      if (location.protocol !== "https:") {
+        // Yeni sertifika şifresiz yoldan inmez (aynı ağda araya giren biri dosyayı değiştiremesin): telefon eski sertifikaya hâlâ
+        // güveniyorsa aynı sayfa şifreli adresten açılır; güvenmiyorsa (bu telefon hiç kurulmamış) normal kurulum sürer
+        var sifreli = "https://" + location.hostname + ":" + port;
+        var sure = new Promise(function (_, red) { setTimeout(function () { red(new Error("timeout")); }, 4000); });
+        Promise.race([fetch(sifreli + "/saglik?t=" + Date.now(), { mode: "no-cors", cache: "no-store" }), sure]).then(function () {
+          location.replace(sifreli + "/kurulum.html?yeni=1");
+        }, function () { kontrol(false); });
+        hedef = sifreli + "/";
+        return;
+      }
+      document.getElementById("baslik").textContent = T("kurulum.js.yeniBaslik");
+      document.getElementById("sifresizSatir").classList.add("gizli");
+      deneme = "https://" + location.hostname + ":" + b.port;
+      document.getElementById("indir").setAttribute("href", "/yongastream-sertifika-yeni.crt"); // sadece şifreli adresten ve geçiş varken
+    } else if (yeni) {
+      // Geçiş bitmiş, telefon yeni sertifikayı kaçırmış: sertifika mecburen şifresiz adresten iner; parmak izi karşılaştırılır
+      document.getElementById("baslik").textContent = T("kurulum.js.yeniBaslik");
+      document.getElementById("izSatir").classList.remove("gizli");
+    }
+    hedef = "https://" + location.hostname + ":" + port + "/" + (kod ? "#eslestir=" + encodeURIComponent(kod) : "");
+    kontrol(false);
+  });
+  document.getElementById("kontrol").onclick = function () { kontrol(true); };
+  // Ayarlardan geri dönünce kendiliğinden tekrar bak
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && hedef) kontrol(false); });
+})();
+</script>
+</body>
+</html>

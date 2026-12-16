@@ -1,0 +1,103 @@
+/* Türkmorfizm · gosterim.css · Canlı gösterim (Parca.gosterim, gosterim.js; TASARIM.md 7d "Canlı gösterim").
+   Sahne programın kendi parçalarıyla çizilir; buradakiler sadece oynatıcı (el, vurgu, söz, adım düğmeleri, numaralı resimler) ve sahne
+   kurarken tekrar eden küçük maket kutuları (bilgisayar penceresi, telefon ekranı, düğme ızgarası, boş kare, QR, menü). Renk/ölçü jetondan.
+   Yükleme: parcalar.css'ten sonra. */
+.p-gos { position: relative; display: flex; flex-direction: column; gap: var(--a2); min-width: 0; }
+/* Sahne görünür yüksekliğe sığmıyorsa parçalar orantılı küçülür (--gos-olcek, gosterim.js parcaBoyuOlc); el gerçek boyunda kalır */
+.p-gos-sahne > :not(.p-gos-imlec) { zoom: var(--gos-olcek, 1); }
+/* Parça boyu ölçümü (gosterim.js parcaBoyuOlc): sahnenin görünmez kopyası, aynı genişlikte, akışı etkilemez */
+.p-gos-sahne.p-gos-olcum { position: absolute; left: 0; right: 0; top: 0; visibility: hidden; }
+.p-gos-sahne { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--a3);
+  min-height: calc(200 * var(--u)); padding: var(--a3); box-sizing: border-box; background: var(--yuzey2); border: var(--kenar-cizgi);
+  border-radius: var(--kose-4); font-size: var(--boy-3); user-select: none; -webkit-user-select: none; }
+/* Ölçü sondası: ölçü birimi (--u) cinsinden bir uzunluğu px'e çevirmek için (gosterimler.js gsPx) */
+.p-gos-sonda { position: absolute; visibility: hidden; pointer-events: none; }
+/* Eski tarayıcıda inert yoksa da sahneye tıklama/dokunma geçmez */
+.p-gos-sahne { pointer-events: none; }
+/* Oynatıcı durmuşken (duraklatıldı, bitti) sahnedeki sürekli hareketler de durur (dönen yıldız, nabız) */
+.p-gos:not(.oynuyor) .p-gos-sahne *, .p-gos:not(.oynuyor) .p-gos-sahne *::before, .p-gos:not(.oynuyor) .p-gos-sahne *::after { animation-play-state: paused !important; }
+/* Sahnede sonra beliren öğeler hidden ile bekler (maket sınıflarının display'i onu ezmesin) */
+.p-gos-sahne [hidden] { display: none !important; }
+.p-gos-soz { margin: 0; font-size: var(--boy-4); line-height: var(--satir-rahat); min-height: calc(2 * var(--satir-rahat) * 1em); }
+.p-gos-denetim { display: flex; align-items: center; gap: var(--a2); flex-wrap: wrap; }
+.p-gos-nolar { display: flex; flex-wrap: wrap; gap: var(--a1); flex: 1 1 auto; min-width: 0; }
+.p-gos-no { font-variant-numeric: tabular-nums; }
+.p-gos-no.gecti { color: var(--soluk); }
+.p-gos-no.secili { background: var(--vurgu-dolgu); color: var(--vurgu-dolgu-yazi); }
+
+/* El (imleç): sahnenin sol üstünden hesaplanan yere kayar (gosterim.js yerlestir); parmak ucu noktanın üstünde. Basınca halka çıkar. */
+.p-gos-imlec { position: absolute; left: 0; top: 0; z-index: 5; width: 0; height: 0; pointer-events: none; color: var(--yazi);
+  transition: transform calc(var(--sure-4) * 2) var(--egri-cik); }
+.p-gos-imlec.gecissiz { transition: none; }
+/* El: işaret parmağı (simge "isaretParmak"); beyaz dolgu + koyu çizgi + gölge: her temada zeminden ayrılır. Boyu --gos-el; parmak ucu
+   (çizimde 9.5, 3 / 24) imlecin noktasında. Basınca el biraz küçülür (parmak ucundan), basılan yerde halka çıkar. */
+.p-gos-imlec { --gos-el: calc(34 * var(--u)); }
+.p-gos-imlec > svg { position: absolute; width: var(--gos-el); height: var(--gos-el); left: calc(var(--gos-el) * -9.5 / 24); top: calc(var(--gos-el) * -3 / 24);
+  fill: var(--ustune-acik); color: var(--ustune-koyu); stroke-width: 1.6; transform-origin: calc(9.5 / 24 * 100%) calc(3 / 24 * 100%);
+  filter: drop-shadow(0 calc(1 * var(--u)) calc(2 * var(--u)) var(--kara-3)); transition: transform var(--sure-1) var(--egri-cik); }
+.p-gos-imlec.basili > svg { transform: scale(.86); }
+.p-gos-imlec.tutuyor > svg { transform: scale(.82); }
+.p-gos-halka { position: absolute; width: calc(30 * var(--u)); height: calc(30 * var(--u)); left: calc(-15 * var(--u)); top: calc(-15 * var(--u));
+  border-radius: 50%; border: calc(2 * var(--uc)) solid var(--vurgu); background: color-mix(in srgb, var(--vurgu) 18%, transparent); opacity: 0; transform: scale(.4);
+  transition: opacity var(--sure-2), transform var(--sure-2) var(--egri-cik); }
+.p-gos-imlec.basili .p-gos-halka { opacity: 1; transform: scale(1); }
+.p-gos-imlec.tutuyor .p-gos-halka { animation: p-gos-tut calc(var(--sure-4) * 3) linear forwards; }
+@keyframes p-gos-tut { from { transform: scale(1); } to { transform: scale(1.7); background: color-mix(in srgb, var(--vurgu) 35%, transparent); } }
+/* Sürüklenen öğenin kopyası elin altında */
+/* Boyu ve yeri gosterim.js verir (asıl öğenin boyu, elin altında ortalı); sahne küçültülmüşse kopya da aynı oranda */
+.p-gos-tasinan { position: absolute; box-sizing: border-box; zoom: var(--gos-olcek, 1); opacity: var(--surukle-opaklik); transform: scale(.9) rotate(-2deg); pointer-events: none;
+  box-shadow: var(--golge-3); overflow: hidden; }
+/* Kopya liste kutusunun dışında: iç boşluğu farklı olabilir, ad tek satırda kalsın (kelime ortadan bölünmesin) */
+.p-gos-tasinan * { white-space: nowrap; }
+.p-gos-vurgu { outline: calc(2 * var(--uc)) solid var(--vurgu); outline-offset: calc(2 * var(--uc)); }
+.p-gos-basildi { transform: scale(var(--cokme)); transition: transform var(--sure-1); }
+
+/* "Hareketi azalt": numaralı adım resimleri */
+.p-gos-resimler { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--a3);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(280 * var(--u))), 1fr)); }
+.p-gos-resim { display: flex; flex-direction: column; gap: var(--a15); min-width: 0; }
+.p-gos-resim .p-gos-soz { min-height: 0; font-size: var(--boy-3); }
+.p-gos-no-rozet { display: inline-grid; place-items: center; min-width: calc(22 * var(--u)); height: calc(22 * var(--u)); margin-right: var(--a15);
+  border-radius: var(--kose-2); background: var(--vurgu-dolgu); color: var(--vurgu-dolgu-yazi); font-weight: var(--kalin-kalin); font-variant-numeric: tabular-nums; }
+
+/* ---- Sahne maketleri (sahneyi kuran sayfa bunlarla dizer; içleri Parca.* parçaları) ---- */
+/* Bilgisayar penceresi: üstte Parca.pencereCubugu({ gomulu: true }), altında .p-gos-masa-ic */
+.p-gos-masa { display: flex; flex-direction: column; flex: 1 1 calc(190 * var(--u)); max-width: calc(320 * var(--u)); min-width: 0;
+  background: var(--zemin); border: var(--kenar-cizgi); border-radius: var(--kose-3); overflow: hidden; }
+.p-gos-masa-ic { display: flex; flex-direction: column; gap: var(--a2); padding: var(--a2); min-width: 0; }
+.p-gos-masa-ic .kart { display: flex; flex-direction: column; align-items: flex-start; gap: var(--a15); margin: 0; padding: var(--a2); }
+.p-gos-masa-ic .kart > * { max-width: 100%; }
+.p-gos-masa-ic .kart > h2 { margin: 0; }
+/* Maketteki seçim (Parca.secim) dar ekranda yana kaymaz, alt satıra iner: sahnede kaydırılamaz, yana kaçan seçenek kesik görünürdü (M3) */
+.p-gos-sahne .segment { flex-wrap: wrap; overflow: visible; max-width: 100%; }
+.p-gos-sahne .segment button { flex: 1 1 auto; min-width: 0; }
+/* Telefon ekranının içi (Parca.sanalCihaz({ icerik })): gerçek telefon ekranı oranında (--tel-oran = en / boy, gosterim sayfası verir;
+   M3: eskiden 136×200 küt kutuydu, köşesi de küçültülmemiş 34 px'lik kasa köşesiydi, telefon yuvarlak görünüyordu). En --tel-en (--u cinsinden). */
+.p-gos-tel { --tel-en: 128; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--a15); box-sizing: border-box;
+  width: calc(var(--tel-en) * var(--u)); aspect-ratio: var(--tel-oran, 390 / 844); min-height: 0; padding: var(--a15); background: var(--zemin); }
+/* Düğme ızgarası: panel düğmeleri (Parca.panelDugmesi) ve boş kareler; --sut sütun sayısı. İki sütun telefon ekranının içine tam sığar
+   (2 × 56 + ara = 128 − iki yan boşluk); düğme içi boşluğu dar tutulur ki ad kelimenin ortasından bölünmesin ("Mikrofo n") */
+.p-gos-izgara { --kare: calc(56 * var(--u)); display: grid; grid-template-columns: repeat(var(--sut, 2), var(--kare)); gap: var(--a1); justify-content: center; }
+.p-gos-izgara.sut-3 { --sut: 3; }
+.p-gos-izgara > * { width: var(--kare); height: var(--kare); box-sizing: border-box; }
+.p-gos-izgara > .tus { padding: var(--a0); }
+.p-gos-bos { border: 1px dashed var(--cizgi-guclu); border-radius: var(--kose-tus); }
+/* Tek büyük panel düğmesi (topuz gibi içi dolu düğmeler); telefon ekranının içini (128 − iki yan boşluk) doldurur */
+.p-gos-tek { --kare: calc(116 * var(--u)); width: var(--kare); height: calc(var(--kare) * 1.3); }
+/* QR maketi: simge("izgara") beyaz zeminde (gerçek QR'ı sunucu çizer; gösterim sunucuya gitmez) */
+.p-gos-qr { display: grid; place-items: center; width: calc(56 * var(--u)); aspect-ratio: 1; border-radius: var(--kose-2); background: var(--qr-zemin); color: var(--siyah); }
+.p-gos-qr > svg { width: 70%; height: 70%; }
+/* Telefonda kamera görüntüsü ve gelen bağlantı/bildirim */
+.p-gos-kamera { display: grid; place-items: center; width: 100%; flex: 1 1 auto; border-radius: var(--kose-2); background: var(--kara-4); color: var(--ustune-acik); }
+.p-gos-kamera > svg { width: var(--simge-3); height: var(--simge-3); }
+.p-gos-kamera .p-gos-qr { outline: calc(2 * var(--uc)) dashed var(--ustune-acik); outline-offset: var(--a1); }
+.p-gos-cip { display: flex; align-items: center; gap: var(--a1); max-width: 100%; padding: var(--a1) var(--a15); box-sizing: border-box; border-radius: var(--kose-2);
+  background: var(--yuzey); color: var(--yazi); font-size: var(--boy-2); font-weight: var(--kalin-orta); overflow-wrap: anywhere; }
+.p-gos-cip > svg { flex: none; width: var(--simge-1); height: var(--simge-1); }
+/* Başka programın menüsü (OBS gibi): menü çubuğu, açılan liste */
+.p-gos-menu-cubugu { display: flex; gap: var(--a1); flex-wrap: wrap; color: var(--soluk); }
+.p-gos-menu-cubugu > span { padding: var(--a0) var(--a15); border-radius: var(--kose-1); }
+.p-gos-menu { display: flex; flex-direction: column; gap: var(--a0); padding: var(--a1); background: var(--yuzey); border: var(--kenar-cizgi); border-radius: var(--kose-2); }
+.p-gos-menu > span { padding: var(--a1) var(--a15); border-radius: var(--kose-1); }
+.p-gos-satirlar { display: flex; flex-direction: column; gap: var(--a1); min-width: 0; }
+.p-gos-satirlar .p-satir { padding: var(--a1) var(--a15); min-height: 0; }

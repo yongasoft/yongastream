@@ -1,0 +1,354 @@
+/* Türkmorfizm 1.0.0 · turkmorfizm.css · TEMALAR, GÖREV RENKLERİ, MOTİFLER (ortak kütüphane; BENIOKU.md)
+   Türk dünyası motiflerinin işlevli kullanıldığı tasarım dili. Programdan bağımsızdır: başka programlara da
+   klasör olarak olduğu gibi kopyalanabilir. Programın ölçü tabanından (css/tasarim.css: ölçek motoru --u, --a1…, --boy-1…, --kose-taban-1…,
+   --ak-1…, --kara-1…, --ustune-acik, --ustune-koyu) SONRA yüklenir. Bileşen kuralları bilesenler.css, hazır parçalar parcalar.js/parcalar.css.
+   Temalar html'de data-tema="koyu|oled|gece|acik" + .gorunum-yonga; "Sade koyu" = data-tema="koyu" + .gorunum-sade.
+   Bir kutuya da .gorunum-yonga.tema-acik / .tema-oled / .tema-gece konabilir (vitrin). Değerleri değiştiren önce vitrin.html'de ölçer. */
+
+/* ===================== 3d. YONGA = TÜRKMORFİZM (VARSAYILAN GÖRÜNÜM; index.html açılışta html'e .gorunum-yonga koyar) =====================
+   Türk dünyası motiflerinin işlevli kullanıldığı tasarım dili (TASARIM.md → "Türkmorfizm"). Dört tema aynı ailenin yüzleri:
+   Koyu (varsayılan), Açık (pirinç kâğıdı), OLED (simsiyah zemin, belirgin kartlar), Lacivert gece. Sade koyu ayrı görünüm (3b).
+   Tema html'de data-tema="koyu|acik|oled|gece" (ortak.js zeminUygula); bir kutuya da .tema-acik / .tema-oled / .tema-gece konabilir (vitrin).
+   Bileşen kuralları css/yonga.css'te (en son yüklenen stil). Tema rengi (--vurgu) yüzeylere çok az siner (aşağıdaki @supports bloğu).
+   Ölçüm (araclar yok; vitrin-yonga.html "Kontrast" bölümü canlı ölçer): koyu/OLED/gece yazı 10:1+, soluk 7:1+ (kart içinde), silik 5.4:1+,
+   giriş kenarı/simge 3:1+; açık yazı 13:1+, soluk 7:1+, silik 5:1+, kenar 3:1+. Pastel tema renkleri koyu yazıyla 7.3:1+. */
+.gorunum-yonga {
+  /* Varsayılan tema rengi: Adaçayı (kullanıcı kendi rengini seçince programın yazdığı değer bunu ezer) */
+  --vurgu: #9CC5AC; --vurgu-yazi: var(--ustune-koyu);
+  --vurgu-metin: #B8D8C4; --vurgu-cizgi: var(--vurgu-metin); /* renk karışımı desteklenmeyen tarayıcı için; aşağıda tema renginden türetilir */
+  /* Ana renkli dolgu (ana düğme, açık anahtar): koyu temalarda tema renginin kendisi; açık temada koyulaştırılmış tonu (beyaz yazı) */
+  --vurgu-dolgu: var(--vurgu); --vurgu-dolgu-yazi: var(--vurgu-yazi);
+  /* Tema rengi örnekleri (vitrin): pastel takım; adlar TASARIM.md "Türkmorfizm" ve ortak.js TEMA_RENKLERI */
+  --y-tema-adacayi: #9CC5AC; --y-tema-turkuaz: #7FC8C4; --y-tema-cini: #8FB3DE; --y-tema-mercan: #EFA08C; --y-tema-gulkurusu: #D9A3A8;
+  --y-tema-lal: #E0868F; --y-tema-lavanta: #B7A6DA; --y-tema-ihlamur: #C5D394; --y-tema-fistiki: #A6D28C; --y-tema-ayva: #E8C474;
+  /* Güçlü takım (P2): sert, doygun tarihsel aileler; parlaklık eşit (L≈.15): beyaz yazı 5.2:1, koyu zemin ≥3.2:1, açık kart ≥5:1 */
+  --y-tema-civit: #5366C1; --y-tema-semerkant: #2071A9; --y-tema-halic: #1E7B5A; --y-tema-kokboya: #CD2B37;
+  --y-tema-bakir: #A3592A; --y-tema-ceviz: #91613E; --y-tema-kursun: #646D77; --y-tema-patlican: #9E4F97;
+  /* Taban tonlar (tema rengi karışmadan önce): zemin → kart → kart içi → üzerine gelme; açılanlar (pencere, çekmece) ayrı katman */
+  /* Koyu = "Kara Yer" bazalt + kündekari ceviz: sıcak kömür zemin, ceviz tonlu kartlar, ince sıcak çerçeve; desen ceviz/varak tonu (P2) */
+  --y-zemin: #1C1A18; --y-yuzey: #2A2724; --y-yuzey2: #34302C; --y-yuzey3: #3E3934; --y-ust: #2F2B27; --y-girdi: #221F1C; --y-cizgi: #3D3833;
+  --zemin: var(--y-zemin); --yuzey: var(--y-yuzey); --yuzey2: var(--y-yuzey2); --yuzey3: var(--y-yuzey3); --girdi: var(--y-girdi); --cizgi: var(--y-cizgi);
+  --yuzey-ust: var(--y-ust);
+  --cizgi-guclu: #8A8178; --kayit: #161412;
+  /* Yazı ≥7:1 (koyu temalar kuralı), simge/kenar ≥3:1 (ölçülen: yazı 11.5, soluk 8.1, silik 5.1, kenar 3.9) */
+  --yazi: #F4F0EA; --soluk: #D3CBC0; --silik: #B5ACA0;
+  /* Görev renkleri (P2; her rol tarihsel bir aileden, Açık ve Koyu için ayrı ton; kart içinde yazı ≥4.5:1 ölçüldü):
+     hata/CANLI = İznik mercan kırmızısı · başarı/kaydedildi = Haliç zümrüdü · uyarı = cehri sarısı · bilgi = çivit · Sahip = tezhip varak altını.
+     Ana eylem = tema rengi (--vurgu-dolgu). Eski adlar (--kirmizi, --sari, --durum-*) bunlara bağlı. */
+  --gorev-hata: #F2897E; --gorev-basari: #6CC59B; --gorev-uyari: #E6BE5A; --gorev-bilgi: #9AAEEC; --gorev-sahip: #E3C878;
+  --kirmizi: var(--gorev-hata); --sari: var(--gorev-uyari);
+  --simge-renk: var(--soluk);   /* çubuk/menü simgeleri: koyuda sönük değil (≥7:1) */
+  --hata-zemin: #45282A; --hata-yazi: #FFD8DA; --hata-cizgi: #63383B;
+  --golge: rgba(0,0,0,.45); --perde: rgba(10,13,12,.6); --perde-hafif: rgba(10,13,12,.46);
+  /* İşlem renkleri: anlam aynı, Türkmorfizm tonları (beyaz yazı 4.5:1+, mola koyu yazı) */
+  --islem-yayin: #B5464B; --islem-kayit: #A5573A; --islem-oyun: #3E6690; --islem-mola: #D9B062;
+  --islem-sohbet: #6F5A96; --islem-sahne: #2F7468; --islem-notr: #3A4341;
+  --tus-zemin: var(--islem-notr);
+  --durum-yayinda: #B5464B; --durum-kayit: #B5464B; --durum-nokta: #E5675F; --durum-onizleme: #4E9A6A;
+  --durum-kapali-1: #8A2A31; --durum-kapali-2: #9C333A; --sari-dolgu: var(--islem-mola);
+  --durum-iyi: var(--gorev-basari); --durum-dikkat: var(--gorev-uyari); --durum-sorun: var(--gorev-hata);
+  /* Köşeler: kart 16, pencere 20 (Orta çarpanıyla biraz daha az yuvarlak) */
+  --kose-taban-2: 8; --kose-taban-3: 12; --kose-taban-4: 16; --kose-taban-5: 20; --kose-taban-6: 28;
+  /* Derinlik: kartın üst kenarında ince ışık + yumuşak derin gölge (önceki harman) */
+  --y-kart-golge: inset 0 0 0 1px rgba(255,236,210,.06), inset 0 1px 0 rgba(255,236,210,.08), 0 0 0 1px rgba(0,0,0,.28), 0 8px 22px -12px rgba(0,0,0,.6);
+  --y-ust-golge: inset 0 1px 0 rgba(255,236,210,.09), 0 0 0 1px rgba(255,236,210,.06), 0 30px 70px -20px rgba(0,0,0,.65);
+  /* Mukarnas katmanları (P2): en fazla 3 ölçülü ışık-gölge basamağı, gelişigüzel gölge yok.
+     1 = kart/yüzey (--y-kart-golge; kündekari: ince ışık çerçeve + dışta koyu derz, kart zemine "oturur")
+     2 = yüzen (bildirim, ipucu, açılır menü: --y-yuzen-golge) · 3 = pencere/çekmece (--y-ust-golge). Basamak büyüdükçe gölge derinleşir. */
+  --y-yuzen-golge: inset 0 1px 0 rgba(255,236,210,.1), 0 0 0 1px rgba(0,0,0,.35), 0 14px 30px -12px rgba(0,0,0,.65);
+  --y-secili-isik: 0 0 0 0 transparent;   /* seçili öğenin renkli ışığı (OLED'de belirgin) */
+  /* Seçili hap (bölmeli seçim, sekme, sayfa): gölge kaydırmasız (dikeyde 0), yuvasında optik olarak tam ortalı görünür (karar 8.12) */
+  --y-hap-golge: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(0,0,0,.22), 0 0 5px rgba(0,0,0,.3);
+  --y-yuva-golge: inset 0 0 0 1px rgba(0,0,0,.18);
+  --dugme-golge: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 6px -3px rgba(0,0,0,.5);
+  --tus-kabarti: inset 0 1px 0 var(--ak-2), inset 0 -2px 0 var(--kara-1);
+  /* Panel düğmesi: üst ışık + içe çöken basış (çini sırrı parlaklığı YOK) */
+  --tus-ust-isik: linear-gradient(180deg, rgba(255,255,255,.13), transparent 45%);
+  --tus-golge: inset 0 1px 0 rgba(255,255,255,.2), inset 0 -10px 20px -12px rgba(0,0,0,.3), 0 10px 22px -12px rgba(0,0,0,.5);
+  --tus-basili: inset 0 3px 8px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.12);
+  /* Sinyal çizgisi (liste satırında seçili): ince parlak çizgi */
+  --sinyal: var(--vurgu-metin);
+  --sinyal-kalin: 2px;
+  --sinyal-boy: 42%;
+  --sinyal-isik: rgba(156,197,172,.3);
+  --sinyal-canli: var(--ak-6);
+  --sure-sinyal: 2.6s;
+  /* Cam: sadece üstte açılanlarda (pencere, Panel merkezi, bildirim, ipucu, menü balonu) */
+  --cam-bulanik: 18px; --cam-doygun: 1.25;
+  /* Derinlik: önde bir şeye bakarken arkanın hafif bulanıklığı (Parca.uzerindeOnizleme) */
+  --derinlik-bulanik: 3px;
+  --cam-zemin: var(--yuzey-ust);
+  --cam-zemin-yogun: var(--yuzey-ust);
+  /* Yan menü balonu (sıvı cam) ve yaylı açılış */
+  --egri-yay: cubic-bezier(.34, 1.56, .64, 1);
+  --balon-zemin: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.04));
+  --balon-golge: inset 0 1px 1px rgba(255,255,255,.22), inset 0 -2px 4px rgba(0,0,0,.25), 0 0 0 1px rgba(255,255,255,.08), 0 8px 18px -8px rgba(0,0,0,.7);
+  --balon-secili-zemin: linear-gradient(145deg, color-mix(in srgb, var(--vurgu) 34%, rgba(255,255,255,.08)), color-mix(in srgb, var(--vurgu) 10%, transparent));
+  /* Üstüne gelince beliren balon (I10): tema renginde, seçiliden hafif */
+  --balon-ustune-zemin: linear-gradient(145deg, color-mix(in srgb, var(--vurgu) 22%, rgba(255,255,255,.08)), color-mix(in srgb, var(--vurgu) 6%, transparent));
+  --balon-secili-golge: inset 0 1px 1px rgba(255,255,255,.25), 0 0 0 1px color-mix(in srgb, var(--vurgu) 40%, transparent), 0 6px 20px -6px var(--sinyal-isik);
+  /* Arka plan deseni (sekizgen çini + kündekari): rengi ve opaklığı temaya göre; Ayarlar → Görünüm → Desen kapalıysa html.desen-yok */
+  --desen-renk: #C8A57A; --desen-opak: .07;
+  /* Desen boyu yazı boyutu seçimiyle büyümez (TASARIM.md 3a): cihaz birimi --uc, arayüz ölçeğinden bağımsız */
+  --desen-boy: calc(96 * var(--uc));
+}
+.gorunum-yonga.tema-acik, html[data-tema="acik"].gorunum-yonga {
+  /* Açık = "Ak Keçe" (sıcak kuvars beyazı, mat keçe) + çini mavisi: varsayılan tema rengi çini mavisi, desen çini mavisi tonunda */
+  --vurgu: #8FB3DE; --vurgu-yazi: var(--ustune-koyu);
+  --y-zemin: #ECE8DE; --y-yuzey: #FCFAF5; --y-yuzey2: #F3EFE6; --y-yuzey3: #E8E3D8; --y-ust: #FDFBF7; --y-girdi: #F7F4EC; --y-cizgi: #DDD7CA;
+  --cizgi-guclu: #857F74; --kayit: #F7F4EC;
+  --yazi: #1E1C19; --soluk: #46413A; --silik: #5E584F;
+  --gorev-hata: #B03A2E; --gorev-basari: #186A48; --gorev-uyari: #82600E; --gorev-bilgi: #3A4E9E; --gorev-sahip: #74581C; --kirmizi: var(--gorev-hata); --sari: var(--gorev-uyari);
+  --simge-renk: var(--soluk);
+  /* Bağlı durum simgesi (13.12 gece; Açık ve Beyaz): görev yeşili gri simgelerle aynı koyulukta kalıyordu (1.2–1.5). Simge grafik öğe:
+     zeminle ≥3 (WCAG 1.4.11; Parca.durumRengi açık zeminde bu eşikle ayarlar), gri simgeyle ≥2 (KN-4 ölçer). Koyu temalar görev yeşilinde kalır. */
+  --durum-simge-iyi: #219150;
+  --hata-zemin: #F8E5E3; --hata-yazi: #74201F; --hata-cizgi: #EBC4C0;
+  --golge: rgba(60,55,40,.16); --perde: rgba(40,38,30,.32); --perde-hafif: rgba(40,38,30,.22);
+  --vurgu-metin: #3F5A7A; --vurgu-cizgi: var(--vurgu-metin);
+  --vurgu-dolgu: var(--vurgu-metin); --vurgu-dolgu-yazi: var(--ustune-acik);
+  --islem-notr: #4A524E;
+  --y-kart-golge: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(60,55,40,.08), 0 8px 22px -14px rgba(60,55,40,.3);
+  --y-yuzen-golge: inset 0 1px 0 #FFFFFF, 0 0 0 1px rgba(60,55,40,.1), 0 14px 30px -14px rgba(60,55,40,.38);
+  --y-ust-golge: inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(60,55,40,.06), 0 30px 60px -24px rgba(60,55,40,.35);
+  --dugme-golge: inset 0 1px 0 rgba(255,255,255,.3), 0 2px 6px -3px rgba(60,55,40,.45);
+  --y-hap-golge: inset 0 1px 0 #FFFFFF, 0 0 0 1px rgba(60,55,40,.1), 0 0 5px rgba(60,55,40,.14);
+  --y-yuva-golge: inset 0 0 0 1px rgba(60,55,40,.08);
+  --tus-golge: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -10px 20px -12px rgba(0,0,0,.25), 0 10px 22px -12px rgba(60,55,40,.45);
+  --sinyal-isik: rgba(79,138,108,.22);
+  --balon-zemin: linear-gradient(150deg, rgba(255,255,255,.95) 10%, rgba(226,224,216,.92));
+  --balon-golge: inset 0 1px 1px #FFFFFF, inset 0 -3px 6px rgba(60,55,40,.1), 0 0 0 1px rgba(60,55,40,.08), 0 8px 18px -6px rgba(60,55,40,.42);
+  --balon-secili-zemin: linear-gradient(150deg, color-mix(in srgb, var(--vurgu) 26%, #FFFFFF) 10%, color-mix(in srgb, var(--vurgu) 42%, #E9E7E0));
+  --balon-ustune-zemin: linear-gradient(150deg, color-mix(in srgb, var(--vurgu) 14%, #FFFFFF) 10%, color-mix(in srgb, var(--vurgu) 26%, #E9E7E0));
+  --balon-secili-golge: inset 0 1px 1px rgba(255,255,255,.9), inset 0 -3px 6px rgba(40,70,55,.12), 0 0 0 1px color-mix(in srgb, var(--vurgu) 40%, transparent), 0 8px 18px -6px var(--sinyal-isik);
+  /* Açık zeminde ince koyu çizgi koyudaki açık çizgiden daha zor seçilir: opaklık koyudakinin iki katından fazla (yazılar kartta, etkilenmez) */
+  --desen-renk: #2F5D8A; --desen-opak: .1;
+}
+/* Beyaz (Z7 C5, 12.12.2026) = Açık temanın nötr eşi: düz beyaz kart, açık gri zemin, sıcak ton yok; tema rengi yüzeylere sinmez.
+   html'de data-tema="acik" + .tema-beyaz (Sade koyu gibi): Açık'ın bütün kuralları (yazı, görev renkleri, açık zemin kalıpları) geçerli,
+   burada sadece yüzey, yazı tonu, gölge ve desen rengi nötrleşir. Ölçüm: yazı 16:1, soluk 9:1, silik 6:1, kenar 3.4:1 (kartta). */
+.gorunum-yonga.tema-acik.tema-beyaz, html[data-tema="acik"].gorunum-yonga.tema-beyaz {
+  --y-zemin: #F3F4F6; --y-yuzey: #FFFFFF; --y-yuzey2: #F1F2F5; --y-yuzey3: #E6E8EC; --y-ust: #FFFFFF; --y-girdi: #F8F9FA; --y-cizgi: #DDE0E5;
+  --cizgi-guclu: #7C828C; --kayit: #F8F9FA;
+  --yazi: #15171B; --soluk: #3F444C; --silik: #575D67;
+  --hata-zemin: #FCE8E6; --hata-cizgi: #EFC3BE;
+  --golge: rgba(20,24,32,.14); --perde: rgba(20,24,32,.32); --perde-hafif: rgba(20,24,32,.22);
+  --islem-notr: #4B5058;
+  --y-kart-golge: 0 0 0 1px rgba(20,24,32,.07), 0 1px 2px rgba(20,24,32,.05), 0 8px 22px -16px rgba(20,24,32,.25);
+  --y-yuzen-golge: 0 0 0 1px rgba(20,24,32,.09), 0 14px 30px -14px rgba(20,24,32,.3);
+  --y-ust-golge: 0 0 0 1px rgba(20,24,32,.06), 0 30px 60px -24px rgba(20,24,32,.3);
+  --dugme-golge: 0 1px 2px rgba(20,24,32,.18);
+  --y-hap-golge: 0 0 0 1px rgba(20,24,32,.1), 0 1px 3px rgba(20,24,32,.12);
+  --y-yuva-golge: inset 0 0 0 1px rgba(20,24,32,.07);
+  --tus-golge: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -10px 20px -12px rgba(0,0,0,.22), 0 10px 22px -12px rgba(20,24,32,.35);
+  --balon-zemin: linear-gradient(150deg, #FFFFFF 10%, #ECEEF1);
+  --balon-golge: inset 0 -2px 4px rgba(20,24,32,.07), 0 0 0 1px rgba(20,24,32,.08), 0 8px 18px -6px rgba(20,24,32,.3);
+  --balon-secili-zemin: linear-gradient(150deg, color-mix(in srgb, var(--vurgu) 24%, #FFFFFF) 10%, color-mix(in srgb, var(--vurgu) 38%, #ECEEF1));
+  --balon-ustune-zemin: linear-gradient(150deg, color-mix(in srgb, var(--vurgu) 12%, #FFFFFF) 10%, color-mix(in srgb, var(--vurgu) 22%, #ECEEF1));
+  --desen-renk: #3E4654; --desen-opak: .08;
+  --tus-cerceve: inset 0 1px 0 rgba(255,255,255,.3), inset 0 -10px 20px -12px rgba(0,0,0,.16), 0 0 0 1px rgba(20,24,32,.1), 0 2px 4px -2px rgba(20,24,32,.2), 0 12px 24px -14px rgba(20,24,32,.3);
+}
+.gorunum-yonga.tema-oled, html[data-tema="oled"].gorunum-yonga {
+  /* OLED: zemin simsiyah; kartlar belirgin açık, ince açık kenar + üst kenarda ince ışık; seçiliye hafif renkli ışık; desen daha belirgin.
+     Kart tonları nötr gri ve tema rengi kartlara sinmez (aşağıdaki @supports): siyahla kart arasında renkli (ör. turkuazda yeşil) kopukluk olmasın.
+     P2 kimliği "gece gökyüzü": zemin ve kartlar neredeyse aynı siyah, kartı ince ışık kenarı ayırır; desen yıldız ışığı tonunda; varsayılan tema rengi Ayva (altın) */
+  --vurgu: #E8C474; --vurgu-yazi: var(--ustune-koyu);
+  --y-zemin: #000000; --y-yuzey: #0A0B0B; --y-yuzey2: #151717; --y-yuzey3: #1F2222; --y-ust: #0F1111; --y-girdi: #000000; --y-cizgi: #2A2D2D;
+  --cizgi-guclu: #7A8580; --kayit: #000000;
+  --yazi: #F2F4F0; --soluk: #C9CFC8; --silik: #AAB2AA;
+  --y-kart-golge: inset 0 0 0 1px rgba(255,255,255,.15), inset 0 1px 0 rgba(255,255,255,.24);
+  --y-yuzen-golge: inset 0 0 0 1px rgba(255,255,255,.17), inset 0 1px 0 rgba(255,255,255,.26), 0 14px 30px -12px rgba(0,0,0,.9);
+  --y-ust-golge: inset 0 0 0 1px rgba(255,255,255,.18), inset 0 1px 0 rgba(255,255,255,.26), 0 30px 70px -20px rgba(0,0,0,.9);
+  --y-secili-isik: 0 0 calc(16 * var(--u)) -2px color-mix(in srgb, var(--vurgu) 45%, transparent);
+  --y-hap-golge: inset 0 0 0 1px rgba(255,255,255,.12), inset 0 1px 0 rgba(255,255,255,.16);
+  --perde: rgba(0,0,0,.72); --perde-hafif: rgba(0,0,0,.6);
+  --desen-renk: #EDE6D2; --desen-opak: .075;
+}
+.gorunum-yonga.tema-gece, html[data-tema="gece"].gorunum-yonga {
+  /* Gece = Semerkant laciverdi + firuze ışık: soğuk derin lacivert zemin, lacivert kartların üst kenarında firuze ışık,
+     desen firuze tonunda; varsayılan tema rengi Turkuaz (firuze) */
+  --vurgu: #7FC8C4; --vurgu-yazi: var(--ustune-koyu);
+  --y-zemin: #0E1630; --y-yuzey: #18244A; --y-yuzey2: #213058; --y-yuzey3: #2A3A66; --y-ust: #1C2A52; --y-girdi: #121C3A; --y-cizgi: #2A3862;
+  --cizgi-guclu: #7886AE; --kayit: #0A1024;
+  --yazi: #EEF2FA; --soluk: #C5CDE2; --silik: #A6B1CC;
+  --y-kart-golge: inset 0 1px 0 rgba(127,214,206,.16), 0 0 0 1px rgba(0,0,12,.35), 0 8px 22px -12px rgba(0,0,10,.7);
+  --y-yuzen-golge: inset 0 1px 0 rgba(127,214,206,.18), 0 0 0 1px rgba(0,0,12,.4), 0 14px 30px -12px rgba(0,0,10,.75);
+  --y-ust-golge: inset 0 1px 0 rgba(127,214,206,.18), 0 0 0 1px rgba(127,214,206,.07), 0 30px 70px -20px rgba(0,0,10,.75);
+  --desen-renk: #4FC3BE;
+  --hata-zemin: #43263A; --hata-cizgi: #613850;
+  --perde: rgba(8,12,22,.62); --perde-hafif: rgba(8,12,22,.48);
+  --islem-notr: #36405E;
+  --desen-opak: .075;
+}
+/* Türkmorfizm motifleri (temadan bağımsız; her temada aynı renk: Çuvaş şeridi, tezhip altını, sedef). SVG'ler maske ya da resim olarak */
+:root {
+  /* Bayrak renkleri (DL, 14.12; motifler.js BAYRAK, .p-bayrak .by-*): ulusal renkler, her temada aynı */
+  --bayrak-kirmizi: #E30A17; --bayrak-beyaz: #FFFFFF; --bayrak-siyah: #000000; --bayrak-lacivert: #012169;
+  --bayrak-mavi: #0046AE; --bayrak-sari: #FFCE00; --bayrak-yesil: #009C3B;
+  /* Sekizgen çini + kündekari (maske; rengi --desen-renk) */
+  --desen-cini: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60' fill='none' stroke='%23000' stroke-width='1'><path d='M18 6h24l12 12v24L42 54H18L6 42V18z'/><path d='M30 14l16 16-16 16-16-16z M19 19h22v22H19z'/><path d='M0 8L8 0M52 0l8 8M0 52l8 8M52 60l8-8M30 6V0M30 54v6M6 30H0M54 30h6'/><circle cx='30' cy='30' r='2.5'/></svg>");
+  /* İkat (Özbek "abr" = bulut, "bahar bulutları"): açık anahtarın zemininde dikey, bulutsu lekeler; kenarlar hafif sızar (bulanıklık).
+     Ana rengin üstüne açık lekeler ve aralarında ince koyu sızıntılar; renk ana renkten gelir, desen sadece açık/koyu katman */
+  --desen-ikat: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><filter id='s' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='.6'/></filter><g filter='url(%23s)'><g fill='%23FFFFFF' opacity='.5'><ellipse cx='6' cy='3.5' rx='2.3' ry='2.7'/><ellipse cx='6.9' cy='8' rx='3' ry='2.6'/><ellipse cx='5.5' cy='12.2' rx='2.6' ry='2.7'/><ellipse cx='6.5' cy='16.4' rx='3.1' ry='2.5'/><ellipse cx='5.9' cy='20.2' rx='2.1' ry='2.3'/><ellipse cx='18' cy='15.5' rx='2.3' ry='2.7'/><ellipse cx='18.9' cy='20' rx='3' ry='2.6'/><ellipse cx='17.5' cy='24.2' rx='2.6' ry='2.7'/><ellipse cx='17.5' cy='0.1999999999999993' rx='2.6' ry='2.7'/><ellipse cx='18.5' cy='28.4' rx='3.1' ry='2.5'/><ellipse cx='18.5' cy='4.399999999999999' rx='3.1' ry='2.5'/><ellipse cx='17.9' cy='32.2' rx='2.1' ry='2.3'/><ellipse cx='17.9' cy='8.200000000000003' rx='2.1' ry='2.3'/></g><g fill='%23000000' opacity='.22'><ellipse cx='12' cy='4' rx='0.7' ry='3.2'/><ellipse cx='0' cy='16' rx='0.7' ry='3.2'/><ellipse cx='24' cy='16' rx='0.7' ry='3.2'/><ellipse cx='12.6' cy='10' rx='0.8' ry='3'/><ellipse cx='0.6' cy='22' rx='0.8' ry='3'/><ellipse cx='24.6' cy='22' rx='0.8' ry='3'/><ellipse cx='0.6' cy='-2' rx='0.8' ry='3'/><ellipse cx='24.6' cy='-2' rx='0.8' ry='3'/><ellipse cx='11.6' cy='15.5' rx='0.7' ry='3'/><ellipse cx='-0.4' cy='27.5' rx='0.7' ry='3'/><ellipse cx='23.6' cy='27.5' rx='0.7' ry='3'/><ellipse cx='-0.4' cy='3.5' rx='0.7' ry='3'/><ellipse cx='23.6' cy='3.5' rx='0.7' ry='3'/><ellipse cx='12.3' cy='21' rx='0.6' ry='2.6'/><ellipse cx='0.3' cy='9' rx='0.6' ry='2.6'/><ellipse cx='24.3' cy='9' rx='0.6' ry='2.6'/></g></g></svg>");
+  /* Sade ikat (P3, karar 8.12): küçük anahtarda aynı bulut ama az leke: üç bulut sütunu, iki ince sızıntı; tam ikat büyük boyda.
+     Z7 C3 (12.12): küçük boyda bulanıklık "kirli" görünüyordu: lekeler keskin kenarlı, tek ton; sızıntı ince düz çizgi */
+  --ikat-sade: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='46' height='28' viewBox='0 0 46 28'><g fill='%23FFFFFF' opacity='.24'><ellipse cx='10' cy='8' rx='3.2' ry='5'/><ellipse cx='10.8' cy='20.5' rx='3.4' ry='5'/><ellipse cx='23' cy='14' rx='3.4' ry='6'/><ellipse cx='36' cy='7.5' rx='3.2' ry='5'/><ellipse cx='35.2' cy='20' rx='3.4' ry='5'/></g><g fill='%23000000' opacity='.14'><rect x='16' y='7' width='1' height='14'/><rect x='29' y='7' width='1' height='14'/></g></svg>");
+  /* Anahtar topuzunun üst ışığı (hafif kabarık) */
+  --anahtar-topuz-isik: radial-gradient(circle at 50% 30%, rgba(255,255,255,.4), rgba(255,255,255,0) 65%);
+  /* Çuvaş nakışı: ince zikzak + küçük üçgenler (pencere kenar şeridi). Sadece BİÇİM (maske); renkleri temadan: --serit-renk (zikzak ve
+     üst üçgenler), --serit-renk-alt (alt üçgenler). Z7 M (12.12): sabit koyu renk koyu temalarda kayboluyordu */
+  --serit-cuvas: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'><path d='M0 6l3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3' fill='none' stroke='%23000000' stroke-width='1.4'/><path d='M10.5 10l1.5-2.6 1.5 2.6zM22.5 10l1.5-2.6 1.5 2.6zM-1.5 10L0 7.4 1.5 10z' fill='%23000000'/><path d='M4.5 0L6 2.2 7.5 0zM16.5 0L18 2.2 19.5 0z' fill='%23000000'/></svg>");
+  --serit-bolum: 72%; /* zikzak ile alt üçgenlerin arası (maske yüksekliğinin oranı) */
+  --serit-boy: calc(14 * var(--u)); /* Z7 M (12.12): pencerenin altında, bir kademe kalın (önce 10, üstte) */
+  /* Sedef (Sahip rozeti, seçili balon): yavaş renk akışı; tezhip altını kenar */
+  --sedef: linear-gradient(115deg, #F4EFE6, #E3F1EE 18%, #EDE4F4 36%, #F7E6E3 54%, #E4EEF6 72%, #F4EFE6);
+  --sedef-yazi: #2A2622;
+  --tezhip: linear-gradient(135deg, #8A6A22, #E3C878 30%, #B48A34 55%, #F1DA94 75%, #8A6A22);
+  --sure-sedef: 6s;
+  /* Kaya resmi (Altay) boş ekran çizimi ve lale: çizgi rengi currentColor (simge gibi) */
+  --kaya-opak: .55;
+  --lale-renk: #C9524E; --lale-yaprak: #4E8A62;
+}
+
+/* Tema rengi yüzeylere çok az siner (destekleyen tarayıcıda); yazılar nötr kalır (kontrast her renkte aynı) */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  /* Yonga (öneri): tema rengi yüzeylere küçük oranda siner; yazılar nötr kalır (kontrast her renkte aynı) */
+  .gorunum-yonga {
+    --vurgu-metin: color-mix(in srgb, var(--vurgu) 60%, var(--ustune-acik));
+    --vurgu-cizgi: var(--vurgu-metin);
+    --zemin: color-mix(in srgb, var(--vurgu) 1.5%, var(--y-zemin));
+    --yuzey: color-mix(in srgb, var(--vurgu) 2%, var(--y-yuzey));
+    --yuzey2: color-mix(in srgb, var(--vurgu) 2.5%, var(--y-yuzey2));
+    --yuzey3: color-mix(in srgb, var(--vurgu) 3%, var(--y-yuzey3));
+    --yuzey-ust: color-mix(in srgb, var(--vurgu) 2.5%, var(--y-ust));
+    --girdi: color-mix(in srgb, var(--vurgu) 1.5%, var(--y-girdi));
+    --cizgi: color-mix(in srgb, var(--vurgu) 4%, var(--y-cizgi));
+    --sinyal-isik: color-mix(in srgb, var(--vurgu-metin) 35%, transparent);
+    --cam-zemin: color-mix(in srgb, var(--yuzey-ust) 76%, transparent);
+    --cam-zemin-yogun: color-mix(in srgb, var(--yuzey-ust) 90%, transparent);
+  }
+  /* OLED ve Gece: temanın kendi tonu kalır (renk karışmaz; OLED simsiyah, Gece Semerkant laciverdi) */
+  .gorunum-yonga.tema-oled, html[data-tema="oled"].gorunum-yonga, .gorunum-yonga.tema-gece, html[data-tema="gece"].gorunum-yonga { --zemin: var(--y-zemin); --kayit: var(--y-zemin);
+    --yuzey: var(--y-yuzey); --yuzey2: var(--y-yuzey2); --yuzey3: var(--y-yuzey3); --yuzey-ust: var(--y-ust); --girdi: var(--y-girdi); --cizgi: var(--y-cizgi); }
+  .gorunum-yonga.tema-acik, html[data-tema="acik"].gorunum-yonga {
+    --vurgu-metin: color-mix(in srgb, var(--vurgu) 52%, var(--siyah));
+    --vurgu-dolgu: var(--vurgu-metin);
+    --zemin: color-mix(in srgb, var(--vurgu) 2%, var(--y-zemin));
+    --yuzey: color-mix(in srgb, var(--vurgu) 1%, var(--y-yuzey));
+    --yuzey2: color-mix(in srgb, var(--vurgu) 2%, var(--y-yuzey2));
+    --yuzey3: color-mix(in srgb, var(--vurgu) 3%, var(--y-yuzey3));
+    --yuzey-ust: color-mix(in srgb, var(--vurgu) 1%, var(--y-ust));
+    --girdi: color-mix(in srgb, var(--vurgu) 1%, var(--y-girdi));
+    --cizgi: color-mix(in srgb, var(--vurgu) 4%, var(--y-cizgi));
+    --sinyal-isik: color-mix(in srgb, var(--vurgu) 22%, transparent);
+    --cam-zemin: color-mix(in srgb, var(--yuzey-ust) 80%, transparent);
+    --cam-zemin-yogun: color-mix(in srgb, var(--yuzey-ust) 92%, transparent);
+  }
+  /* Beyaz: tema rengi yüzeylere sinmez (düz beyaz kalır); yazı/dolgu tonu Açık'taki gibi tema renginden */
+  .gorunum-yonga.tema-acik.tema-beyaz, html[data-tema="acik"].gorunum-yonga.tema-beyaz {
+    --zemin: var(--y-zemin); --yuzey: var(--y-yuzey); --yuzey2: var(--y-yuzey2); --yuzey3: var(--y-yuzey3); --yuzey-ust: var(--y-ust); --girdi: var(--y-girdi); --cizgi: var(--y-cizgi); }
+}
+
+/* Başarı rengi Türkmorfizm'de görev renginden (Haliç zümrüdü), tema renginden değil (3c'deki --basari'yı ezer; Sade eski kuralda) */
+html.gorunum-yonga:not(.gorunum-sade), .gorunum-yonga.tema-acik, .gorunum-yonga.tema-oled, .gorunum-yonga.tema-gece { --basari: var(--gorev-basari); }
+
+/* Güçlü (koyu, doygun) tema rengi seçiliyse (ortak.js temaUygula html'e .vurgu-koyu): Açık temada yazı/çizgi/dolgu tonu rengin kendisi
+   (açık kartta ≥5:1; koyulaştırma çamurlaştırır). Koyu temalarda yazı tonu yine renk + beyaz karışımı, dolgu rengin kendisi (beyaz yazı). */
+html.vurgu-koyu.gorunum-yonga[data-tema="acik"], .vurgu-koyu .gorunum-yonga.tema-acik { --vurgu-metin: var(--vurgu); --vurgu-cizgi: var(--vurgu); --vurgu-dolgu: var(--vurgu); }
+
+/* ===================== 3d-2. Sade koyu = Türkmorfizm parçaları + eski sade renk takımı =====================
+   Sade seçilince html'de .gorunum-yonga da durur (ortak.js gorunumUygula, index.html): parçalar (seçici, anahtar, menü, kart…)
+   her görünümde aynı Türkmorfizm kalıbı; Sade sadece renkleri (3b'deki takım) verir. Tema rengi yüzeylere sinmez.
+   Seçici [data-tema] ile güçlendirildi: yukarıdaki tema ve @supports kurallarını her sırada ezer. */
+html.gorunum-yonga.gorunum-sade:not([data-tema="acik"]), .gorunum-yonga.tema-sade {
+  --vurgu: #22E06B; --vurgu-yazi: var(--ustune-koyu);
+  --y-zemin: #000000; --y-yuzey: #0d0e0f; --y-yuzey2: #17181a; --y-yuzey3: #202124; --y-ust: #141517; --y-girdi: #0a0b0c; --y-cizgi: #1c1d20;
+  --zemin: var(--y-zemin); --yuzey: var(--y-yuzey); --yuzey2: var(--y-yuzey2); --yuzey3: var(--y-yuzey3); --yuzey-ust: var(--y-ust);
+  --girdi: var(--y-girdi); --cizgi: var(--y-cizgi); --tus-zemin: #1d1e21; --cizgi-guclu: #5c6168; --kayit: #050506;
+  --yazi: #ededef; --soluk: #a9adb3; --silik: #868b92; --kirmizi: #ff5a68; --sari: #ffc44d; --simge-renk: var(--soluk);
+  --golge: rgba(0,0,0,.6); --perde: rgba(0,0,0,.6); --perde-hafif: rgba(0,0,0,.5);
+  --y-kart-golge: inset 0 0 0 1px rgba(255,255,255,.07), inset 0 1px 0 rgba(255,255,255,.08);
+  --y-ust-golge: inset 0 0 0 1px rgba(255,255,255,.09), 0 30px 70px -20px rgba(0,0,0,.9);
+  --y-hap-golge: inset 0 0 0 1px rgba(255,255,255,.1);
+  --y-yuzen-golge: inset 0 0 0 1px rgba(255,255,255,.09), 0 14px 30px -12px rgba(0,0,0,.9);
+  --desen-opak: 0; /* Sade = düz: desen yok (OLED'den ayrılır: ışık kenarı, desen, altın vurgu yok) */
+}
+html.gorunum-yonga.gorunum-sade[data-tema="acik"] {
+  --vurgu: #22E06B; --vurgu-yazi: var(--ustune-koyu);
+  --y-zemin: #f6f6f7; --y-yuzey: #ffffff; --y-yuzey2: #ececee; --y-yuzey3: #e2e2e5; --y-ust: #ffffff; --y-girdi: #fafafa; --y-cizgi: #e3e3e6;
+  --zemin: var(--y-zemin); --yuzey: var(--y-yuzey); --yuzey2: var(--y-yuzey2); --yuzey3: var(--y-yuzey3); --yuzey-ust: var(--y-ust);
+  --girdi: var(--y-girdi); --cizgi: var(--y-cizgi); --cizgi-guclu: #868a91; --kayit: #fafafa;
+  --yazi: #0f1012; --soluk: #41454b; --silik: #5f636a; --kirmizi: #c4162a; --sari: #8a5a00; --simge-renk: var(--soluk);
+  --golge: rgba(0,0,0,.12);
+}
+
+/* ---------- Halkalar ve ince gölgeler (P3, 8.12): ekranlar elle box-shadow yazmaz, bunları çağırır. Tema kutusunda (vitrin) doğru renk için
+   .gorunum-yonga'da da hesaplanır. Değerler eski ekran yazımıyla birebir aynı. ---------- */
+:root, .gorunum-yonga, [data-tema] {
+  --halka-cizgi: 0 0 0 1px var(--cizgi);
+  --halka-cizgi-ic: inset 0 0 0 1px var(--cizgi-guclu);
+  --halka-secili-ince: inset 0 0 0 1px var(--vurgu-cizgi);
+  --halka-secili: inset 0 0 0 2px var(--vurgu-cizgi);
+  --halka-secili-kalin: inset 0 0 0 3px var(--vurgu-cizgi);
+  --halka-secili-tam: inset 0 0 0 4px var(--vurgu-cizgi);
+  --halka-ak-1: inset 0 0 0 2px var(--ak-1);
+  --halka-ak-2-ince: inset 0 0 0 1px var(--ak-2);
+  --halka-ak-2: inset 0 0 0 1.5px var(--ak-2);
+  --halka-ak-2-kalin: inset 0 0 0 2px var(--ak-2);
+  --halka-ak-3-ince: inset 0 0 0 1px var(--ak-3);
+  --halka-ak-4: inset 0 0 0 2px var(--ak-4);
+  --halka-yuzey: 0 0 0 2px var(--yuzey);
+  --halka-odak: 0 0 0 1px var(--vurgu-cizgi), 0 0 0 4px var(--vurgu-zemin);
+  --halka-yazi: 0 0 0 2px var(--yazi);
+  /* Durum simgesi (13.12, Z7 N'nin yerine): düğme öbürleriyle aynı kalır; sadece simgenin durum şekli (.s-durum; yoksa bütün şekiller)
+     içi dolu trafik ışığı rengini taşır (görev renkleri; tema renginden bağımsız) */
+  --durum-simge-iyi: var(--gorev-basari);
+  --durum-simge-kotu: var(--gorev-hata);
+  /* Silme simgesi (13.12 not 9b): her yerde tehlike renginde ("ne olduğu belli olsun"); dolu kırmızı düğmenin üstünde düğmenin yazı rengi */
+  --silme-simge-renk: var(--kirmizi);
+  /* Açılır kutu oku (13.12 not 7b): sistemin silik oku yerine tema renginde dolu ok; "bu seçilebilir" her temada belli */
+  --acilir-ok-renk: var(--vurgu-metin);
+  --acilir-ok-boy: calc(6 * var(--u));
+  /* Sekme / bölmeli seçim (13.12 not 7c): seçili hap tema renginde (menüdeki seçili balonla aynı), seçili olmayanlar okunur yazı renginde */
+  --sekme-yazi: var(--yazi);
+  --sekme-secili-zemin: var(--balon-secili-zemin);
+  --sekme-secili-yazi: var(--vurgu-metin);
+  /* Açılır pencerenin renk ayrımı (Z7 M KARAR 12.12): dört köşede L köşebent, tek renk (tema rengi; türe göre renk yok).
+     Bileşen kuralları bilesenler.css 10 */
+  --pencere-ayrim-renk: var(--vurgu-cizgi);
+  --pencere-kose-boy: calc(20 * var(--u));
+  --pencere-kose-kalin: calc(3 * var(--u));
+  /* Pencere şeridinin renkleri (Z7 M): temadan, her temada yüzeyde seçilir */
+  --serit-renk: var(--vurgu-cizgi);
+  --serit-renk-alt: var(--yazi);
+  --golge-ust-cizgi: 0 -1px 0 var(--cizgi);
+  --golge-yazi: 0 1px 4px var(--kara-6);
+  --halka-durum-iyi: inset 0 0 0 2px var(--durum-iyi);
+  --halka-durum-dikkat: inset 0 0 0 2px var(--durum-dikkat);
+  --halka-durum-nokta: inset 0 0 0 3px var(--durum-nokta);
+  /* Düzenleyici düzenleme hâlleri ve tutamaçlar, menü bağlantı rozeti (P3) */
+  --halka-dz-secili: inset 0 0 0 3px var(--ustune-acik), 0 0 0 3px var(--vurgu-cizgi);
+  --halka-cakisma: inset 0 0 0 3px var(--kirmizi), 0 0 0 3px var(--kirmizi);
+  --halka-tehlike: inset 0 0 0 2px var(--kirmizi);
+  --golge-tutamac-2: 0 1px 6px var(--kara-4);
+  --halka-kotu-isik: 0 0 0 4px color-mix(in srgb, var(--kirmizi) 25%, transparent);
+  /* Ayırıcı (Z7 C1, 12.12): liste satırı, bölüm, çubuk araları. --cizgi (yüzey tonuna yakın) ile --cizgi-guclu (3:1) arası: her temada
+     ince ama seçilir (kartta ≈1.6–2:1). Ekran elle "1px solid var(--cizgi)" yazmaz, --ayirici-cizgi'yi çağırır. */
+  --ayirici: color-mix(in srgb, var(--cizgi-guclu) 40%, var(--cizgi));
+  --ayirici-cizgi: 1px solid var(--ayirici);
+  /* Kutu kenarı (Z7 I, 12.12): kart, kutu, giriş, menü çevresi. Ekran elle "1px solid var(--cizgi)" yazmaz, bunları çağırır (değer aynı) */
+  --kenar-cizgi: 1px solid var(--cizgi);
+  --kenar-cizgi-guclu: 1px solid var(--cizgi-guclu);
+  --kenar-cizgi-kalin: 2px solid var(--cizgi);
+  --halka-cizgi-ince-ic: inset 0 0 0 1px var(--cizgi);
+  /* İkincil düğmenin kenarı (Z7 B4/C6): yüzey2 dolgusu kartla/zeminle aynı tona yaklaşınca düğme ince ayırıcı kenarıyla seçilir */
+  --dugme-kenar: inset 0 0 0 1px var(--ayirici);
+}
+
+/* ---------- Panel düğmesi biçimi (P3 0b, Parca.panelDugmesi): sistem çerçevesi (kartla aynı ince kenar) + üst ışık + mukarnas gölge; temaya göre.
+   OLED'de düğmenin kendi renginde hafif parlama (bilesenler.css), Açık'ta yumuşak gölge, Sade'de düz. Renk/resim kullanıcının. ---------- */
+.gorunum-yonga { --tus-cerceve: inset 0 0 0 1px rgba(255,236,210,.10), inset 0 1px 0 rgba(255,255,255,.2), inset 0 -10px 20px -12px rgba(0,0,0,.3), 0 0 0 1px rgba(0,0,0,.28), 0 10px 22px -12px rgba(0,0,0,.55); }
+.gorunum-yonga.tema-acik, html[data-tema="acik"].gorunum-yonga { --tus-cerceve: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -10px 20px -12px rgba(0,0,0,.18), 0 0 0 1px rgba(60,55,40,.10), 0 2px 4px -2px rgba(60,55,40,.22), 0 12px 24px -14px rgba(60,55,40,.38); }
+.gorunum-yonga.tema-oled, html[data-tema="oled"].gorunum-yonga { --tus-cerceve: inset 0 0 0 1px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -10px 20px -12px rgba(0,0,0,.4); }
+.gorunum-yonga.tema-gece, html[data-tema="gece"].gorunum-yonga { --tus-cerceve: inset 0 0 0 1px rgba(127,214,206,.10), inset 0 1px 0 rgba(127,214,206,.22), inset 0 -10px 20px -12px rgba(0,0,10,.35), 0 0 0 1px rgba(0,0,12,.35), 0 10px 22px -12px rgba(0,0,10,.65); }
+html.gorunum-yonga.gorunum-sade, .gorunum-yonga.tema-sade { --tus-cerceve: inset 0 0 0 1px rgba(255,255,255,.08); }

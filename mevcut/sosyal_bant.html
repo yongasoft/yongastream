@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sosyal Medya Bandı</title>
+<style>
+  html, body {
+    margin: 0; width: 1000px; height: 600px; overflow: hidden;
+    background: transparent;
+    font-family: "Segoe UI", "Inter", Arial, sans-serif; color: #fff;
+  }
+
+  /* ---------- Bant ---------- */
+  .bant {
+    position: absolute; left: 30px; bottom: 30px;
+    height: 110px; width: 110px;              /* kapalıyken sadece renkli kısım */
+    display: flex; align-items: stretch;
+    border-radius: 24px; overflow: hidden;
+    background: rgba(10, 12, 14, .88);
+    box-shadow: 0 10px 40px rgba(0,0,0,.45);
+    transform: translateX(var(--giris, -140%)); opacity: 0;
+    transition: width .6s cubic-bezier(.2,.9,.2,1.15), transform .5s cubic-bezier(.2,.9,.3,1.2), opacity .3s;
+  }
+  .bant.gorunur { transform: none; opacity: 1; }
+  .rozet {
+    flex: 0 0 110px; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 22px; letter-spacing: 1.5px; text-align: center; line-height: 1.1;
+    background: var(--renk); color: var(--yazi);
+    box-shadow: inset -6px 0 12px rgba(0,0,0,.15);
+  }
+  .icerik {
+    padding: 0 34px 0 26px; display: flex; flex-direction: column; justify-content: center;
+    white-space: nowrap; opacity: 0; transform: translateX(-12px);
+    transition: opacity .35s .25s, transform .35s .25s;
+  }
+  .bant.acik .icerik { opacity: 1; transform: none; }
+  .davet {
+    font-size: 22px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--vurgu);
+  }
+  .ad { font-size: 44px; font-weight: 900; margin-top: 2px; }
+  .cizgi {
+    position: absolute; left: 0; bottom: 0; height: 5px; width: 0; background: var(--vurgu);
+  }
+  .bant.acik .cizgi { animation: dol linear forwards; animation-duration: var(--sure); }
+  @keyframes dol { to { width: 100%; } }
+
+  /* ---------- Ayar paneli (OBS'te Etkileşim penceresinde, fare hareket edince) ---------- */
+  .panel {
+    position: absolute; top: 16px; left: 16px; right: 16px;
+    background: rgba(10,14,12,.96); border: 2px solid #53FC18; border-radius: 18px;
+    padding: 18px 20px; font-size: 18px;
+    opacity: 0; pointer-events: none; transition: opacity .25s;
+  }
+  body.ayar .panel { opacity: 1; pointer-events: auto; }
+  .panel h2 { margin: 0 0 12px; font-size: 20px; color: #53FC18; letter-spacing: 2px; }
+  .panel table { width: 100%; border-collapse: collapse; }
+  .panel td { padding: 4px 6px; }
+  .panel input[type=text], .panel input[type=number] {
+    font: inherit; width: 100%; box-sizing: border-box;
+    background: #1b231f; color: #fff; border: 2px solid #2e3a33; border-radius: 10px; padding: 6px 10px;
+  }
+  .panel input[type=number] { width: 90px; }
+  .panel input[type=checkbox] { width: 22px; height: 22px; accent-color: #53FC18; }
+  .panel .alt { display: flex; gap: 18px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  .panel button {
+    font: inherit; font-weight: 800; cursor: pointer; background: #53FC18; color: #0B0E0F;
+    border: 0; border-radius: 10px; padding: 8px 16px;
+  }
+  .panel .not { font-size: 15px; opacity: .6; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <div class="bant" id="bant">
+    <div class="rozet" id="rozet">KICK</div>
+    <div class="icerik">
+      <div class="davet" id="davet" data-t="m.bant.takipEt">Takip et</div>
+      <div class="ad" id="ad">@kullaniciadi</div>
+    </div>
+    <div class="cizgi"></div>
+  </div>
+
+  <div class="panel" id="panel">
+    <h2 data-t="m.panel.sosyalBant">SOSYAL MEDYA BANDI</h2>
+    <table id="tablo"></table>
+    <div class="alt">
+      <label><span data-t="m.panel.herBiri">Her biri</span> <input type="number" id="sure" min="2" max="60"> <span data-t="m.panel.sn">sn</span></label>
+      <label><span data-t="m.panel.turArasi">Tur arası</span> <input type="number" id="ara" min="0" max="600"> <span data-t="m.panel.sn">sn</span></label>
+      <button id="simdi" data-t="m.panel.simdiGoster">Şimdi göster</button>
+    </div>
+    <div class="not" data-t="m.panel.sosyalNot">Boş bıraktığın ya da işaretini kaldırdığın hesap gösterilmez. "Tur arası": bütün hesaplar gösterildikten sonra bant kaç saniye gizli kalsın.</div>
+  </div>
+
+<script src="/dil/dil.js"></script>
+<script src="canli.js"></script>
+<script>
+  var p = new URLSearchParams(location.search);
+  var TAKIP = window.T ? T("m.bant.takipEt") : "Takip et", ABONE = window.T ? T("m.bant.aboneOl") : "Abone ol"; // dil-tr (yedek)
+  var VARSAYILAN = [
+    { id: "kick",      ad: "KICK",      davet: TAKIP, renk: "#53FC18", yazi: "#0B0E0F", vurgu: "#53FC18", hesap: p.get("kick") || "" },
+    { id: "instagram", ad: "INSTA\nGRAM", davet: TAKIP, renk: "#E1306C", yazi: "#fff",    vurgu: "#ff6fa3", hesap: p.get("instagram") || "" },
+    { id: "youtube",   ad: "YOU\nTUBE",  davet: ABONE, renk: "#FF0033", yazi: "#fff",    vurgu: "#ff5c75", hesap: p.get("youtube") || "" },
+    { id: "twitch",    ad: "TWITCH",    davet: TAKIP, renk: "#9146FF", yazi: "#fff",    vurgu: "#b88cff", hesap: p.get("twitch") || "" }
+  ];
+  var ANAHTAR = "sosyalBant_v1";
+  var ayar;
+  try { ayar = JSON.parse(localStorage.getItem(ANAHTAR)); } catch (e) {}
+  // Yayın Paneli'nden yeni bir adres geldiyse (v değişti), eski kayıt yerine adresteki ayarlar geçerli olur
+  if (ayar && p.get("v") && ayar.v !== p.get("v")) ayar = null;
+  if (!ayar) ayar = {
+    v: p.get("v") || "",
+    sure: parseFloat(p.get("sure") || "7"),
+    ara: parseFloat(p.get("ara") || "45"),
+    hesaplar: VARSAYILAN.map(function (v) { return { id: v.id, hesap: v.hesap, acik: true }; })
+  };
+  function kaydet() { try { localStorage.setItem(ANAHTAR, JSON.stringify(ayar)); } catch (e) {} }
+  // yongastream: serbest hesap listesi (adresle ya da mesajla gelir)
+  function parlak(hex) { var n = parseInt((hex || "#000").replace("#", ""), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150; }
+  function listedenKur(l) {
+    VARSAYILAN = l.map(function (x, i) { return { id: "h" + i, ad: x.ad || "", davet: x.davet || TAKIP, renk: x.renk || "#6e7681", yazi: parlak(x.renk) ? "#0B0E0F" : "#fff", vurgu: x.renk || "#6e7681", hesap: x.hesap || "", resim: x.resim || "" }; });
+    ayar.hesaplar = VARSAYILAN.map(function (v) { return { id: v.id, hesap: v.hesap, acik: true }; });
+  }
+  try { if (p.get("liste")) listedenKur(JSON.parse(p.get("liste"))); } catch (e) {}
+  function bilgi(id) { return VARSAYILAN.filter(function (v) { return v.id === id; })[0]; }
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- Panel ----------
+  function paneliKur() {
+    var t = $("tablo"); t.innerHTML = "";
+    ayar.hesaplar.forEach(function (h) {
+      var v = bilgi(h.id), tr = document.createElement("tr");
+      tr.innerHTML = '<td style="width:30px"><input type="checkbox"></td>' +
+        '<td style="width:130px;font-weight:800;color:' + v.renk + '">' + v.ad.replace("\n", "") + '</td>' +
+        '<td><input type="text" placeholder="' + (window.T ? T("m.panel.kullaniciAdi") : "kullanıcı adı") + '"></td>'; // dil-tr (yedek)
+      var kutu = tr.querySelector("input[type=checkbox]"), yazi = tr.querySelector("input[type=text]");
+      kutu.checked = h.acik; yazi.value = h.hesap;
+      kutu.onchange = function () { h.acik = kutu.checked; kaydet(); };
+      yazi.oninput = function () { h.hesap = yazi.value.replace(/^@/, "").trim(); kaydet(); };
+      t.appendChild(tr);
+    });
+    $("sure").value = ayar.sure; $("ara").value = ayar.ara;
+  }
+  $("sure").oninput = function () { ayar.sure = Math.max(2, parseFloat(this.value) || 7); kaydet(); };
+  $("ara").oninput = function () { ayar.ara = Math.max(0, parseFloat(this.value) || 0); kaydet(); };
+  $("simdi").onclick = function () { tur(); };
+
+  var gizle;
+  document.addEventListener("mousemove", function () {
+    document.body.classList.add("ayar"); clearTimeout(gizle);
+    gizle = setTimeout(function () { document.body.classList.remove("ayar"); }, 3000);
+  });
+  document.addEventListener("mouseleave", function () { document.body.classList.remove("ayar"); });
+
+  // ---------- Animasyon ----------
+  var bant = $("bant"), zaman = [], sira = 0, liste = [], tekTur = false; // tekTur: bant kapalı, düğmeyle bir tur (aralıkla dönmez)
+  function bekle(ms, f) { zaman.push(setTimeout(f, ms)); }
+  function temizle() { zaman.forEach(clearTimeout); zaman = []; }
+
+  function goster(h, bitince) {
+    var v = bilgi(h.id);
+    bant.style.setProperty("--renk", v.renk);
+    bant.style.setProperty("--yazi", v.yazi);
+    bant.style.setProperty("--vurgu", v.vurgu);
+    bant.style.setProperty("--sure", ayar.sure + "s");
+    var rz = $("rozet");
+    if (v.resim) { rz.innerHTML = ""; rz.style.fontSize = ""; var im = document.createElement("img"); im.src = v.resim; im.alt = ""; im.style.cssText = "width:78px;height:78px;object-fit:contain"; rz.appendChild(im); }
+    else {
+      // Rozet yazısı 110 px kutuya sığsın: uzun adları ikiye böl, harf sayısına göre büyüt/küçült
+      var ad = (v.ad || "").replace(/\n/g, " ").trim(), satirlar = ad.indexOf(" ") > 0 ? ad.split(/\s+/) : (ad.length > 6 ? [ad.slice(0, Math.ceil(ad.length / 2)), ad.slice(Math.ceil(ad.length / 2))] : [ad]);
+      var enUzun = Math.max.apply(null, satirlar.map(function (x) { return x.length; }));
+      rz.style.fontSize = Math.max(14, Math.min(34, Math.floor(88 / (enUzun * 0.72)))) + "px";
+      rz.innerText = satirlar.slice(0, 2).join("\n");
+    }
+    $("davet").textContent = v.davet;
+    $("ad").textContent = "@" + h.hesap;
+
+    // genişliği içeriğe göre hesapla
+    bant.classList.remove("acik");
+    bant.style.width = "110px";
+    bant.classList.add("gorunur");
+    bekle(450, function () {
+      var tam = 110 + bant.querySelector(".icerik").scrollWidth;
+      bant.style.width = tam + "px";
+      bant.classList.add("acik");
+    });
+    bekle(450 + ayar.sure * 1000, function () {
+      bant.classList.remove("acik");
+      bant.style.width = "110px";
+      bekle(500, function () { bant.classList.remove("gorunur"); bekle(600, bitince); });
+    });
+  }
+
+  function tur() {
+    temizle();
+    bant.classList.remove("acik", "gorunur");
+    liste = ayar.hesaplar.filter(function (h) { return h.acik && h.hesap; });
+    sira = 0;
+    if (!liste.length) { if (!tekTur) bekle(3000, tur); return; }
+    sonraki();
+  }
+  function sonraki() {
+    if (sira >= liste.length) { if (!tekTur) bekle(ayar.ara * 1000, tur); return; }
+    goster(liste[sira++], sonraki);
+  }
+
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (d && d.tip === "bantListe" && Array.isArray(d.liste)) { listedenKur(d.liste); paneliKur(); tur(); }
+  });
+  // ---- yongastream canlı bağlantı: adres ?ekran=bant ----
+  // Bu modda sayfa 1920×1080 olur; bant seçilen konuma (9 yerden biri) yerleşir. OBS'te kaynağı tam ekran bırakman yeterli.
+  if (p.get("ekran") && window.yongaCanli) {
+    $("panel").style.display = "none";
+    document.documentElement.style.width = document.body.style.width = "1920px";
+    document.documentElement.style.height = document.body.style.height = "1080px";
+    var sonImza = "";
+    // kay / kayYer: kayan bant açıksa ve aynı kenardaysa sosyal bant onun yüksekliği kadar içeri alınır (üst üste binmesinler)
+    var sonKay = "";
+    function konumUygula(k, kay, kayYer) {
+      kay = kay || 0;
+      var s = bant.style; s.left = s.right = s.top = s.bottom = "auto"; s.marginLeft = ""; s.marginTop = "";
+      var x = /sol/.test(k) ? "sol" : /sag/.test(k) ? "sag" : "orta", y = /ust/.test(k) ? "ust" : /alt/.test(k) ? "alt" : "orta";
+      if (x === "sol") s.left = "40px"; else if (x === "sag") s.right = "40px"; else { s.left = "50%"; s.marginLeft = "-55px"; }
+      if (y === "ust") s.top = (40 + (kayYer === "ust" ? kay : 0)) + "px"; else if (y === "alt") s.bottom = (40 + (kayYer === "alt" ? kay : 0)) + "px"; else { s.top = "50%"; s.marginTop = "-55px"; }
+      // Sağdakiler sağdan, diğerleri soldan kayarak girer
+      document.documentElement.style.setProperty("--giris", x === "sag" ? "140%" : "-140%");
+      bant.classList.toggle("sagdan", x === "sag");
+    }
+    yongaCanli({
+      ayarlar: function (E) {
+        var b = E.bant || {};
+        // Kayan bandın yüksekliği (1920 genişlikte): küçük 80, orta 110, büyük 146 piksel
+        var ky = E.kayan || {}, kayPx = ky.acik && String(ky.yazi || "").trim() ? ({ kucuk: 80, orta: 110, buyuk: 146 }[ky.boyut] || 110) : 0, kayYer = ky.yer === "ust" ? "ust" : "alt";
+        var kayImza = kayPx + kayYer + (b.konum || "sol-alt");
+        if (kayImza !== sonKay) { sonKay = kayImza; bant.style.transition = "top .45s, bottom .45s, width .6s cubic-bezier(.2,.9,.2,1.15), transform .5s cubic-bezier(.2,.9,.3,1.2), opacity .3s"; konumUygula(b.konum || "sol-alt", kayPx, kayYer); }
+        var imza = JSON.stringify([b.acik, b.hesaplar, b.sure, b.ara, b.konum]);
+        if (imza === sonImza) return; // değişiklik yoksa animasyonu bölme
+        sonImza = imza;
+        konumUygula(b.konum || "sol-alt", kayPx, kayYer);
+        // Hesaplar kapalıyken de kurulur: düğmeye basınca bir tur gösterilir (Z6 Not 29); açıksa aralıkla kendiliğinden döner
+        listedenKur((b.hesaplar || []).map(function (h) { return { ad: h.ad, davet: h.davet, hesap: h.hesap, renk: h.renk, resim: h.resim || "" }; }));
+        ayar.sure = b.sure || 7; ayar.ara = b.ara == null ? 45 : b.ara;
+        tekTur = b.acik === false;
+        if (tekTur) { temizle(); bant.classList.remove("acik", "gorunur"); return; }
+        tur();
+      },
+      komut: function (tur_) { if (tur_ === "bantGoster" && sonImza) tur(); }
+    });
+  } else {
+    paneliKur();
+    tur();
+  }
+</script>
+</body>
+</html>

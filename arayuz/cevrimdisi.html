@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="tr" class="gorunum-yonga">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>yongastream</title>
+<!-- Bilgisayara ulaşılamayınca açılan sayfa (C kartı). Service worker (sw.js) bunu ve aşağıdaki motor dosyalarını önbellekte tutar;
+     bağlantı gelmeyince ya da süre dolunca gerçek sayfanın yerine verir. Üç durum: bağlanıyor, yükleniyor, ulaşılamıyor (js/cevrimdisi.js).
+     Sayfanın kendi stili yok: tema, ölçü, renk, yazı ve parçalar motordan. -->
+<script src="/js/tema-erken.js"></script>
+<link rel="stylesheet" href="/turkmorfizm/olcu.css">
+<link rel="stylesheet" href="/css/tasarim.css">
+<link rel="stylesheet" href="/turkmorfizm/turkmorfizm.css">
+<link rel="stylesheet" href="/css/temel.css">
+<link rel="stylesheet" href="/turkmorfizm/parcalar.css">
+<link rel="stylesheet" href="/turkmorfizm/bilesenler.css">
+<link rel="stylesheet" href="/css/yonga.css">
+</head>
+<body>
+<main class="karsilama cevrimdisi" id="cevrimdisi"></main>
+<!-- Dil dosyaları ve motor betikleri js/cevrimdisi.js'ten sırayla yüklenir: dil dosyası önce service worker'dan alınır (Z7 A) -->
+<script src="/js/cevrimdisi.js"></script>
+</body>
+</html>

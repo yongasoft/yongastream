@@ -1,0 +1,27 @@
+#!/bin/sh
+# Denetim kapısı (kart DG): var olan denetim dosyasından satır silen/değiştiren commit, mesajında
+# "Denetim değişti: <neden>" satırı ister. Asıl iş araclar/denetim-kapisi.mjs içinde (çıkış 0 geçer, 3 durur).
+kancalar="$(cd "$(dirname "$0")" && pwd)"
+betik="$kancalar/../denetim-kapisi.mjs"
+if command -v node >/dev/null 2>&1 && [ -f "$betik" ]; then
+  node "$betik" "$1"
+  code=$?
+  if [ "$code" -eq 0 ]; then exit 0; fi
+  if [ "$code" -eq 3 ]; then exit 1; fi
+  echo "UYARI: denetim kapısı kendi hatasıyla durdu (kod $code)." >&2
+else
+  echo "UYARI: denetim kapısı çalışamadı (node ya da araclar/denetim-kapisi.mjs bulunamadı)." >&2
+fi
+# Kapı ölçemedi: mesajda açıklama satırı varsa geçer (sonsuza dek kilitlemez), yoksa durur (sessizce geçirmez).
+if grep -Eq '^Denetim de(ğ|g)i(ş|s)ti[[:space:]]*:[[:space:]]*[^[:space:]]+[[:space:]]+[^[:space:]]+' "$1" 2>/dev/null; then
+  echo "Mesajda 'Denetim değişti:' satırı var; commit geçiyor. Kapının hatasını yöneticiye bildir." >&2
+  exit 0
+fi
+cat >&2 <<'EOF'
+Commit durdu: denetim kapısı hata verdi, bu commit'in denetim dosyalarını değiştirip değiştirmediğini ölçemedi.
+Ne yapılır: commit mesajına bir satır ekleyip commit'i yeniden çalıştır, örnek:
+  Denetim değişti: kapı hata verdi, değişen denetim yok (ya da ne değiştiğini kısaca yaz)
+Bu satır denetimi gevşetmek için değil, değişikliği görünür kılmak içindir. Kapının hatasını yöneticiye bildir
+(deneme: node araclar/denetim-kapisi.mjs --dene). --no-verify ile atlamak yasak.
+EOF
+exit 1

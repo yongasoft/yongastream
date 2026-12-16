@@ -1,0 +1,247 @@
+/* yongastream · tasarim.css · TASARIM DİLİNİN TEK KAYNAĞI
+   Bütün renk, boşluk, köşe, yazı, gölge ve hareket değerleri burada. Diğer CSS ve JS dosyaları
+   sadece buradaki değişkenleri kullanır (kurallar: TASARIM.md, denetim: npm run tasarim-denetim).
+   Ölçü tabanı (ölçek motoru, boşluk/yazı/köşe/hareket basamakları, --ak/--kara) ortak kütüphanede: turkmorfizm/olcu.css (ondan hemen sonra yüklenir). */
+
+/* ===================== 0. Programa özel ölçüler (ölçek motoru ve taban basamaklar: turkmorfizm/olcu.css) ===================== */
+:root, [data-olcek] {
+  /* --- Sayfa ve ızgara ölçüleri (TASARIM.md 6c): yazıyla büyür, minmax(min(100%, …)) ızgaraları sütun sayısını kendisi azaltır --- */
+  --kart-en-dar: calc(340 * var(--u)); /* yan yana kartların en dar hali (.kart-izgara, .dz-kartlar, .dz-taraflar); daha dar ekranda alt alta */
+  --hucre-1: calc(48 * var(--u));      /* simge seçme ızgarası */
+  --hucre-2: calc(64 * var(--u));      /* gösterge satırları (CPU/RAM…) */
+  --hucre-3: calc(76 * var(--u));      /* panel küçük resimleri */
+  --hucre-4: calc(140 * var(--u));     /* düzen önizlemeleri, widget listesi, Hata Ayıklama sayıları */
+  --hucre-5: calc(150 * var(--u));     /* widget kartları */
+  --hucre-6: calc(170 * var(--u));     /* kütüphane önizleme kartları, sıralayıcının sol listesi (en dar) */
+  --hucre-7: calc(230 * var(--u));     /* sıralayıcının sol listesi (en geniş) */
+  --mini-hucre: calc(18 * var(--u));   /* düğme boyutu şemasındaki minik kare */
+  --saat-sutun: calc(70 * var(--u));   /* kayıt listesindeki saat sütunu */
+  --yan-sutun-en-dar: calc(280 * var(--u)); /* yan sütunun en dar hali (OBS sahneleri, Ekranlar formu, Paneller'in yan sütunları) */
+  --yan-sutun: calc(360 * var(--u));   /* yan sütunun en geniş hali */
+  --sayfa-en-genis: calc(860 * var(--u)); /* tek sütunlu sayfalar (Ayarlar, Hata Ayıklama) */
+  --seviye-kalinlik: calc(6 * var(--u)); /* ses seviyesi çubuğu */
+}
+
+/* ===================== 1. Temadan bağımsız değerler ===================== */
+  /* Ölçü tabanı (köşe tabanı, yazı tipi, kalınlık, hareket, --ak/--kara): turkmorfizm/olcu.css */
+:root {
+  --kose-cihaz: 34px; /* Düzenleyici'deki telefon çerçevesi (gerçek cihaz köşesi taklidi; sanal cihaz kendi ölçeğinde, motora bağlı değil) */
+  /* --kose-tam (hap biçimi) 3c'de türetilir: Keskin'de --kose-3, Orta/Yuvarlak'ta 999px */
+
+
+  /* --- Simge --- */
+  /* Boyutlar (--simge-1…4) 0. bölümde */
+
+
+  /* --- Panel düğmesindeki durum rozeti (YAYINDA, ÖNİZLEME, KAPALI, KAYIT süresi…; TASARIM.md 7e). Tek kalıp: yer, boyut, köşe aynı --- */
+  --tus-rozet-ic: var(--a2);          /* düğme kenarından uzaklık (köşe eğrisine binmez) */
+  --tus-rozet-ic-kucuk: var(--a15);   /* küçük düğmede */
+  --tus-rozet-boy: var(--sabit-2);    /* yazı boyu */
+  --tus-rozet-boy-kucuk: var(--sabit-1);
+  --tus-rozet-dolgu: var(--a0) var(--a15);
+  --tus-rozet-kose: var(--kose-1);
+
+  /* --- Bileşen ayarları (görünüm seçenekleri değiştirir) --- */
+  --kart-bosluk: var(--a4);    /* kart iç boşluğu */
+  --kaydirma-cubugu: calc(8 * var(--u)); /* kaydırma çubuğunun eni; bölümlerde yeri hep ayrılı (scrollbar-gutter), bölüm dışındaki şerit buna göre hizalanır */
+  /* Kart, ızgara hücresi ve sayfa yerleşimi ölçüleri 0. bölümde (TASARIM.md 6c).
+     Dar ekran geçişleri (CSS değişkeni @media'da kullanılamaz; değerler sabit, sadece bu üçü): 480 küçük telefon · 760 telefon · 1023 tablet */
+  --ust-baslik-boy: var(--boy-5); /* üst çubuktaki sayfa başlığı; telefonda ve alçak yatay ekranda --boy-4 (temel.css) */
+  --dugme-satir: 2;            /* düğme yazısı en fazla kaç satır; fazlası "…" (TASARIM.md 6b) */
+  --satir-dugme: 1.25;         /* düğme sırasındaki iki satırlı yazının satır yüksekliği */
+  --kalin-dugme: 700;          /* düğme yazı kalınlığı */
+  --dugme-golge: none;         /* ana düğme gölgesi */
+
+
+  /* --- Temadan bağımsız renkler (renkli zeminlerin üstü, durumlar) --- */
+  --siyah: #000000;           /* görüntü önizleme zemini */
+  --tus-zemin: #26302b;       /* rengi seçilmemiş panel düğmesi */
+  --qr-zemin: #ffffff;
+  /* Durumlar */
+  --durum-yayinda: #cf2f3c;   /* YAYINDA dolgu (beyaz yazı 5.1:1) */
+  --durum-kayit: #cf2f3c;     /* KAYIT dolgu */
+  --durum-nokta: #e5484d;     /* beyaz şerit üstündeki canlı nokta */
+  --durum-onizleme: #2fbf4a;  /* stüdyo önizleme (koyu yazı 8:1) */
+  --durum-onizleme-yazi: #0b0e0f;
+  --durum-acik-yazi: #0b6b1f; /* beyaz etiket üstünde "AÇIK" */
+  --durum-kapali-1: #9d1826;  /* kapalı / susturulmuş çizgili zemin */
+  --durum-kapali-2: #b51f2e;
+  --durum-iyi: #2ea043;       /* gösterge çerçevesi: iyi */
+  --durum-dikkat: #d29922;    /* gösterge çerçevesi: dikkat */
+  --durum-sorun: #e5484d;     /* gösterge çerçevesi / çakışma: sorun */
+  /* Ses seviyesi çubuğu (mikser, Parca.sesKanali): OBS'teki gibi -60…0 dB; yeşil -20'ye, sarı -9'a kadar, sonrası kırmızı */
+  --seviye-iyi: var(--durum-iyi); --seviye-dikkat: var(--durum-dikkat); --seviye-sorun: var(--durum-sorun);
+  --seviye-sari-baslar: 66.7%; --seviye-kirmizi-baslar: 85%; 
+  --sari-dolgu: #ffc44d;       /* sarı rozet zemini (iki temada aynı) */
+  --rozet-uyari-yazi: #1a1200; /* sarı rozet üstündeki yazı (11:1) */
+  /* Kütüphane köken etiketleri (beyaz yazı ≥4.5:1): motorun tek paletinden, güçlü tema renkleri (Z7 I; önce elle seçilmiş hex) */
+  --etiket-obs: var(--y-tema-semerkant); --etiket-hazir: var(--y-tema-halic); --etiket-benim: var(--y-tema-patlican); --etiket-duzen: var(--y-tema-bakir);
+  /* Özel renk seçicinin gökkuşağı halkası */
+  --gokkusagi: conic-gradient(#ff4d5e, #ffc44d, #53fc18, #00e5ff, #1f6feb, #9146ff, #ff4d5e);
+  --tus-kabarti: inset 0 0 0 1.5px var(--ak-2), inset 0 -3px 0 var(--kara-1);
+  /* Düzenleyici'deki telefon çerçevesi */
+  --cerceve-1: #22282a; --cerceve-2: #3a4245;
+  /* Sanal cihaz (Düzenleyici, vitrin): kasa, kenar parıltısı, ekran ve kamera */
+  --cihaz-kasa: #16191b; --cihaz-kenar: #4a5357; --cihaz-parilti: rgba(255,255,255,.14); --cihaz-ekran: #000000; --cihaz-kamera: #050607; --cihaz-lens: #1d2a36;
+  /* Ekranlar: saydam bant önizlemesinin dama zemini */
+  --dama-1: #2a2f2c; --dama-2: #353b37;
+}
+
+/* ===================== 2. Koyu tema (varsayılan) =====================
+   Program temayı html etiketine data-tema ile koyar. Bir kutuya da uygulanabilir: class="tema-koyu" / "tema-acik"
+   (vitrin iki temayı yan yana böyle gösterir). */
+:root {
+  --vurgu: #22E06B;            /* ana renk (kullanıcı Ekranlar → Genel'den değiştirebilir) */
+  --vurgu-yazi: #0b0e0f;       /* ana renkli düğmenin yazısı (ortak.js renge göre seçer) */
+}
+:root, .tema-koyu {
+  --vurgu-metin: var(--vurgu); /* zemin üstünde ana renkli yazı/simge */
+  --vurgu-cizgi: var(--vurgu); /* seçili öğe çerçevesi, sürükleme hedefi, odak kenarı (zemine 3:1) */
+  --vurgu-zemin: rgba(34,224,107,.15); /* ana rengin hafif dolgusu */
+  --zemin: #0b0e0f;      /* sayfa zemini */
+  --yuzey: #141a17;      /* kart, menü */
+  --yuzey2: #1b231f;     /* kart içi kutu, seçili öğe, ikincil düğme */
+  --yuzey3: #232d28;     /* üzerine gelinen öğe, iskelet parıltısı */
+  --cizgi: #2a352f;      /* ayırıcı çizgi, kart kenarı */
+  --cizgi-guclu: #56645c;/* giriş alanı kenarı (zemine 3:1) */
+  --girdi: #0e1311;      /* giriş alanı zemini */
+  --kayit: #070909;      /* hata kaydı zemini */
+  --cihaz-sistem: #000000; /* sanal cihazda telefonun gezinme alanı (sistem alanı, uygulamadan ayrı ton) */
+  --yazi: #eef3ef;       /* ana yazı (15.7:1) */
+  --soluk: #b4c0b9;      /* ikincil yazı (8.5:1) */
+  --silik: #8a968f;      /* üçüncül yazı, yer tutucu (5.2:1) */
+  --kirmizi: #ff4d5e;    /* hata/tehlike yazısı (4.9:1) */
+  --sari: #ffc44d;       /* uyarı yazısı (11:1) */
+  --hata-zemin: #3a1418; --hata-yazi: #ffd0d5; --hata-cizgi: #5a2028; /* uyarı şeridi */
+  --kayit-hata-zemin: #1d0b0e; --kayit-hata-yazi: #ffb3bb;
+  --golge: rgba(0,0,0,.5);
+  --perde: rgba(0,0,0,.6);      /* pencere arkası karartma */
+  --perde-hafif: rgba(0,0,0,.5);
+  --yerlesim-cizgi: rgba(255,255,255,.25); --yerlesim-hucre: rgba(255,255,255,.38); --yerlesim-dolgu: rgba(255,255,255,.04);
+  --tasan-cizgi: rgba(255,196,77,.55); --tasan-dolgu: rgba(255,196,77,.06);
+  --sorun-dolgu: rgba(255,77,94,.15);
+  --kapali-parilti: rgba(229,72,77,.55); /* kapalı düğmenin kırmızı parıltısı */
+  color-scheme: dark;
+}
+
+/* ===================== 3. Açık tema ===================== */
+html[data-tema="acik"], .tema-acik {
+  --vurgu-metin: #257508;  /* yeşil yazı beyazda 5.8:1, yüzey2'de 4.9:1 */
+  --vurgu-cizgi: var(--vurgu-metin); /* parlak yeşil beyazda görünmez (1.4:1); seçim çizgisi koyu yeşil */
+  --zemin: #eef2f0;
+  --yuzey: #ffffff;
+  --yuzey2: #e7ece9;
+  --yuzey3: #dde4e0;
+  --cizgi: #cfd8d3;
+  --cizgi-guclu: #7d8a83;
+  --girdi: #f7f9f8;
+  --kayit: #f7f9f8;
+  --cihaz-sistem: #c9cfd5;
+  --yazi: #111614;
+  --soluk: #3c4842;
+  --silik: #5f6c66;
+  --kirmizi: #c4162a;
+  --sari: #8a5a00;
+  --hata-zemin: #ffe5e8; --hata-yazi: #7a1020; --hata-cizgi: #f2b8c0;
+  --kayit-hata-zemin: #ffecee; --kayit-hata-yazi: #9b1c2c;
+  --golge: rgba(0,0,0,.18);
+  --perde: rgba(0,0,0,.45);
+  --perde-hafif: rgba(0,0,0,.35);
+  --yerlesim-cizgi: rgba(0,0,0,.25); --yerlesim-hucre: rgba(0,0,0,.35); --yerlesim-dolgu: rgba(0,0,0,.03);
+  color-scheme: light;
+}
+
+/* ===================== 3b. SADE KOYU GÖRÜNÜMÜ (seçenek; varsayılan Yonga) =====================
+   Sadece değişken takımı; html etiketine .gorunum-sade. İki temada da WCAG AA (yazı 4.5:1, giriş kenarı 3:1) ölçüldü. */
+
+/* Sade koyu: neredeyse siyah, doygunluğu düşük, ince çizgiler, küçük köşeler, gölgesiz */
+.gorunum-sade {
+  --zemin: #000000; --yuzey: #0d0e0f; --yuzey2: #17181a; --yuzey3: #202124; --cizgi: #1c1d20; --tus-zemin: #1d1e21; --cizgi-guclu: #5c6168;
+  --girdi: #0a0b0c; --kayit: #050506; --yazi: #ededef; --soluk: #a9adb3; --silik: #868b92; --kirmizi: #ff5a68; --sari: #ffc44d;
+  --golge: rgba(0,0,0,.6);
+  --kose-taban-2: 6; --kose-taban-3: 8; --kose-taban-4: 10; --kose-taban-5: 14; --kose-taban-6: 18;
+  --dugme-golge: none;
+}
+.gorunum-sade.tema-acik, html[data-tema="acik"].gorunum-sade {
+  --zemin: #f6f6f7; --yuzey: #ffffff; --yuzey2: #ececee; --yuzey3: #e2e2e5; --cizgi: #e3e3e6; --cizgi-guclu: #868a91;
+  --girdi: #fafafa; --kayit: #fafafa; --yazi: #0f1012; --soluk: #41454b; --silik: #5f636a; --kirmizi: #c4162a; --sari: #8a5a00;
+  --golge: rgba(0,0,0,.12);
+}
+/* ===================== 3c. Türetilen değerler (her tema kutusunda yeniden hesaplanır) ===================== */
+:root, .tema-koyu, .tema-acik, .gorunum-sade, .gorunum-yonga, [data-olcek] {
+  --basari: var(--vurgu-metin);
+  --kose-tus: var(--kose-3);           /* panel düğmesi + Düzenleyici'deki hücresi: her görünümde kartın (--kose-4) bir basamak altı */
+  --odak: var(--vurgu-metin);           /* klavye odağı halkası */
+  --golge-1: 0 2px 8px var(--golge);    /* hafif kalkık: sürüklenen sekme */
+  --golge-2: 0 8px 24px var(--golge);   /* bildirim, açılır menü, yüzen düğme */
+  --golge-3: 0 20px 60px var(--golge);  /* pencere */
+  --golge-ust: 0 -10px 14px -10px var(--golge); /* altta yapışık çubuk */
+  --golge-alt: 0 8px 10px -10px var(--golge);   /* üstte yapışık çubuk */
+  /* Alt gezinme çubuğu (TASARIM.md 7e; ölçek motoruna bağlı değil: ince çizgi ve cihazlar.js alanHesapla aynası, 3a). Kalınlığı boy (.cubuk-boy-*), rengi/opaklığı belirginlik (.cubuk-silik / .cubuk-belirgin) belirler; ikisi de cihaz başına */
+  --cubuk-yuk: var(--dokun);            /* tek başına çubuğun (vitrin, sanal cihaz değil) dokunma alanı */
+  --cubuk-yer: 22px;                    /* telefonda panelden ayrılan yer (alt güvenli boşluk hariç); kalınlık "İnce" */
+  --cubuk-yer-menulu: 22px;             /* aynısı, dik telefonda eski alt menü açıkken */
+  --cubuk-bosluk: 5px;                  /* çizginin üstünde/altında kalan boşluk: çizgi yerin geri kalanını doldurur */
+  --cubuk-kose: var(--kose-tus);        /* parçaların köşesi: panel düğmesiyle aynı, görünümü izler (hap değil) */
+  --cubuk-orta-fark: 2px;               /* orta parça yanlardan bu kadar ince (uçlar daha belirgin) */
+  --cubuk-tasma: 10px;                  /* dokunma alanının yukarı görünmez taşması (bölümün alt boşluğundan küçük) */
+  --cubuk-yan-opak: 1;                  /* sol/sağ parça (önceki/sonraki panelin rengi) */
+  --cubuk-orta: var(--soluk);           /* orta parça: sabit, nötr */
+  --cubuk-iz: var(--yazi);              /* orta parçanın ortasındaki küçük açık iz */
+  --cubuk-seri-ek: 8px;                 /* basılı tutunca orta parça bu kadar kalınlaşır, içinde renk şeridi akar */
+}
+.cubuk-silik { --cubuk-yan-opak: .5; --cubuk-orta: var(--cizgi-guclu); --cubuk-iz: var(--soluk); }
+/* Kalınlık (cihaz başına, ortak.js cubukBoyUygula): yer İnce 22 / Orta 38 / Kalın 50 (menülü 22 / 34 / 44); çizgi = yer − 2 × --cubuk-bosluk */
+.cubuk-boy-orta { --cubuk-yer: 38px; --cubuk-yer-menulu: 34px; }
+.cubuk-boy-kalin { --cubuk-yer: 50px; --cubuk-yer-menulu: 44px; }
+.cubuk-belirgin { --cubuk-yan-opak: 1; --cubuk-orta: var(--yazi); --cubuk-iz: var(--soluk); }
+/* Kullanıcı ana rengi değiştirdiyse hafif dolgu ve açık temadaki yeşil yazı ondan türetilir (destekleyen tarayıcıda) */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  :root, .tema-koyu, .tema-acik { --vurgu-zemin: color-mix(in srgb, var(--vurgu) 15%, transparent); }
+  html[data-tema="acik"], .tema-acik { --vurgu-metin: color-mix(in srgb, var(--vurgu) 45%, var(--siyah)); }
+}
+
+/* ===================== 3e. Köşeler seçimi (Ayarlar → Görünüm; html etiketinde, bütün cihazlarda aynı) =====================
+   Sınıf yoksa "Keskin" (1. bölümdeki --kose-carpan, varsayılan). Kullanıcının düğmeye verdiği renk/resim etkilenmez, sadece köşe.
+   Yuvarlak ölçülü (karar 8.12: "fazla yuvarlak"): taban × .8, kart 13 · pencere 16 px civarı. */
+
+/* ===================== 3f. Yazı tipi seçimi (Ayarlar → Görünüm; cihaz başına, ortak.js yaziTipiUygula html'e .yazi-tipi-* koyar) =====================
+   İndirme yok: her aile cihazda varsa o, yoksa sıradaki (Windows / Android / Apple karşılıkları). Ölçek motoru (--boy-*) aynen geçerli. */
+.yazi-tipi-yuvarlak { --yazi-tipi: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Segoe UI Variable Display", "Segoe UI", Roboto, system-ui, sans-serif; }
+.yazi-tipi-klasik { --yazi-tipi: "Iowan Old Style", "Palatino Linotype", Palatino, Charter, Georgia, "Noto Serif", "Droid Serif", serif; }
+.yazi-tipi-dar { --yazi-tipi: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif; }
+
+/* ===================== 4. Temel davranışlar (bütün sayfalar) ===================== */
+/* Klavye odağı: sadece klavyeyle gezilince görünür halka (fare/dokunmada çıkmaz) */
+:focus-visible { outline: 2px solid var(--odak); outline-offset: 2px; }
+:where(input, select, textarea):focus-visible { outline: 2px solid var(--odak); outline-offset: 1px; }
+/* Basınca hafif içe çökme (bütün düğmeler; kendi basma hareketi olanlar kendi kuralıyla ezer) */
+:where(button:not(.tus), .dugme, [role=button]) { transition: transform var(--sure-1) var(--egri-cik), background-color var(--sure-2), border-color var(--sure-2), color var(--sure-2), opacity var(--sure-2); }
+:where(button:not(:disabled):not(.tus), .dugme:not(:disabled), [role=button]):active { transform: scale(var(--cokme)); }
+/* Yayında kırmızı nabız ve diğer gidip gelen hareketler */
+@keyframes yanson { 50% { opacity: .35; } }
+/* Nabız halkası temanın kırmızısıyla (açık temada koyu kırmızı) başlar, genişleyip kaybolur: her zeminde görünür */
+@keyframes nabiz { 0% { box-shadow: 0 0 0 0 var(--kirmizi); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
+@keyframes belir { from { opacity: 0; } }
+/* Bölüm ve sekme geçişi: sadece opaklık + konum (telefonda en hafif hâl). Opaklık hiç sıfıra inmez: hareket takılsa da sayfa görünür kalır */
+@keyframes bolumGel { from { opacity: .35; transform: translateY(6px); } }
+@keyframes sekmeGel { from { opacity: .4; } }
+/* Pencere hareketleri sadece konum/ölçü değiştirir, görünürlüğe (opaklık) dokunmaz: hareket takılsa da pencere görünür kalır */
+@keyframes pencereGel { from { transform: translateY(8px) scale(.98); } }
+@keyframes alttanGel { from { transform: translateY(24px); } }
+@keyframes yandanGel { from { transform: translateX(24px); } }
+@keyframes iskelet { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* İskelet yükleme: içerik gelene kadar yerinde parlayan gri kutular */
+.iskelet { display: block; border-radius: var(--kose-2); min-height: var(--a3);
+  background: var(--yuzey2);
+  background: linear-gradient(90deg, var(--yuzey2) 0%, var(--yuzey3) 50%, var(--yuzey2) 100%) 0 0 / 200% 100%;
+  animation: iskelet var(--sure-nabiz-yavas) linear infinite; }
+.iskelet.satir-i { height: var(--a3); margin-bottom: var(--a2); }
+
+/* Hareketi azalt (telefon/bilgisayar erişilebilirlik ayarı): bütün hareketler kapanır */
+@media (prefers-reduced-motion: reduce) {
+  :root { --sure-1: 1ms; --sure-2: 1ms; --sure-3: 1ms; --sure-4: 1ms; --sure-5: 1ms; --cokme: 1; }
+  *:not(.onay-isaret), *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}

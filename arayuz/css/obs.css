@@ -1,0 +1,106 @@
+/* yongastream · obs.css · OBS bölümü */
+  /* ---------- OBS bölümü ---------- */
+  /* OBS bağlı değil (obs.js obsCiz): boş "Sahneler" kartı gizli, ortada tek iş */
+  .obs-baglisiz .obs-sahne-kart { display: none; }
+  .obs-sahne { display: flex; align-items: center; gap: var(--a25); width: 100%; min-height: calc(52 * var(--u)); padding: var(--a2) var(--a25); border-radius: var(--kose-3); border: 1px solid transparent;
+    background: none; color: var(--yazi); text-align: left; cursor: pointer; font: inherit; font-weight: 700; }
+  .obs-sahne:hover { background: var(--yuzey2); }
+  .obs-sahne.secili { background: var(--yuzey2); border-color: var(--vurgu-cizgi); }
+  .obs-sahne .obs-simge { width: calc(36 * var(--u)); height: calc(36 * var(--u)); border-radius: var(--kose-3); background: var(--yuzey2); display: grid; place-items: center; flex: none; overflow: hidden; }
+  .obs-sahne .obs-simge svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+  .obs-simge img { width: 100%; height: 100%; object-fit: cover; }
+  .obs-sahne span.ad { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .obs-rozet { font-size: var(--boy-1); font-weight: 900; letter-spacing: .5px; padding: var(--a1) var(--a15); border-radius: var(--kose-tam); flex: none; }
+  .obs-rozet.yayin { background: var(--durum-yayinda); color: var(--ustune-acik); }
+  .obs-rozet.oniz { background: var(--durum-onizleme); color: var(--durum-onizleme-yazi); }
+  @media (max-width: 760px) {
+    /* Telefonda sahneler sığan sıralı ızgara (13.12 gece: yatay şeritte kutular ekran boyu uzuyor, üçüncüsü kesiliyordu); alttaki düğmeler tam satır */
+    #obsSahneler { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--satir-ad-en-dar) + var(--dokun))), 1fr)); gap: var(--a15); align-items: start; }
+    #obsSahneler > :not(.obs-sahne) { grid-column: 1 / -1; }
+    #obsSahneler .obs-sahne { border-color: var(--cizgi); }
+  }
+  .obs-baslik { display: flex; align-items: center; gap: var(--a3); flex-wrap: wrap; }
+  .obs-baslik .obs-simge { width: calc(52 * var(--u)); height: calc(52 * var(--u)); border-radius: var(--kose-4); background: var(--yuzey2); border: 1px dashed var(--cizgi); display: grid; place-items: center; cursor: pointer; overflow: hidden; flex: none; color: var(--yazi); }
+  .obs-baslik .obs-simge svg { width: var(--simge-4); height: var(--simge-4); }
+  .obs-ad { flex: 1; min-width: calc(160 * var(--u)); font-size: var(--boy-6); font-weight: 900; background: none; border: 1px solid transparent; border-radius: var(--kose-3); padding: var(--a15) var(--a2); color: var(--yazi); text-align: left; cursor: text; }
+  .obs-ad:hover { border-color: var(--cizgi); }
+  input.obs-ad { border-color: var(--vurgu-cizgi); background: var(--girdi); }
+  .obs-goruntu { margin-top: var(--a3); border-radius: var(--kose-3); overflow: hidden; background: var(--siyah); aspect-ratio: 16 / 9; display: grid; place-items: center; color: var(--soluk); }
+  .obs-goruntu img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .obs-oge { display: flex; align-items: center; gap: var(--a25); padding: var(--a2) 0; border-bottom: var(--ayirici-cizgi); }
+  .obs-oge:last-child { border-bottom: 0; }
+  .obs-oge.kapali-oge > i { opacity: .45; }
+  .obs-oge.kapali-oge .obs-oge-bilgi b, .obs-oge.kapali-oge .obs-oge-bilgi small { color: var(--silik); } /* gizli kaynak: yazı okunur kalsın (4.5:1) */
+  .obs-oge > i { width: calc(34 * var(--u)); height: calc(34 * var(--u)); border-radius: var(--kose-2); background: var(--yuzey2); display: grid; place-items: center; flex: none; }
+  .obs-oge > i svg { width: var(--simge-2); height: var(--simge-2); }
+  .obs-oge-bilgi { flex: 1; min-width: 0; }
+  .obs-oge-bilgi b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .obs-oge-bilgi small { color: var(--soluk); font-size: var(--boy-2); }
+  .obs-oge-dugmeler { display: flex; gap: var(--a1); flex: none; }
+  .obs-oge-dugmeler .acik-d { color: var(--vurgu-metin); }
+  /* Dar telefonda kaynak adı tam okunsun: düğmeler adın altına iner */
+  @media (max-width: 480px) {
+    .obs-oge { flex-wrap: wrap; }
+    .obs-oge-dugmeler { width: 100%; padding-left: var(--dokun); /* simge (34) + aralık (10) */ justify-content: space-between; }
+    .obs-oge-dugmeler .dugme { flex: 1; width: auto; max-width: calc(56 * var(--u)); }
+  }
+  /* Menüde OBS bağlantı durumu (telefonda Panel öğesi, bilgisayarda Panel gizliyken OBS öğesi): css/yonga.css "OBS durumu" (Z7 N) */
+  /* Menünün alt kısmı: Kur, CANLI ve OBS durumu. Menü öğeleriyle aynı boyda. */
+  nav.menu .menu-alt { margin-top: auto; display: flex; flex-direction: column; gap: var(--a15); }
+  nav.menu .menu-alt > * { min-height: calc(64 * var(--u)); }
+  nav.menu .menu-alt > .gizli { display: none; }
+  nav.menu .rozet { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--a15); border-radius: var(--kose-3);
+    padding: var(--a2) var(--a1); font-size: var(--boy-1); font-weight: 700; text-align: center; line-height: 1.15; background: none; border: none; color: var(--soluk); }
+  nav.menu .rozet i { width: calc(12 * var(--u)); height: calc(12 * var(--u)); margin: 0; }
+  nav.menu .rozet.iyi i { background: var(--durum-iyi); }
+  nav.menu .rozet.kotu i { background: var(--kirmizi); box-shadow: var(--halka-kotu-isik); }
+  nav.menu .rozet .ryz { white-space: normal; }
+  nav.menu #rozetBaglanti .ryz { display: block; }
+  nav.menu .rozet.canli { color: var(--ustune-acik); background: var(--durum-yayinda); }
+  @media (max-width: 760px) and (orientation: portrait) and (not ((hover: hover) and (pointer: fine))) {
+    /* Altta bütün öğeler eşit genişlikte: alt kısım ayrı kutu gibi davranmaz */
+    nav.menu .menu-alt { display: contents; }
+    nav.menu .menu-alt > * { flex: 1; min-height: calc(56 * var(--u)); min-width: 0; }
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    nav.menu .menu-alt > * { min-height: calc(50 * var(--u)); }
+    nav.menu .rozet { font-size: var(--sabit-2); gap: var(--a1); padding: var(--a1) var(--a0); }
+  }
+  /* Menüde sadece simgeler (Ayarlar → Görünüm): yazılar gizlenir, menü daralır, düğmelere yer kalır.
+     Ölçüler değişirse js/cihazlar.js → alanHesapla'daki sayılar da değişmeli (60 / 56 / 53). */
+  body.menu-simge nav.menu { width: calc(60 * var(--u)); padding: var(--a25) var(--a15); }
+  body.menu-simge nav.menu .logo { display: none; }
+  body.menu-simge nav.menu button, body.menu-simge nav.menu .rozet { font-size: 0; gap: 0; justify-content: center; }
+  body.menu-simge nav.menu button, body.menu-simge nav.menu .menu-alt > * { min-height: calc(46 * var(--u)); padding: var(--a15) var(--a0); }
+  body.menu-simge nav.menu .rozet.canli #canliSure { font-size: var(--sabit-2); margin-top: var(--a1); }
+  @media (max-width: 760px) and (orientation: portrait) and (not ((hover: hover) and (pointer: fine))) {
+    body.menu-simge nav.menu { width: auto; padding: var(--a15) var(--a15) calc(var(--a15) + env(safe-area-inset-bottom)); }
+    body.menu-simge nav.menu button, body.menu-simge nav.menu .menu-alt > * { min-height: calc(40 * var(--u)); }
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    body.menu-simge nav.menu { width: calc(56 * var(--u) + env(safe-area-inset-left)); padding: var(--a15); padding-left: calc(var(--a15) + env(safe-area-inset-left)); }
+    body.menu-simge nav.menu button, body.menu-simge nav.menu .menu-alt > * { min-height: calc(40 * var(--u)); }
+  }
+  /* Telefon/tablet (uzak cihaz): sadece Panel ve kendi görünüm ayarları; düzenleme bilgisayardan */
+  /* Telefonda Düzenleyici hiç yok; OBS ve Ekranlar Ayarlar → "Telefonda görünecek bölümler"e göre (tel-gizli) */
+  body.uzak nav.menu button[data-bolum="duzen"], body.uzak nav.menu .menu-ayirici, body.uzak nav.menu button.tel-gizli { display: none !important; }
+  /* Tek işe kilitli cihaz (Düzenleyici → cihaz ayarı → "Sadece bunu göstersin"): diğer bölümler ve sayfa şeridi gizli */
+  body.uzak nav.menu button.gorev-gizli { display: none !important; }
+  /* Alt menüde hiçbir bölüm açık değilse (yeni varsayılan) menü hiç yok: her yere Panel merkezinden gidilir (gezinme.js) */
+  body.uzak.alt-menu-yok nav.menu { display: none !important; }
+  body.gorev-sayfa-kilit #sayfalar { display: none !important; }
+  /* Sayfa atanmış cihaz (çok cihazlı kullanım): sadece o sayfalar; menü hiç çizilmez, bütün ekran düğmelere kalır */
+  body.sade-cihaz nav.menu { display: none !important; }
+  /* Düzenleyici: sayfa sekmesi cihazın üstüne sürüklenirken bırakılacak yer */
+  .cihaz-cip.birak { outline: 2px dashed var(--vurgu-cizgi); outline-offset: 2px; }
+  #dzSayfalar button[draggable="true"] { cursor: grab; }
+  #dzSayfalar button.bu-cihazda-yok { opacity: .45; }
+  body.uzak .ayar-grup[data-grup="genel"] > .kart:not(.uzakta), body.uzak .ayar-grup[data-grup="genel"] > p.bilgi { display: none; }
+
+  /* ---------- Mikser bölümü (js/mikser.js): üstte görünüm seçimi, altta sınıf sınıf kartlar (geniş ekranda yan yana) ---------- */
+  .mikser-ust { margin-bottom: var(--a35); }
+  .mikser-ust .segment { max-width: 100%; }
+  .mikser-ust .segment button { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Voicemeeter kartları (js/voicemeeter.js, 4b): OBS kartlarının altında; kurulu değilse gizli */
+  #vmIcerik { margin-top: var(--a4); }
+  #vmIcerik[hidden] { display: none; }

@@ -1,0 +1,114 @@
+{
+  "name": "yongastream",
+  "productName": "yongastream",
+  "version": "0.7.0",
+  "yongaAsama": "beta",
+  "description": "Telefonu OBS kumandasına çeviren program",
+  "author": "YongaSoft",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "type": "module",
+  "main": "masaustu/ana.mjs",
+  "scripts": {
+    "program": "electron .",
+    "paketle": "electron-builder --win nsis",
+    "tasarim-denetim": "node araclar/tasarim-denetim.mjs",
+    "guvenlik-denetim": "node araclar/guvenlik-denetim.mjs",
+    "saldiri-denemesi": "node araclar/saldiri-denemesi.mjs",
+    "duman-testi": "node araclar/duman-testi.mjs",
+    "dil-denetim": "node araclar/dil-denetim.mjs",
+    "tasma-denetim": "node araclar/tasma-denetim.mjs",
+    "gorsel-denetim": "node araclar/gorsel-denetim.mjs",
+    "kurulum-gorseli": "electron araclar/kurulum-gorseli.cjs",
+    "tiklama-denetim": "node araclar/tiklama-denetim.mjs",
+    "ag-olcumu": "node araclar/ag-olcumu.mjs"
+  },
+  "dependencies": {
+    "koffi": "^3.3.8",
+    "node-forge": "^1.4.4",
+    "obs-websocket-js": "^5.0.6",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "ws": "^8.23.1"
+  },
+  "build": {
+    "appId": "com.yongastream.app",
+    "productName": "yongastream",
+    "copyright": "Copyright © 2026 YongaSoft",
+    "directories": {
+      "output": "dagitim",
+      "buildResources": "masaustu/kurulum"
+    },
+    "files": [
+      "package.json",
+      "masaustu/**",
+      "sunucu/*.js",
+      "sunucu/package.json",
+      "sunucu/kisayollar/*.js",
+      "sunucu/baglantilar/*.js",
+      "sunucu/baglantilar/twitch-kimlik.json",
+      "arayuz/**",
+      "mevcut/**",
+      "!mevcut/*.py",
+      "!masaustu/kurulum*",
+      "!arayuz/vitrin*.html",
+      "!arayuz/turkmorfizm/vitrin.html",
+      "!arayuz/turkmorfizm/bitig*",
+      "!arayuz/turkmorfizm/jetonlar.js",
+      "!arayuz/turkmorfizm/*.md",
+      "!**/node_modules/**/*.map",
+      "!**/node_modules/**/*.d.ts",
+      "!**/node_modules/**/{CHANGELOG,CONTRIBUTING,HISTORY}.md",
+      "!**/node_modules/koffi/doc/**"
+    ],
+    "extraFiles": [
+      "LICENSE",
+      "THIRD-PARTY-LICENSES.md"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "grantFileProtocolExtraPrivileges": false
+    },
+    "asarUnpack": [
+      "node_modules/koffi/**",
+      "node_modules/@koromix/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "masaustu/simge.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "artifactName": "yongastream-kurulum-${version}.${ext}",
+      "perMachine": true,
+      "allowToChangeInstallationDirectory": true,
+      "include": "masaustu/kurulum.nsh",
+      "installerHeader": "masaustu/kurulum/ust-serit.bmp",
+      "installerSidebar": "masaustu/kurulum/yan-kurulum.bmp",
+      "uninstallerSidebar": "masaustu/kurulum/yan-kaldirma.bmp",
+      "installerLanguages": [
+        "en_US",
+        "tr_TR",
+        "de_DE",
+        "es_ES",
+        "fr_FR",
+        "id_ID",
+        "ja_JP",
+        "pt_BR",
+        "ru_RU"
+      ],
+      "displayLanguageSelector": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "yongastream",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.3.0",
+    "electron-builder": "^26.18.0"
+  }
+}

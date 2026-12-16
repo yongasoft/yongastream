@@ -1,0 +1,211 @@
+<p align="center">
+  <a href="README.md"><img src="logo/dugme-en-secili.svg" alt="English" height="32"></a>
+  <a href="README.tr.md"><img src="logo/dugme-tr.svg" alt="Türkçe" height="32"></a>
+</p>
+
+<p align="center">
+  <img src="logo/yonga-logo.svg" alt="yongastream" width="120">
+</p>
+
+# yongastream
+
+**Turns your phone or tablet into a remote control for your PC.** Press a button on the phone: a macro runs on your computer, a program opens, the volume changes. If you stream, connect OBS Studio as well: the scene changes, the microphone mutes, the break screen opens, the camera goes full screen. A streamer with a single monitor can run everything from the phone without leaving the game.
+
+**OBS is not required.** Buttons, macros, audio and window control work without it; connecting OBS adds the streaming features.
+
+<p align="center">
+  <a href="https://github.com/yongasoft/yongastream/releases/latest"><img src="logo/dugme-download.svg" alt="Download for Windows" height="64"></a>
+</p>
+
+<p align="center">
+  <img src="logo/ekran/en-phone.png" alt="Button panel on a phone" width="190">
+  <img src="logo/ekran/en-pc.png" alt="Panels on the PC" width="640">
+</p>
+
+- **No yongastream account, no cloud.** Your data stays on your own computer, and the phone connects over your home Wi-Fi. The internet is for the features you turn on: a Twitch account, Multistream, links; once a day the program also checks for a new version, which you can turn off ([every connection](PRIVACY.md)).
+- **Nothing to install on the phone.** It opens in the phone's browser; you can add it to the home screen.
+- **No key emulation:** OBS commands go through OBS's own WebSocket feature, so it works while a game is in the foreground.
+- **Anyone can read the code.** You (or someone you trust) can check what it does. License below.
+
+> **Status: first open beta.** It has had little testing with real OBS set-ups, phones and accounts. Try it once before an important stream. **We are waiting for your feedback:** [Issues](../../issues) or contact@yongasoft.com. **Windows only** for now.
+>
+> **Nine languages:** Turkish, English, German, Spanish, French, Brazilian Portuguese, Russian, Indonesian and Japanese.
+>
+> **About the translations:** the program and this page are written in Turkish first. All other languages are AI-assisted translations. If a sentence reads wrong or odd, please tell us: contact@yongasoft.com or [Issues](../../issues).
+
+---
+
+## What it can do
+
+- **Button panel:** switch scenes, mute/unmute, show/hide sources, toggle filters, pick a transition, start/stop stream, recording, replay, virtual camera, studio mode, screenshot. Important buttons can be "hold to press" or have a countdown.
+- **Break mode and full-screen camera:** one button for the break scene with microphones muted; the camera goes full screen with a smooth fade.
+- **Stream screens:** starting-soon, break and short-break screens (countdown, bell sound), social media banner. Added to OBS with one click, updated live. They come with a ready design; you can replace it with your own image.
+- **Twitch account (optional; YouTube accounts are coming soon):** chat on your phone and computer; follows, subscriptions, bits and raids; the viewer count; a preview of your own stream. The program only reads, it never writes to your chat. Tested with a real account (13.12.2026), but only a little so far.
+- **Alerts on stream:** a short screen with a picture, the name and a sound when someone follows, subscribes, sends bits or raids. Internet addresses in viewers' messages are filtered; you can add words to hide.
+- **Chat commands:** a viewer types `!name` and a macro you chose runs; you decide who may use it and how often.
+- **Multistream (experimental):** sends the one stream from OBS to several platforms without re-encoding it. Each platform has its own rules about streaming elsewhere at the same time; check them before you turn it on.
+- **Info banners, progress bars, counters and lists** on stream, controlled from the phone.
+- **Photo and clip:** one button takes a photo or a clip of the stream moment.
+- **Macros (Windows):** keyboard shortcuts, multi-step macros, media keys, open program/file/folder/site, canned text; PC volume and microphone, switching the audio output, per-program volume; wheels and sliders; buttons that change by themselves depending on the program in front.
+- **Touchpad, keyboard and windows:** use the phone as a touchpad or keyboard, see the open programs and bring them to the front.
+- **Automations:** a list of steps that runs in order, from a button or by itself when something happens.
+- **OBS from the phone:** scene contents, adding sources and editing their settings, volume, audio device, filters (hold a button for 1 second).
+- **Gauges:** stream health (bitrate, dropped frames), PC (CPU, FPS, disk), clock, break timer.
+- **Several devices:** phone, tablet and PC connect at once and all show the same state. Each device can get its own layout and pages, and a role (trigger only, locked page, …).
+- **Panels (on the PC):** drag, resize, colour and icon buttons inside a frame that has the exact size of each device.
+
+## Requirements
+
+- Windows 10 or 11
+- PC and phone on the **same home Wi-Fi**; on Windows the network profile must be "Private".
+- Optional, for the streaming features: OBS Studio 30 or newer (the WebSocket feature is built in)
+- Internet only for Twitch, Multistream and links
+
+The panel opens in the browser of other devices on the same network. For full screen and an encrypted connection:
+
+| Device | Certificate | Add to home screen | Tested |
+|---|---|---|---|
+| Android phone / tablet | Install once | Yes | Yes |
+| iPhone / iPad | Install once | Yes | Not yet; if you try it, tell us |
+| Mac or another computer | Install once | Not needed | Not yet; if you try it, tell us |
+
+## Installation
+
+1. **Only download it from this page.** Get the newest `yongastream-kurulum-x.y.z.exe` from the [latest release page](https://github.com/yongasoft/yongastream/releases/latest) and run it.
+2. **Windows may show "Windows protected your PC / Unknown publisher".** The program is not code-signed yet (signing is a separate paid process). Choose **More info → Run anyway**.
+   - If you do not trust it, you can read the code and build it yourself (see "Development"). The release page shows the file's checksum (SHA-256) and the commit it was built from.
+3. The first page of the installer says what the program does and does not do. Please read it.
+
+## First use
+
+1. **Connect the phone:** scan the QR code under Panels → Devices with the phone camera. For full screen and an encrypted connection the phone suggests installing a certificate once (optional; the steps are on screen).
+2. **If you use OBS, connect it (optional):** close OBS and press *Connect OBS* on first start or in Settings → General. The program writes to OBS's WebSocket settings file: it turns WebSocket on and, if there is no password, sets a random one (an existing password is left alone); then it opens OBS and connects. To do it yourself: OBS → Tools → WebSocket Server Settings → *Enable WebSocket server*. You do not have to copy the password: yongastream reads it from OBS's own settings.
+3. **Create the OBS buttons:** in the Library section, *Pull from OBS* turns everything in OBS into ready buttons.
+
+4. **If you want chat and alerts, connect your account (optional):** Stream → Platforms → *Connect account*. You sign in on the platform's own page; your password never reaches the program. **YouTube accounts cannot be connected in this version; that is coming soon** (the row says *Coming soon*). You can still send your stream to YouTube with Multistream.
+
+More help is built into the program: **Settings → Guide**.
+
+<p align="center">
+  <img src="logo/ekran/en-guide.png" alt="Guide" width="640">
+</p>
+
+## Security and transparency
+
+This program builds a bridge between your phone and your computer. Before you trust a program like that, you have the right to know what it does. Below we wrote down, as it is, what we do, what we do not do and what we do not know.
+
+### How this program was written
+
+I am not a software developer. The idea, the design and the way the program works are mine; all of the code was written by Claude Code, an AI tool. My job was to decide what to build, to research security standards and ask for them to be applied, and to test the result.
+
+What was done for security: when you open the app from the home screen shortcut, the connection between your phone and your computer is encrypted, a device connected without encryption can only look, only devices you approve can connect, buttons and macros have no free-form command line, and the program goes through automated security checks.
+
+Still, no program is 100% secure, and I cannot guarantee that this one is. That is why anyone can read the code and check it. If you find a problem, write to contact@yongasoft.com; I will fix it as quickly as I can and publish the fix in a new release.
+
+I do not accept code changes from outside. The reason is security: I do not want a setup where I cannot be sure who added what to the code.
+
+### Where your data is
+
+- **Your settings and sign-ins stay on your own computer.** There is no yongastream account. No data comes to us; no tracking, no statistics, no ads.
+- **With no account connected, the program made no internet connection in our measurement** (10.12.2026): it ran for 6 minutes in a test set-up and the connections of all its processes were recorded; all of them went to this computer and the home network. The daily new version check was added after that. Connections with an account, Multistream or a phone have not been measured yet. You can run the same measurement yourself: `npm run ag-olcumu`.
+- **What uses the internet is what you turn on:** a connected **Twitch account** (while it is connected, the program talks to Twitch), the **stream preview**, **Multistream** (your stream goes to the addresses you typed) and links, which open in your own browser. The engine the program is built on (Electron) also does a few things of its own.
+- **The full list, with how to turn each one off:** [PRIVACY.md](PRIVACY.md). New version notice: at most once a day the program asks GitHub whether there is a newer version. Nothing about you is sent (GitHub sees your IP address), nothing is downloaded or installed, and you can turn it off in Settings → General → About.
+- Your phone connects to the program over your home network (Wi-Fi), not over the internet.
+
+### What protects you
+
+- **Only devices you approve can connect.** You pair a phone once, sitting at the computer; the pairing code works only once.
+- **When you open the app from the home screen shortcut, the connection is encrypted.** A device connected without encryption can only look, it cannot do anything. The encrypted connection uses the newest encryption version (TLS 1.3); older ones are refused. The key exchange uses a method that is also designed to resist future quantum computers.
+- **Buttons and macros only do the actions that were defined.** Macros have no free-form command line; program and file paths are defined only at the computer. **Note:** using the phone as a keyboard or touchpad is like sitting at the computer; a phone with the keyboard on can also run programs and commands. The keyboard is always on for Owner devices, works on a Normal device only if you allow it at the computer, and never works on a Locked device. The touchpad (mouse) is also on for Normal devices; make a device you do not trust Locked: there the touchpad works only if you put it on the device's locked page. Give the Owner role and the keyboard permission only to your own devices.
+- **Every device has a permission level.** You can let a device only press buttons, or lock it to a single page.
+- **Your passwords are stored encrypted.** Your stream keys, platform sign-ins and an OBS password you type in yourself are kept on your computer with AES-256, behind Windows' own protection; copied to another computer, the files cannot be opened. If the program reads the OBS password from OBS, it keeps no copy; the password stays in OBS's own settings file. None of these are ever sent to the phone.
+
+### How we checked
+
+- **Security audit:** automated checks run against a copy of the program (is weak encryption refused, can an unpaired device get in, can a device without permission change settings, are passwords readable on disk). Last run (16.12.2026): 488 passed, 1 failed, 2 skipped. The failed check is not a security hole: it is about the "program could not start" warning window staying on top; it fails now and then in the test and the cause is not found yet.
+- **Attack test:** scenarios that act like someone with bad intentions (guessing the code, pretending to be another device, raising its own permissions). Last run (16.12.2026): 58 scenarios, all 901 checks passed, 0 failed.
+- **Separate review:** changes that touch security are read again by a separate AI session that did not write them, looking for holes.
+- These tools are published with the code; you can run them on your own computer and see the same result (`npm run guvenlik-denetim`, `npm run saldiri-denemesi`).
+
+### What we did not do, and known gaps
+
+- **No independent security company has audited this program.** We wrote the checks above and we ran them.
+- Twitch has been tested with a real account (13.12.2026), but only a little; the newest features have also had little testing with real OBS and phones.
+- The program has not been tested against a real attacker; the tests are the scenarios we could think of.
+- Some phone browsers choose 128-bit instead of 256-bit encryption; the program cannot prevent this at the moment. 128-bit is common today and not broken, but our goal was 256.
+- The connection was not measured on an iPhone.
+- The program is in development (beta). Try it once before an important stream.
+
+### What you can do
+
+- Use the program on your own home network; do not use it on public or shared Wi-Fi (cafés, dorms, hotels).
+- Give full permission only to your own device.
+- In the program, Panels → Devices → Paired devices shows whether the connection is encrypted; the *Security report* button there writes the protections and the checks made at that moment to a file.
+- Do not use macros in games or programs where they could get your account banned. What you do with the program is your responsibility.
+
+### Technical details
+
+- It opens two ports on your PC: **8787** and **8788**. The Windows firewall rule added by the installer allows them only on private (home) networks. **Do not open ports on your router.**
+- A certificate specific to your PC is generated for the home network; it is valid only for home-network addresses.
+- Settings are stored in `%APPDATA%\yongastream`.
+- All technical details (methods used, what is stored where, threat model): [SECURITY-DETAILS.md](SECURITY-DETAILS.md).
+
+### If you find a problem
+
+- **If you found a security hole, please do not post it publicly.** Report it privately first: contact@yongasoft.com (details: [SECURITY.md](SECURITY.md)). The fix is announced when it is released.
+- Fixes go into the newest release; always use the newest release.
+- I cannot promise a response time; I am one person. I answer as quickly as I can.
+
+## Bug reports
+
+- **Bug reports are welcome:** use the [Issues](../../issues) page. *What I did, what happened* and the program's **Copy log** output are enough. Please do not paste stream keys, passwords or personal data.
+- **Code contributions are not accepted** (the reason is above). Pull requests will be closed; ideas are welcome as issues.
+
+## Known limits
+
+- Windows only.
+- If your PC's home-network address (IP) changes, you may need to scan the QR code again. Giving the PC a fixed IP in your router avoids this.
+- After an update, the yongastream screens in OBS refresh themselves on first save (they look empty for a moment). Do not update during a stream.
+- If the PC goes to sleep, the program stops too.
+
+## Development (reading or building the code yourself)
+
+The code uses Turkish names (files, variables). Folders:
+
+- `sunucu/`: the server on your PC (OBS connection, phone connection, pairing, certificate, roles)
+- `arayuz/`: panel, editor, settings; `arayuz/turkmorfizm/` is the visual engine, `arayuz/dil/` the language files
+- `mevcut/`: stream screens added to OBS as browser sources
+- `masaustu/`: the Windows program (Electron)
+- `araclar/`: audit and test tools (security audit, attack test, network measurement, …)
+
+You need [Node.js](https://nodejs.org) 22.12 or newer: `npm install`, then `npm run program`.
+
+In a copy you build yourself, Twitch shows "not ready yet" and YouTube "Coming soon": our app registrations are not in the repository. To use them, register your own app, put its file in `sunucu/baglantilar/` and restart the program:
+
+- **Twitch:** register an application in the [Twitch developer console](https://dev.twitch.tv/console/apps) and choose **Public** as the client type. Write `{"client_id": "…"}` into `twitch-kimlik.json`. No client secret is needed.
+- **YouTube:** create a project in [Google Cloud](https://console.cloud.google.com), enable **YouTube Data API v3**, fill in the OAuth consent screen and add your account as a test user. Then create an OAuth client of type **TVs and Limited Input devices**, download its JSON file and save it as `youtube-kimlik.json`.
+
+Do not share these two files or add them to a repository. `npm run paketle` does not put the YouTube file into the package.
+
+## License
+
+**Anyone can read the code; commercial use and selling are not allowed.** [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) plus the YongaSoft Additional Terms. Full text: [LICENSE](LICENSE). This is not an "open source" license in the usual sense: the rights are limited as below.
+
+- You may read, download, run and change the code for yourself.
+- You may use it for your own streams, even if your channel earns money.
+- You may not sell or rent it, or put it in a paid product or service.
+- You may share it free of charge, together with the whole LICENSE file. If you share a changed version: give its source code too, free of charge, use a different name, do not use the yongastream logo or application icon, and say clearly that it is not the official version.
+- The names "yongastream", "Yonga" and "YongaSoft" and the logo may not be used without permission; a truthful note such as "based on yongastream" is fine.
+- For any other use: contact@yongasoft.com
+
+Third-party licenses: [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
+
+This program is not affiliated with or endorsed by Kick, Twitch, YouTube, the OBS Project or any other company; their names appear only to describe compatibility.
+
+## Disclaimer
+
+The program is provided as is. The buttons control your real stream; use is at your own risk.
+
+---
+
+Contact: contact@yongasoft.com · Owner: YongaSoft

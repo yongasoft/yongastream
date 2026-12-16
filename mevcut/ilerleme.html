@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>yongastream · İlerleme çubuğu</title>
+<!-- OBS'te saydam bir katman: kullanıcının ilerleme çubuğu (ör. abone hedefi 37/100). Hangi çubuk olduğu adreste (?cubuk=kimlik).
+     Tanım ve görünüş (ortak yayın ekranı görünüşü: ekran-gorunus.js) sunucudan gelir (sunucu/yayin-ekranlari.js); değer bağlı sayacın
+     ekran mesajından (sunucu/sayaclar.js). Değer hedefe ulaşınca kısa kutlama (sayfa açıkken; ilk yüklemede değil). -->
+<link rel="stylesheet" href="ekran-gorunus.css">
+<style>
+  #kutu { display: none; }
+  #kutu.acik { display: flex; }
+  #satir { display: flex; align-items: center; gap: .5em; min-width: 0; max-width: 100%; }
+  .yg-hiza-orta #satir { justify-content: center; }
+  .yg-hiza-sag #satir { justify-content: flex-end; }
+  #yol { position: relative; flex: 0 1 auto; min-width: 2em; overflow: hidden; border-radius: 999px; background: var(--yol, rgba(255, 255, 255, .22)); }
+  .yg-koseli #yol, .yg-koseli #dolu { border-radius: 0; }
+  #dolu { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: var(--dolu, #53fc18);
+    transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+  #yazi { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #kutlama { display: none; font-weight: 900; text-align: inherit; }
+  #kutu.kutlama #kutlama { display: block; animation: pat .6s ease-out; }
+  #kutu.kutlama #dolu { animation: parla .5s ease-in-out 4 alternate; }
+  @keyframes pat { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+  @keyframes parla { from { filter: brightness(1); } to { filter: brightness(1.7) saturate(1.3); } }
+</style>
+</head>
+<body>
+<div class="yg-alan" id="alan"><div class="yg-kutu" id="kutu"><div class="yg-baslik" id="baslik"></div>
+  <div id="satir"><div id="yol"><div id="dolu"></div></div><span id="yazi"></span></div><div id="kutlama"></div></div></div>
+<script src="canli.js"></script>
+<script src="ekran-gorunus.js"></script>
+<script>
+  var alan = document.getElementById("alan"), kutu = document.getElementById("kutu"), baslikEl = document.getElementById("baslik");
+  var yolEl = document.getElementById("yol"), doluEl = document.getElementById("dolu"), yaziEl = document.getElementById("yazi"), kutlamaEl = document.getElementById("kutlama");
+  var kimlik = new URLSearchParams(location.search).get("cubuk") || "";
+  var tanim = null, sayaclar = [], deger = null, onceDeger = null, kutlamaZaman = null;
+
+  function renk(v, d) { return typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v) ? v : d; }
+  function rgba(hex, a) { var n = parseInt(hex.slice(1), 16); return "rgba(" + (n >> 16) + "," + ((n >> 8) & 255) + "," + (n & 255) + "," + a + ")"; }
+  function ciz() {
+    if (!tanim) { kutu.classList.remove("acik"); return; }
+    var g = tanim.gorunus || {};
+    yongaGorunus(alan, kutu, g);
+    yongaBaslik(baslikEl, g);
+    var bas = +tanim.bas || 0, hedef = +tanim.hedef || 100, d = deger == null ? bas : +deger;
+    var oran = Math.max(0, Math.min(1, (d - bas) / (hedef - bas || 1)));
+    kutu.style.setProperty("--dolu", renk(tanim.cubukRenk, "#53fc18"));
+    kutu.style.setProperty("--yol", rgba(renk(tanim.yolRenk, "#ffffff"), .22));
+    yolEl.style.width = Math.max(200, Math.min(1800, +tanim.genislik || 640)) + "px";
+    yolEl.style.height = Math.max(8, Math.min(80, +tanim.kalinlik || 28)) + "px";
+    doluEl.style.width = (oran * 100).toFixed(2) + "%";
+    var yazi = tanim.yazi === "yuzde" ? "%" + Math.floor(oran * 100) : tanim.yazi === "ikisi" ? d + "/" + hedef + " · %" + Math.floor(oran * 100) : tanim.yazi === "yok" ? "" : d + "/" + hedef;
+    yaziEl.textContent = yazi; yaziEl.style.display = yazi ? "" : "none";
+    kutlamaEl.textContent = String(tanim.kutlamaYazi || "").slice(0, 40);
+    // Kutlama: değer bu sayfa açıkken hedefin altından hedefe (ya da üstüne) çıkınca
+    if (tanim.kutlama !== false && onceDeger != null && deger != null && +onceDeger < hedef && +deger >= hedef) kutla();
+    onceDeger = deger;
+    kutu.classList.add("acik");
+  }
+  function kutla() {
+    clearTimeout(kutlamaZaman);
+    kutu.classList.remove("kutlama"); void kutu.offsetWidth; kutu.classList.add("kutlama");
+    kutlamaZaman = setTimeout(function () { kutu.classList.remove("kutlama"); }, 4000);
+  }
+  // ?deneme=1: sunucuya bağlanmaz; Düzenleyici'deki canlı önizleme tanımı ve örnek değeri postMessage ile yollar
+  if (!yongaOnizleme("cubukOnizleme", function (d) {
+    tanim = d.cubuk || null; onceDeger = null; deger = d.deger; ciz();
+    if (d.kutla) kutla();
+  })) {
+    window.yongaCanli({ komut: function (tur, veri) {
+      // Sayaç değerleri tanımdan önce gelebilir: son liste saklanır
+      if (tur === "sayaclar") sayaclar = veri.liste || [];
+      else if (tur === "yayinEkranTanim") tanim = (veri.cubuklar || []).filter(function (x) { return x.id === kimlik; })[0] || null;
+      else return;
+      var s = tanim && sayaclar.filter(function (x) { return x.id === tanim.sayac; })[0];
+      if (s) deger = s.deger;
+      ciz();
+    } });
+  }
+</script>
+</body>
+</html>

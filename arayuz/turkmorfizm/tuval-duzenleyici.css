@@ -1,0 +1,19 @@
+/* Türkmorfizm · tuval-duzenleyici.css · Tuval düzenleyici (Parca.tuvalDuzenleyici, tuval-duzenleyici.js; TASARIM.md 7d "Tuval düzenleyici").
+   Tuval oranı parçayla gelir; kutular yüzde ile yerleşir (veri). Renkler tasarım dilinden (kutu türü kullanıcı içeriği değil), ölçü jetondan.
+   Düzen önizlemesiyle (Parca.duzenOnizleme) aynı görünüş dili: kamera yüzey2, ekran yüzey, programın ekranı vurgu zemini.
+   Yükleme: parcalar.css'ten sonra. */
+.p-tuv { display: flex; flex-direction: column; gap: var(--a2); min-width: 0; }
+.p-tuv-arac { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--a2); }
+.p-tuv-arac > .alan { flex: 1 1 var(--hucre-4); min-width: 0; margin: 0; }
+.p-tuv-tuval { position: relative; display: block; width: 100%; overflow: hidden; border-radius: var(--kose-2); background: var(--zemin);
+  border: var(--kenar-cizgi); touch-action: none; user-select: none; -webkit-user-select: none; }
+.p-tuv-kutu { position: absolute; box-sizing: border-box; display: grid; place-items: center; overflow: hidden; border-radius: var(--kose-1);
+  background: var(--yuzey2); border: var(--kenar-cizgi); color: var(--soluk); font-size: var(--boy-1); cursor: move; touch-action: none; }
+.p-tuv-kutu.ekran { background: var(--yuzey); }
+.p-tuv-kutu.kayan, .p-tuv-kutu.sosyal, .p-tuv-kutu.sayac, .p-tuv-kutu.yayinEkrani { background: var(--vurgu-zemin); }
+.p-tuv-kutu.secili { border: 2px solid var(--vurgu-cizgi); color: var(--yazi); }
+.p-tuv-kutu:focus-visible { outline: 2px solid var(--odak); outline-offset: 1px; }
+.p-tuv-kutu > span { padding: 0 var(--a1); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
+/* Boyutlandırma tutamağı: sağ alt köşe; dokunmada da tutulabilsin diye kutunun ölçüsünü aşmayan en büyük simge ölçüsü */
+.p-tuv-tutamak { position: absolute; right: 0; bottom: 0; width: min(var(--simge-3), 40%); height: min(var(--simge-3), 40%); cursor: nwse-resize;
+  background: var(--vurgu-cizgi); border-top-left-radius: var(--kose-1); }

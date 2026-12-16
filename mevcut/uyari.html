@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>yongastream · Uyarılar</title>
+<!-- OBS'te saydam bir katman (iş kartı PB, 4b): takip, abonelik, hediye abonelik, bağış ve baskın gelince kısa uyarı: görsel + söz
+     (ad vurgulu) + varsa mesaj + ses. Sıra ve süre sunucuda (sunucu/uyarilar.js): uyarılar üst üste binmez. Tanım (türe göre görsel,
+     ses, süre; ortak görünüş ekran-gorunus.js) sunucudan gelir. Hazır görsel Türkmorfizm kaya resmi (motifler.js), tema rengiyle
+     çizilerek gelir; kullanıcının görseli gömülü (data:) resimdir. Ad ve mesaj textContent ile girer (HTML olarak asla). -->
+<link rel="stylesheet" href="ekran-gorunus.css">
+<style>
+  #kutu { align-items: flex-start; opacity: 0; visibility: hidden; transform: translateY(-.4em) scale(.96);
+    transition: opacity .45s ease, transform .45s ease, visibility 0s linear .45s; }
+  #kutu.acik { opacity: 1; visibility: visible; transform: none; transition: opacity .35s ease, transform .45s cubic-bezier(.2, 1.3, .4, 1); }
+  .yg-hiza-orta#kutu { align-items: center; }
+  .yg-hiza-sag#kutu { align-items: flex-end; }
+  #gorsel { display: flex; color: var(--vurgu, currentColor); }
+  #gorsel svg { height: 3.4em; width: auto; filter: drop-shadow(0 .05em .12em rgba(0, 0, 0, .5)); }
+  #gorsel img { height: 3.4em; width: auto; max-width: 12em; object-fit: contain; }
+  #gorsel.ciz svg * { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ciz 1.1s ease-out .15s forwards; }
+  @keyframes ciz { to { stroke-dashoffset: 0; } }
+  #soz { overflow-wrap: anywhere; }
+  #soz .v { color: var(--vurgu, inherit); }
+  #mesaj { font-size: .55em; font-weight: 600; max-width: 34em; overflow-wrap: anywhere; }
+  #mesaj:empty { display: none; }
+</style>
+</head>
+<body>
+<div class="yg-alan" id="alan"><div class="yg-kutu" id="kutu"><div id="gorsel"></div><div id="soz"></div><div id="mesaj"></div></div></div>
+<script src="canli.js"></script>
+<script src="ekran-gorunus.js"></script>
+<script src="/turkmorfizm/motifler.js"></script>
+<script>
+  var alan = document.getElementById("alan"), kutu = document.getElementById("kutu");
+  var gorselEl = document.getElementById("gorsel"), sozEl = document.getElementById("soz"), mesajEl = document.getElementById("mesaj");
+  var RESIM = /^data:image\/(png|jpeg|webp|gif);base64,/;
+  var KAYA_TUR = { takip: "geyik", abone: "kurt", hediyeAbone: "kartal", bagis: "gunes", baskin: "atli" };
+  var tanim = null, kapat = null;
+
+  function turAyar(tur) { return (tanim && tanim.turler && tanim.turler[tur]) || {}; }
+  function gorunusUygula() { if (tanim) yongaGorunus(alan, kutu, tanim.gorunus || {}); }
+  function renkUygula(r) {
+    if (typeof r === "string" && /^#[0-9a-fA-F]{6}$/.test(r)) kutu.style.setProperty("--vurgu", r); else kutu.style.removeProperty("--vurgu");
+  }
+  function icerik(u, ciz) {
+    var d = turAyar(u.tur);
+    gorselEl.textContent = ""; gorselEl.classList.remove("ciz");
+    if (d.gorsel && RESIM.test(d.gorsel)) { var i = document.createElement("img"); i.alt = ""; i.src = d.gorsel; gorselEl.appendChild(i); }
+    else if (typeof kayaResmi === "function") {
+      var s = kayaResmi(KAYA_TUR[u.tur] || "keci");
+      s.querySelectorAll("path, circle").forEach(function (p) { p.setAttribute("pathLength", "1"); });
+      gorselEl.appendChild(s);
+      if (ciz) { void gorselEl.offsetWidth; gorselEl.classList.add("ciz"); }
+    }
+    sozEl.textContent = "";
+    (Array.isArray(u.soz) ? u.soz : []).forEach(function (p) {
+      var e = document.createElement("span"); if (p.v) e.className = "v"; e.textContent = String(p.y || "").slice(0, 120); sozEl.appendChild(e);
+    });
+    mesajEl.textContent = String(u.metin || "").slice(0, 500);
+  }
+  function sesCal(tur) {
+    var s = turAyar(tur).ses || {};
+    if (s.tur === "yok" || !window.yongaZil) return;
+    yongaZil(s.tur === "ozel" ? { tur: "ozel", veri: s.veri } : { tur: s.tur || "ikiTon" });
+  }
+  function goster(u, sure) {
+    clearTimeout(kapat);
+    kutu.classList.remove("acik"); void kutu.offsetWidth;
+    icerik(u, true);
+    kutu.classList.add("acik");
+    sesCal(u.tur);
+    if (sure) kapat = setTimeout(function () { kutu.classList.remove("acik"); }, sure * 1000);
+  }
+  // ?deneme=1: bilgisayardaki ayar penceresinin canlı önizlemesi. Seçili türün örneği hep görünür; "Dene" (oynat: true) baştan oynatır
+  if (!yongaOnizleme("uyariOnizleme", function (d) {
+    tanim = d.tanim || null; renkUygula(d.renk); gorunusUygula();
+    if (!d.uyari) return;
+    if (d.oynat) goster(d.uyari, 0); else { icerik(d.uyari, false); kutu.classList.add("acik"); }
+  })) {
+    window.yongaCanli({
+      ayarlar: function (E) { renkUygula((E.genel || {}).renk); },
+      komut: function (tur, veri) {
+        if (tur === "uyariTanim") { tanim = veri.tanim || null; gorunusUygula(); }
+        else if (tur === "uyariGoster" && tanim) goster(veri, Math.max(3, Math.min(30, +veri.sure || 6)));
+      }
+    });
+  }
+</script>
+</body>
+</html>

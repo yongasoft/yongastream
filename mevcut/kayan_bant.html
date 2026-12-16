@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>yongastream · Kayan bant</title>
+<!-- OBS'te saydam bir katman: altta ya da üstte bir şerit, üstünden yazı sağdan sola sürekli akar.
+     Yazı, hız, boyut, renk ve yer Ekranlar → Kayan bant'tan gelir; paneldeki düğme açıp kapatır. -->
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  #bant { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--boy, 3vw) * 1.9); overflow: hidden;
+    background: var(--renk, #101418); color: var(--yazi, #fff); display: flex; align-items: center;
+    box-shadow: 0 0 0 .14vw var(--cizgi, rgba(255, 255, 255, .18));
+    transform: translateY(110%); transition: transform .45s cubic-bezier(.2, .85, .25, 1); }
+  #bant.ust { bottom: auto; top: 0; transform: translateY(-110%); }
+  #bant.acik { transform: none; }
+  #ray { display: flex; white-space: nowrap; will-change: transform; animation: ak var(--sure, 30s) linear infinite; }
+  #ray span { font: 800 var(--boy, 3vw)/1 "Segoe UI", system-ui, Arial, sans-serif; padding-right: 1.2em; letter-spacing: .01em; }
+  #ray span::after { content: "•"; padding-left: 1.2em; opacity: .55; }
+  @keyframes ak { to { transform: translateX(-50%); } }
+</style>
+</head>
+<body>
+<div id="bant"><div id="ray"></div></div>
+<script src="/dil/dil.js"></script>
+<script src="canli.js"></script>
+<script>
+  var bant = document.getElementById("bant"), ray = document.getElementById("ray"), sonImza = "";
+  var BOY = { kucuk: "2.2vw", orta: "3vw", buyuk: "4vw" }, HIZ = { 1: 5, 2: 9, 3: 15 }; // hız: saniyede ekran genişliğinin yüzdesi
+
+  function uygula(k, hepAcik) {
+    k = k || {};
+    var yazi = String(k.yazi || "").replace(/\s+/g, " ").trim().slice(0, 500);
+    var r = String(k.renk || "").replace("#", ""); if (!/^[0-9a-fA-F]{6}$/.test(r)) r = "101418";
+    var n = parseInt(r, 16), parlak = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150;
+    var boy = BOY[k.boyut] || BOY.orta, hiz = HIZ[k.hiz] || HIZ[2], ust = k.yer === "ust";
+    bant.classList.toggle("ust", ust);
+    bant.classList.toggle("acik", !!yazi && (hepAcik || k.acik === true));
+    // Sadece içerik değiştiyse yeniden kurulur (aç/kapat akışı baştan başlatmasın)
+    var imza = JSON.stringify([yazi, r, boy, hiz]);
+    if (imza === sonImza) return;
+    sonImza = imza;
+    bant.style.setProperty("--renk", "#" + r);
+    bant.style.setProperty("--yazi", parlak ? "#0b0e0f" : "#fff");
+    bant.style.setProperty("--cizgi", parlak ? "rgba(0,0,0,.25)" : "rgba(255,255,255,.18)");
+    bant.style.setProperty("--boy", boy);
+    ray.textContent = "";
+    if (!yazi) return;
+    // Yazı, ekranı en az bir kez dolduracak kadar tekrarlanır; sonra hepsi ikiye katlanır (kesintisiz döngü için)
+    var ekle = function () { var s = document.createElement("span"); s.textContent = yazi; ray.appendChild(s); };
+    ekle();
+    var bir = ray.scrollWidth || 1, adet = Math.max(1, Math.ceil(innerWidth / bir));
+    for (var i = 1; i < adet; i++) ekle();
+    for (var j = 0; j < adet; j++) ekle();
+    var yarim = ray.scrollWidth / 2;
+    ray.style.setProperty("--sure", Math.max(4, yarim / (innerWidth * hiz / 100)).toFixed(1) + "s");
+  }
+
+  var p = new URLSearchParams(location.search), deneme = p.get("deneme") === "1";
+  // ?deneme=1 (Ekranlar bölümündeki önizleme): sunucuya bağlanmaz, bant hep görünür
+  if (deneme) uygula({ yazi: p.get("yazi") || (window.T ? T("m.kayanBant.ornek") : "Buraya yazdığın yazı böyle akar"), renk: p.get("renk"), boyut: p.get("boyut"), hiz: p.get("hiz"), yer: p.get("yer") }, true); // dil-tr (yedek)
+  else if (!window.yongaCanli({ ayarlar: function (E) { uygula(E.kayan, false); } })) uygula({ yazi: "yongastream kayan bant" }, true);
+</script>
+</body>
+</html>
