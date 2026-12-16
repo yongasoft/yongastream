@@ -503,7 +503,7 @@ export function programlarKur() {
 
     // Bundan sonrakiler sadece bilgisayarın kendisi
     if (!ws.yerel) {
-      reddet(ws, m.tip === "programTanimKaydet" ? "program bağlama / mod tanımı yazma" : m.tip === "baslatKaydet" ? "başlat listesi yazma" : "program bilgisi (" + m.tip + ")");
+      reddet(ws, m.tip === "programTanimKaydet" ? "program bağlama / mod tanımı yazma" : m.tip === "baslatKaydet" ? "başlat listesi yazma" : "program bilgisi (" + m.tip + ")"); // dil-tr
       if (m.tip === "baslatKaydet") gonder(ws, { tip: "baslatKayitSonuc", ok: false, hata: T(ws, "sunucu.programlar.c.listeSadeceBilgisayar") });
       if (m.tip === "programTanimKaydet") gonder(ws, { tip: "programKayitSonuc", ok: false, hata: T(ws, "sunucu.programlar.c.ayarSadeceBilgisayar") });
       return;

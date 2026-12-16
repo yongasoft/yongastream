@@ -20,10 +20,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { VERI, ortakAl } from "./ayarlar.js";
+import { VERI } from "./ayarlar.js";
 import { kayit } from "./kayit.js";
 import { gonder } from "./yayin.js";
-import { T, diller, dilGecerli, sistemDili } from "./dil.js";
+import { T, diller } from "./dil.js";
+import { programDili } from "./program-dili.js";
 import { tanimYazabilir } from "./roller.js";
 import { sistemAl } from "./sistem.js";
 
@@ -69,7 +70,6 @@ export function imzaUyar(tur, uzanti, bas) {
   return !!u && u[0].some((f) => f(bas));
 }
 // Klasör adı dil motorundan; programın dili (kurgu.js ile aynı kural). Daha önce başka dilde açılmışsa o klasör kullanılır.
-function programDili() { try { const V = ortakAl().V; return V && V.dil !== "oto" && dilGecerli(V.dil) ? V.dil : sistemDili(); } catch { return sistemDili(); } }
 function guvenliAd(s) { return String(s || "").replace(/[\\/:*?"<>|\u0000-\u001f]/g, "").trim() || "Yonga"; }
 function klasorBul(ust, anahtar) {
   const adaylar = [programDili(), ...diller().map((d) => d.kod)].map((k) => guvenliAd(T(k, anahtar)));

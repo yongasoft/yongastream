@@ -62,7 +62,7 @@ function dosyaOku(o) {
 
 // ilkMs, tikMs, saat: sadece denetim için (araclar/guvenlik-surum.mjs)
 export function surumBildirimiKur({ ilkMs = ILK_MS, tikMs = TIK_MS, saat = Date.now } = {}) {
-  const dosya = veriDosyasi({ dosya: path.join(VERI, "surum-bildirimi.json"), eski: path.join(VERI, "surum-bildirimi.eski.json"), etiket: "sürüm bildirimi",
+  const dosya = veriDosyasi({ dosya: path.join(VERI, "surum-bildirimi.json"), eski: path.join(VERI, "surum-bildirimi.eski.json"), etiket: "sürüm bildirimi", // dil-tr
     oku: (d) => dosyaOku(JSON.parse(fs.readFileSync(d, "utf8"))), geriYazi: "Sürüm bildirimi ayarı yedekten geri yüklendi", bosYazi: "varsayılan (açık) ile başlıyor" });
   const D = dosya.veri || dosyaOku({});
   const kaydet = () => dosya.yaz(D);

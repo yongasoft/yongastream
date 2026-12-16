@@ -22,22 +22,18 @@ import { kayit } from "./kayit.js";
 import { ayar, ortakAl } from "./ayarlar.js";
 import { dilHatasi, dilGecerli } from "./dil.js";
 import { EKRAN_TURLERI, tanimlar, ekranAdresi, ekranKaynakAdi, sahneTarifKaynagi } from "./ekran-tanimlari.js";
-import { KES_KAYNAK, TAM_EKRAN, SES_EFEKTI, SES_EFEKTI_AYAR, komutHatasi } from "./obs-ortak.js";
+import { SES_EFEKTI_AYAR, komutHatasi } from "./obs-ortak.js";
+import { ON_EK, obsAd, obsAdTuru, obsAdlariGor } from "./obs-adlari.js";
 
 export const ESITLE_KOMUTLARI = ["obsHepsiBak", "obsHepsiGonder"];
 export const IZ_ALANI = "yongastream_iz";
-export const DEPO_SAHNE = "yongastream · Ekranlar";
-const ON_EK = "yongastream · ";
-const SABIT = { bant: ON_EK + "Sosyal bant", kayan: ON_EK + "Kayan bant", kes: KES_KAYNAK };
 const SABIT_SAYFA = { bant: "sosyal_bant.html?ekran=bant", kayan: "kayan_bant.html?ekran=kayan", kes: "kes_isareti.html?ekran=kes" };
-// Ekranlara verilemeyecek adlar: sabit öğeler (bant kapalı olsa da) ve programın kendi sahneleri
-const AYRILMIS = new Set([...Object.values(SABIT), DEPO_SAHNE, ...TAM_EKRAN]);
 // Ad çakışması koruması (toplu gönderme: istenenler; tek tek gönderme: obs-ekran.js ekranKaynagiEkle). Döner: true = bu ad
 // programın sabit öğesine ya da kendi sahnesine ayrılmış ve bu adres o öğenin kendi sayfası değil (gönderilirse onu ezerdi).
 export function ayrilmisAdMi(kaynakAdi, url) {
-  if (!AYRILMIS.has(kaynakAdi)) return false;
-  const tur = Object.keys(SABIT).find((t) => SABIT[t] === kaynakAdi);
-  return !tur || url !== `http://localhost:${ayar.port}/mevcut/` + SABIT_SAYFA[tur];
+  const tur = obsAdTuru(kaynakAdi); // hangi dilde olursa olsun
+  if (!tur || tur === "ses") return false;
+  return !SABIT_SAYFA[tur] || url !== `http://localhost:${ayar.port}/mevcut/` + SABIT_SAYFA[tur];
 }
 const IZLE_VE_CIKIS = "OBS_MONITORING_TYPE_MONITOR_AND_OUTPUT"; // ses efekti: yayına gider, yayıncı da duyar (obs-ekran.js sesEfektiCal)
 const ISTEK_MS = 15000; // OBS cevap vermezse iş takılı kalmasın
@@ -60,10 +56,10 @@ function istenenler(en, boy, dil) {
   const E = (ortakAl().V || {}).ekranlar || {};
   const sabit = { reroute_audio: false, restart_when_active: false, shutdown: false };
   const l = [];
-  if (!E.bant || E.bant.acik !== false) l.push({ tur: "bant", kimlik: "bant", ad: SABIT.bant, ayar: { url: kok + SABIT_SAYFA.bant, width: 1920, height: 1080, ...sabit } });
-  l.push({ tur: "kayan", kimlik: "kayan", ad: SABIT.kayan, ayar: { url: kok + SABIT_SAYFA.kayan, width: en, height: boy, ...sabit, fps_custom: true, fps: 60 } });
-  l.push({ tur: "kes", kimlik: "kes", ad: SABIT.kes, ayar: { url: kok + SABIT_SAYFA.kes, width: en, height: boy, ...sabit } });
-  l.push({ tur: "ses", kimlik: "ses", ad: SES_EFEKTI, ayar: { ...SES_EFEKTI_AYAR } });
+  if (!E.bant || E.bant.acik !== false) l.push({ tur: "bant", kimlik: "bant", ad: obsAd("bant"), ayar: { url: kok + SABIT_SAYFA.bant, width: 1920, height: 1080, ...sabit } });
+  l.push({ tur: "kayan", kimlik: "kayan", ad: obsAd("kayan"), ayar: { url: kok + SABIT_SAYFA.kayan, width: en, height: boy, ...sabit, fps_custom: true, fps: 60 } });
+  l.push({ tur: "kes", kimlik: "kes", ad: obsAd("kes"), ayar: { url: kok + SABIT_SAYFA.kes, width: en, height: boy, ...sabit } });
+  l.push({ tur: "ses", kimlik: "ses", ad: obsAd("ses"), ayar: { ...SES_EFEKTI_AYAR } });
   const alinan = new Set();
   for (const e of Array.isArray(E.liste) ? E.liste : []) {
     if (!e || typeof e.id !== "string" || !e.id) continue;
@@ -170,9 +166,10 @@ export class EsitleYontemleri {
   async esitleKarsilastir(dil) {
     const ist = (ad, d) => this.esitleIstek(ad, d);
     const { baseWidth, baseHeight } = await ist("GetVideoSettings");
-    const liste = istenenler(baseWidth || 1920, baseHeight || 1080, dil);
     const { inputs } = await ist("GetInputList");
     const { scenes } = await ist("GetSceneList");
+    obsAdlariGor((inputs || []).map((g) => g.inputName), false); obsAdlariGor((scenes || []).map((s) => s.sceneName), true); // sabit öğeler OBS'teki adıyla aranır
+    const liste = istenenler(baseWidth || 1920, baseHeight || 1080, dil);
     const sahneAdlari = new Set((scenes || []).map((s) => s.sceneName));
     const varsayilan = new Map(); // kaynak türü -> OBS'in varsayılan ayarları (GetInputSettings sadece yazılmış alanları verir)
     const bizimAdres = `http://localhost:${ayar.port}/mevcut/`;
@@ -236,7 +233,7 @@ export class EsitleYontemleri {
     let depo = null;
     if (gidecek.some((x) => x.durum === "yeni" && x.tur !== "sahne")) {
       const { scenes } = await ist("GetSceneList");
-      depo = (scenes.find((s) => s.sceneName === DEPO_SAHNE) || {}).sceneUuid || (await ist("CreateScene", { sceneName: DEPO_SAHNE })).sceneUuid;
+      depo = (scenes.find((s) => s.sceneName === obsAd("depo")) || {}).sceneUuid || (await ist("CreateScene", { sceneName: obsAd("depo") })).sceneUuid;
     }
     const gonderilen = [];
     // Önce ekran kaynakları, sonra sahneler (sahnenin üstündeki bant gibi ekranlar o zaman OBS'te vardır ve paylaşılır)
@@ -255,6 +252,6 @@ export class EsitleYontemleri {
     }
     const yeni = gonderilen.filter((x) => x.durum === "yeni").length, sahneSayisi = gonderilen.filter((x) => x.tur === "sahne").length;
     kayit.bilgi("OBS'e hepsi gönderildi", `${yeni} yeni, ${gonderilen.length - yeni} değişmiş, ${liste.length - gonderilen.length} dokunulmadı`);
-    return { liste: this.esitleOzet(liste), gonderilen: gonderilen.length, gidenler: gonderilen.map((x) => x.ad), sahne: depo ? DEPO_SAHNE : "", sahneSayisi };
+    return { liste: this.esitleOzet(liste), gonderilen: gonderilen.length, gidenler: gonderilen.map((x) => x.ad), sahne: depo ? obsAd("depo") : "", sahneSayisi };
   }
 }

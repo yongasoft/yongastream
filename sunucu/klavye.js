@@ -91,7 +91,7 @@ export function klavyeKur(d) {
     s.anahtar = anahtar;
   }
   function sayac(ws, t) {
-    const k = ws.yerel ? "\u0000bilgisayar" : ws.cihaz ? String(ws.cihaz.id) : "\u0000?";
+    const k = ws.yerel ? "\u0000bilgisayar" : ws.cihaz ? String(ws.cihaz.id) : "\u0000?"; // dil-tr
     let s = sayaclar.get(k);
     if (!s) { s = { bas: t, mesaj: 0, harf: 0 }; sayaclar.set(k, s); }
     if (t - s.bas >= 1000) { s.bas = t; s.mesaj = 0; s.harf = 0; }

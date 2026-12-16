@@ -8,6 +8,7 @@ import { kurguKur } from "./kurgu.js";
 import { ekranYayindaKur } from "./ekran-yayinda.js";
 
 import { dilHatasi, hataYazisi } from "./dil.js";
+import { obsAd, ON_EK } from "./obs-adlari.js";
 export function ekranlarKur({ obs, P }) {
   // OBS'teki sayaçlı ekranların (mola, başlıyor) kalan süreleri: ekran sayfası bildirir, telefonlardaki düğmeler gösterir.
   // Kalan süre (ms) gönderilir, saat değil: telefonun saati bilgisayarınkinden farklı olabilir.
@@ -52,13 +53,13 @@ export function ekranlarKur({ obs, P }) {
     kayit.bilgi("Kayan bant kendiliğinden kapandı", sebep);
   }
   function kayanZamanKur(sure) {
-    kayanZaman = setTimeout(korumali("ekranlar", () => kayanKapat(sure + " sn doldu")), sure * 1000);
+    kayanZaman = setTimeout(korumali("ekranlar", () => kayanKapat(sure + " sn doldu")), sure * 1000); // dil-tr
   }
   // Program kapanıp açıldıysa sayaç kaybolmuştur: süreli açılmış bant açık kalmasın
   {
     const o = ortakAl();
     if (o.V && o.V.ekranlar && o.V.ekranlar.kayan && o.V.ekranlar.kayan.acik && o.V.ekranlar.kayan.kapanSure > 0) {
-      setTimeout(korumali("ekranlar", () => kayanKapat("program yeniden başladı")), 3000);
+      setTimeout(korumali("ekranlar", () => kayanKapat("program yeniden başladı")), 3000); // dil-tr
     }
   }
 
@@ -69,7 +70,7 @@ export function ekranlarKur({ obs, P }) {
     if (!k) throw dilHatasi("sunucu.ekranlar.kayanBantHenuzAyarlanmamis");
     if (acik && !String(k.yazi || "").trim()) throw dilHatasi("sunucu.ekranlar.kayanBandinYazisiBos");
     if (acik && obs.bagli) {
-      try { await obs.katmanEkle("yongastream · Kayan bant", `http://localhost:${ayar.port}/mevcut/kayan_bant.html?ekran=kayan`, { fps_custom: true, fps: 60 }); }
+      try { await obs.katmanEkle(obsAd("kayan"), `http://localhost:${ayar.port}/mevcut/kayan_bant.html?ekran=kayan`, { fps_custom: true, fps: 60 }); } // dil-tr
       catch (h) { kayit.uyari("Kayan bant sahneye eklenemedi", h.message); }
     }
     clearTimeout(kayanZaman);
@@ -126,8 +127,8 @@ export function ekranlarKur({ obs, P }) {
       if (tur === "bantGoster" && obs.bagli) {
         ek.sahne = obs.durum.program;
         try {
-          const s = await obs.katmanOneAl("yongastream · Sosyal bant", null, null, (sahneUuid) =>
-            obs.ekranKaynagiEkle({ ad: "Sosyal bant", url: `http://localhost:${ayar.port}/mevcut/sosyal_bant.html?ekran=bant`, sahneUuid }).then(() => true));
+          const s = await obs.katmanOneAl(obsAd("bant"), null, null, (sahneUuid) => // dil-tr
+            obs.ekranKaynagiEkle({ ad: obsAd("bant").slice(ON_EK.length), url: `http://localhost:${ayar.port}/mevcut/sosyal_bant.html?ekran=bant`, sahneUuid }).then(() => true)); // dil-tr
           ek.bantDurum = s.eklendi ? "eklendi" : "tamam";
           if (s.eklendi) kayit.bilgi("Sosyal bant sahneye eklendi", ek.sahne);
         } catch (h) { ek.bantDurum = "yok"; kayit.uyari("Sosyal bant sahneye eklenemedi", h.message); }
@@ -175,9 +176,9 @@ export function ekranlarKur({ obs, P }) {
       if (kayanBitis) kayanZamanKur(sure);
       kayanSureBildir();
       // Akan yazı takılmasın diye bant kaynağı OBS'te saniyede 60 kare çizilir (varsayılan 30)
-      if (veri.acik === true && obs.bagli) obs.katmanAyarla("yongastream · Kayan bant", { fps_custom: true, fps: 60 }).catch(() => {});
+      if (veri.acik === true && obs.bagli) obs.katmanAyarla(obsAd("kayan"), { fps_custom: true, fps: 60 }).catch(() => {}); // dil-tr
       if (veri.acik === true && obs.bagli) {
-        const AD = "yongastream · Kayan bant";
+        const AD = obsAd("kayan");
         try { ek.eklendi = (await obs.katmanOneAl(AD, `http://localhost:${ayar.port}/mevcut/kayan_bant.html?ekran=kayan`, { fps_custom: true, fps: 60 })).eklendi; }
         catch (h) { kayit.uyari("Kayan bant sahneye eklenemedi", h.message); }
         ek.sahne = obs.durum.program;

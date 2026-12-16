@@ -1005,7 +1005,8 @@ function ortamElectron() { const o = { ...process.env }; delete o.ELECTRON_RUN_A
     const l1 = dosyalar();
     k("Kayıt 1 bitince videonun yanında düz yazı ve .xml var", l1.includes(ad(1, ".txt")) && l1.includes(ad(1, ".xml")), l1.join(", "));
     const txt = oku(ad(1, ".txt")), xml = oku(ad(1, ".xml"));
-    k("Düz yazıda DİKEY, SESİ DÜZELT, KES, KES SONU satırları", /DİKEY/.test(txt) && /SESİ DÜZELT/.test(txt) && /\bKES\b/.test(txt) && /KES SONU/.test(txt));
+    const sozluk = JSON.parse(fs.readFileSync(dilYolu(dosyaDili), "utf8")), buyuk = (a) => sozluk["sunucu.kurgu." + a].toLocaleUpperCase(dosyaDili);
+    k("Düz yazıda başlık ve Dikey, Sesi düzelt, Kes, Kes sonu satırları programın dilinde", txt.includes(sozluk["sunucu.kurgu.baslik"]) && ["adDikey", "adSes", "adKes", "adKesSonu"].every((a) => txt.split(/\r?\n/).some((l) => l.includes("  " + buyuk(a)))), txt.slice(0, 200));
     k("xmeml: kök, kare hızı 29,97 (timebase 30 + NTSC), video bağı, 3 işaret", /<xmeml version="5">/.test(xml) && /<timebase>30<\/timebase><ntsc>TRUE<\/ntsc>/.test(xml) &&
       /<pathurl>file:\/\/localhost\/[^<]*Kayit%201\.mp4<\/pathurl>/.test(xml) && (xml.match(/<marker>/g) || []).length === 3, (xml.match(/<marker>/g) || []).length + " işaret");
     k("xmeml: Dikey adı ve hazır notu, Kes aralık (out > in)", /<name>(Dikey|Vertical)<\/name>\s*<comment>(Dikeye çevrilecek|To be made vertical) \(Shorts \/ Reels\)/.test(xml) &&
@@ -1061,6 +1062,8 @@ function ortamElectron() { const o = { ...process.env }; delete o.ELECTRON_RUN_A
   const c = hazir ? await giris("bilgisayar") : null;
   const t = hazir ? await giris("telefon") : null;
   k("Bilgisayar ve telefon bağlandı", !!c && !!t);
+  const ALM = JSON.parse(fs.readFileSync(path.join(KOK, "arayuz", "dil", "de.json"), "utf8"));
+  const SOSYAL = "yongastream · " + ALM["a.ekranlar.sosyalBant"], KAYAN = "yongastream · " + ALM["a.ayarMenusu.kayanBant"], KESME = "yongastream · " + ALM["a.ekranlar.kesmeIsareti"], SES = "yongastream " + ALM["sunucu.obsAd.sesEfekti"];
   const rapor = [], butunGiden = []; // butunGiden: bu düğmenin komutları sürerken OBS'e giden bütün istekler
   const OKUMA = /^Get/, IZINLI = new Set(["GetVideoSettings", "GetInputList", "GetInputSettings", "GetInputDefaultSettings", "GetInputAudioMonitorType", "GetSceneList", "CreateScene", "CreateInput", "SetInputSettings", "SetInputAudioMonitorType"]);
   const ozet = (s) => Object.fromEntries((s && s.liste || []).map((x) => [x.ad + (x.durum === "cakisma" ? " (çakışan)" : ""), x.durum]));
@@ -1079,13 +1082,14 @@ function ortamElectron() { const o = { ...process.env }; delete o.ELECTRON_RUN_A
     // Ekranlar (V.ekranlar): Başlıyor, Mola ve kendi eklenmiş bir ekran
     const V1 = c.gelen.filter((m) => m.tip === "ayarlar").pop().V;
     const ekranlar = { liste: [{ id: "basliyor", ad: "Başlıyor", tip: "sayacli" }, { id: "mola", ad: "Mola", tip: "sayacli" }, { id: "x9", ad: "Teşekkürler", tip: "sayacsiz" }], bant: { hesaplar: [] } };
-    const ka = await ayarKaydet(c, { ...V1, ekranlar });
+    // Sabit öğelerin OBS'teki adı programın dilindedir (sunucu/obs-adlari.js): bölüm Almanca koşar, adlar dil dosyasından
+    const ka = await ayarKaydet(c, { ...V1, dil: "de", ekranlar });
     k("Ekranlar kaydedildi", !!ka && ka.tip === "ayarlarKaydedildi", ka ? JSON.stringify(ka).slice(0, 300) : "cevap yok");
     // 1. basış: liste
     const b1 = await tur("1. basış: karşılaştırma", "obsHepsiBak");
     const o1 = ozet(b1.s);
     k("1. basış: liste geldi, OBS'e hiçbir şey yazılmadı", !!b1.s && b1.s.ok && b1.yazan.length === 0, JSON.stringify(o1));
-    k("Yeni: Başlıyor, Teşekkürler, Sosyal bant, Kayan bant, Kesme işareti, ses efekti", ["yongastream · Başlıyor", "yongastream · Teşekkürler", "yongastream · Sosyal bant", "yongastream · Kayan bant", "yongastream · Kesme işareti", "yongastream ses efekti"].every((a) => o1[a] === "yeni"));
+    k("Yeni: Başlıyor, Teşekkürler, Sosyal bant, Kayan bant, Kesme işareti, ses efekti", ["yongastream · Başlıyor", "yongastream · Teşekkürler", SOSYAL, KAYAN, KESME, SES].every((a) => o1[a] === "yeni"));
     k("Kullanıcının kendi \"yongastream · Mola\" kaynağı \"dokunulmaz\" (adı aynı, izi yok)", o1["yongastream · Mola"] === "baska");
     // Onay: gönder
     const g1 = await tur("Onay: gönder", "obsHepsiGonder");
@@ -1093,10 +1097,10 @@ function ortamElectron() { const o = { ...process.env }; delete o.ELECTRON_RUN_A
     // PB 4b (5bc5d60): Uyarılar ekranı da programın kendi kaynağı (ekran-tanimlari.js "uyari"); ilk gönderimde o da Yeni. Adı arayüz
     // dilinde kurulur, o yüzden adresinden (uyari.html) tanınır; geri kalan altısı adıyla birebir.
     const uyariOl = g1.yazan.filter((x) => x.tur === "CreateInput" && /\/mevcut\/uyari\.html\?/.test(String(x.veri.inputSettings && x.veri.inputSettings.url)));
-    const BEKLENEN = ["yongastream · Başlıyor", "yongastream · Teşekkürler", "yongastream · Sosyal bant", "yongastream · Kayan bant", "yongastream · Kesme işareti", "yongastream ses efekti"];
+    const BEKLENEN = ["yongastream · Başlıyor", "yongastream · Teşekkürler", SOSYAL, KAYAN, KESME, SES];
     k("Onaylanınca sadece Yeni olanlar gitti (6 ekran kaynağı, Uyarılar dahil + ses efekti + 1 yongastream sahnesi)", !!g1.s && g1.s.ok && g1.s.gonderilen === 7 && olusan.length === 7 &&
       uyariOl.length === 1 && BEKLENEN.every((a) => olusan.includes(a)) && !olusan.includes("yongastream · Mola") && g1.yazan.filter((x) => x.tur === "CreateScene").length === 1, olusan.join(", "));
-    const sesOl = g1.yazan.find((x) => x.tur === "CreateInput" && x.veri.inputName === "yongastream ses efekti");
+    const sesOl = g1.yazan.find((x) => x.tur === "CreateInput" && x.veri.inputName === SES);
     k("Ses efekti kaynağı medya kaynağı olarak kuruldu, izleme \"izle ve çıkış\" (yayıncı da duyar)", !!sesOl && sesOl.veri.inputKind === "ffmpeg_source" && g1.yazan.some((x) => x.tur === "SetInputAudioMonitorType" && x.veri.monitorType === "OBS_MONITORING_TYPE_MONITOR_AND_OUTPUT"));
     k("Yeni kaynaklar ayrı yongastream sahnesine kuruldu, parmak izi kaynağın kendisinde", g1.yazan.filter((x) => x.tur === "CreateInput" && x.veri.inputKind === "browser_source").every((x) => /^[0-9a-f]{16}$/.test(x.veri.inputSettings.yongastream_iz) && x.veri.inputSettings.url.startsWith(`http://localhost:${PORT}/mevcut/`)));
     const mola = sahte.ayrinti.filter((x) => !OKUMA.test(x.tur) && JSON.stringify(x.veri).includes("yongastream · Mola"));
@@ -1108,14 +1112,14 @@ function ortamElectron() { const o = { ...process.env }; delete o.ELECTRON_RUN_A
     const g2 = await tur("2. onay: gönder", "obsHepsiGonder");
     k("2. onay: hiçbir şey gönderilmedi", !!g2.s && g2.s.ok && g2.s.gonderilen === 0 && g2.yazan.length === 0, g2.yazan.map((x) => x.tur).join(", "));
     // OBS'te elle değişiklik: kayan bandın kare hızı 30'a, sosyal bandın genişliği 1280'e (genişlik alanı silinince varsayılana döner)
-    sahte.elleDegistir("yongastream · Kayan bant", { fps: 30 });
-    sahte.elleDegistir("yongastream · Sosyal bant", { width: undefined });
+    sahte.elleDegistir(KAYAN, { fps: 30 });
+    sahte.elleDegistir(SOSYAL, { width: undefined });
     // Ses efekti: çalınınca dosyası değişir (Aynı kalmalı); izleme türü OBS'te elle kapatılırsa Değişmiş
-    sahte.elleDegistir("yongastream ses efekti", { local_file: "C:\\Deneme\\zil.mp3" });
-    sahte.izlemeDegistir("yongastream ses efekti", "OBS_MONITORING_TYPE_NONE");
+    sahte.elleDegistir(SES, { local_file: "C:\\Deneme\\zil.mp3" });
+    sahte.izlemeDegistir(SES, "OBS_MONITORING_TYPE_NONE");
     const b3 = await tur("OBS'te elle değişiklik sonrası karşılaştırma", "obsHepsiBak");
     const o3 = ozet(b3.s);
-    k("OBS'te elle değiştirilen üç kaynak \"Değişmiş\" (ses efektinin dosyası değil, izlemesi), gerisi Aynı", o3["yongastream · Kayan bant"] === "degismis" && o3["yongastream · Sosyal bant"] === "degismis" && o3["yongastream ses efekti"] === "degismis" && o3["yongastream · Başlıyor"] === "ayni" && o3["yongastream · Kesme işareti"] === "ayni", JSON.stringify(o3));
+    k("OBS'te elle değiştirilen üç kaynak \"Değişmiş\" (ses efektinin dosyası değil, izlemesi), gerisi Aynı", o3[KAYAN] === "degismis" && o3[SOSYAL] === "degismis" && o3[SES] === "degismis" && o3["yongastream · Başlıyor"] === "ayni" && o3[KESME] === "ayni", JSON.stringify(o3));
     const g3 = await tur("Onay: sadece değişmişler", "obsHepsiGonder");
     k("Sadece değişen iki kaynağa SetInputSettings, ses efektine sadece izleme türü gitti (dosyasına dokunulmadı)", !!g3.s && g3.s.gonderilen === 3 && g3.yazan.length === 3 && g3.yazan.filter((x) => x.tur === "SetInputSettings").length === 2 && g3.yazan.filter((x) => x.tur === "SetInputAudioMonitorType").length === 1, g3.yazan.map((x) => x.tur).join(", "));
     const b4 = await tur("Düzeltme sonrası karşılaştırma", "obsHepsiBak");
@@ -1149,7 +1153,7 @@ function ortamElectron() { const o = { ...process.env }; delete o.ELECTRON_RUN_A
     await ayarKaydet(c, { ...V4, ekranlar: { ...V4.ekranlar, liste: V4.ekranlar.liste.concat([{ id: "c1", ad: "Sosyal bant", tip: "sayacsiz" }, { id: "c2", ad: "Kayan bant", tip: "sayacsiz" }, { id: "c3", ad: "Kesme işareti", tip: "sayacsiz" }, { id: "c4", ad: "Konuk", tip: "sayacsiz" }]) } });
     const c1 = await tur("Ad çakışması: karşılaştırma", "obsHepsiBak");
     const oc = ozet(c1.s);
-    k("Sabit adı alan üç ekran ve OBS'teki sahneyle aynı adlı ekran \"ad çakışıyor\"; bantların kendisi Aynı", ["Sosyal bant", "Kayan bant", "Kesme işareti", "Konuk"].every((a) => oc["yongastream · " + a + " (çakışan)"] === "cakisma") && ["Sosyal bant", "Kayan bant", "Kesme işareti"].every((a) => oc["yongastream · " + a] === "ayni"), JSON.stringify(oc));
+    k("Sabit adı alan üç ekran ve OBS'teki sahneyle aynı adlı ekran \"ad çakışıyor\"; bantların kendisi Aynı", ["Sosyal bant", "Kayan bant", "Kesme işareti", "Konuk"].every((a) => oc["yongastream · " + a + " (çakışan)"] === "cakisma") && [SOSYAL, KAYAN, KESME].every((a) => oc[a] === "ayni"), JSON.stringify(oc));
     const c2 = await tur("Ad çakışması: gönder", "obsHepsiGonder");
     k("Ad çakışmasında OBS'e hiçbir şey yazılmadı (bant kaynağı mola ekranına dönmedi), iş yarıda kalmadı", !!c2.s && c2.s.ok && c2.s.gonderilen === 0 && c2.yazan.length === 0, c2.s && (c2.s.hata || c2.yazan.map((x) => x.tur).join(", ")));
     const c3 = await tur("Ad çakışması: ikinci basış", "obsHepsiGonder");
@@ -1178,6 +1182,14 @@ function ortamElectron() { const o = { ...process.env }; delete o.ELECTRON_RUN_A
     const tekTek2 = await tur("FK: çubuk tek tek yeniden eklenince", "ekranKaynakEkle", { ad: "Çubuk · Hedef", cubukId: "fc1", sahneUuid: oyunUuid });
     const ofk3 = ozet((await tur("FK: tek tek yeniden eklemeden sonra", "obsHepsiBak")).s);
     k("FK: toplu kurulan çubuk tek tek yeniden eklenince de \"Aynı\" kalıyor", !!tekTek2.s && tekTek2.s.ok && ofk3["yongastream · Çubuk · Hedef"] === "ayni", JSON.stringify(ofk3));
+    // Dil sonradan değişince OBS'teki öğeler eski adlarıyla tanınır: yenisi kurulmaz
+    const V5 = await sunucuV();
+    await ayarKaydet(c, { ...V5, dil: "fr" });
+    const od = ozet((await tur("Dil değişince: karşılaştırma", "obsHepsiBak")).s);
+    const dg = await tur("Dil değişince: gönder", "obsHepsiGonder");
+    k("Program dili Fransızcaya alınınca bantlar, kesme işareti ve ses efekti eski adıyla \"Aynı\"; kopya kurulmadı", [SOSYAL, KAYAN, KESME, SES].every((a) => od[a] === "ayni") && !!dg.s && dg.s.gonderilen === 0 && dg.yazan.length === 0, JSON.stringify(od));
+    await ayarKaydet(c, { ...V5, dil: V1.dil || "tr" });
+    await uyu(1300); // ayarlar 1 sn sonra diske yazılır; sunucu aşağıda zorla kapatılıyor
     // Güvenlik: bütün akışta silme, yayın/kayıt/profil/kodlayıcı isteği yok; sadece izinli istekler
     const yasak = butunGiden.filter((x) => /^(Remove|.*Stream|.*Record|.*Profile|.*Output|SetVideoSettings)/.test(x.tur));
     const izinsiz = butunGiden.filter((x) => !IZINLI.has(x.tur) && !/^Get/.test(x.tur));

@@ -189,8 +189,8 @@ function temizle() {
 function yedekYaz(tur, t) {
   fs.mkdirSync(KLASOR, { recursive: true });
   resimleriSakla(t.depo);
-  let ad = `${tur}-${damga()}.yedek`;
-  if (fs.existsSync(path.join(KLASOR, ad))) { const s = new Date(Date.now() + 1000); ad = `${tur}-${damga(s)}.yedek`; }
+  let ad = `${tur}-${damga()}.yedek`; // dil-tr
+  if (fs.existsSync(path.join(KLASOR, ad))) { const s = new Date(Date.now() + 1000); ad = `${tur}-${damga(s)}.yedek`; } // dil-tr
   const d = path.join(KLASOR, ad);
   fs.writeFileSync(d + ".tmp", paketle(t, false));
   fs.renameSync(d + ".tmp", d);
@@ -213,7 +213,7 @@ function hamKopyala(adlar) {
       let ham;
       try { ham = fs.readFileSync(path.join(VERI, dosya)); } catch (h) { if (dosya !== a && h.code === "ENOENT") continue; throw h; }
       fs.writeFileSync(path.join(k, dosya), ham);
-      if (!fs.readFileSync(path.join(k, dosya)).equals(ham)) throw new Error(dosya + ": kopya aynı değil");
+      if (!fs.readFileSync(path.join(k, dosya)).equals(ham)) throw new Error(dosya + ": kopya aynı değil"); // dil-tr
     }
   } catch (h) { fs.rmSync(k, { recursive: true, force: true }); throw h; }
   for (const x of fs.readdirSync(KLASOR).filter((x) => HAM_AD.test(x) && x !== ad).sort().reverse().slice(HAM_SAKLA - 1)) {
@@ -351,7 +351,7 @@ export function yedekKur({ P = {} } = {}) {
       if (m.tip === "yedekDurum") return gonder(ws, durumMesaji());
       if (m.tip === "yedekIndir") {
         const buf = paketle(veriTopla(), true);
-        return gonder(ws, { tip: "yedekDosya", ad: `yongastream-yedek-${damga().slice(0, 8)}.yedek`, veri: buf.toString("base64") });
+        return gonder(ws, { tip: "yedekDosya", ad: `yongastream-yedek-${damga().slice(0, 8)}.yedek`, veri: buf.toString("base64") }); // dil-tr
       }
       if (m.tip === "yedekYukle") {
         // Büyük dosya parça parça gelir (WebSocket mesaj sınırı): { parca, toplam, veri: base64 parçası }

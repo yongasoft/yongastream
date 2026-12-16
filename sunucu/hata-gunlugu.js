@@ -17,9 +17,9 @@ export const HATA_KAYDI_EN_BUYUK = 8 * 1024;
 const KOVA = 10, DOLMA_MS = 3000, SAATLIK = 120;
 const TURLER = ["hata", "uyari"];
 // Arayüzün bildirdiği olay türleri (yakalayıcıdaki adlarla aynı); bilinmeyen tür "diger" olur
-const OLAYLAR = { sayfaHatasi: "Sayfa hatası", soz: "Reddedilen söz", konsol: "Konsol hatası", komut: "Komut başarısız",
-  zamanAsimi: "Komut zaman aşımı", baglanti: "Bağlantı koptu", dinleyici: "Mesaj dinleyicisi hatası", isaret: "Kullanıcı işareti (bir şey ters gitti)",
-  donma: "Arayüz dondu", ciftPencere: "Aynı pencere iki kez açık", karartma: "Kapanmayan karartma", bolum: "Bölüm hata yalıtımına düştü", diger: "Arayüz hatası" };
+const OLAYLAR = { sayfaHatasi: "Sayfa hatası", soz: "Reddedilen söz", konsol: "Konsol hatası", komut: "Komut başarısız", // dil-tr
+  zamanAsimi: "Komut zaman aşımı", baglanti: "Bağlantı koptu", dinleyici: "Mesaj dinleyicisi hatası", isaret: "Kullanıcı işareti (bir şey ters gitti)", // dil-tr
+  donma: "Arayüz dondu", ciftPencere: "Aynı pencere iki kez açık", karartma: "Kapanmayan karartma", bolum: "Bölüm hata yalıtımına düştü", diger: "Arayüz hatası" }; // dil-tr
 const ORTAM = ["bolum", "pencere", "tema", "dil", "surum", "cihaz"];
 
 const metin = (x, n) => typeof x === "string" ? x.replace(/[\u0000-\u001f\u007f]/g, " ").slice(0, n) : "";
@@ -43,10 +43,10 @@ export function hataGunluguKur() {
 
   // boyut: mesajın ham uzunluğu (komutlar.js isle); yoksa yeniden ölçülür
   function hataKaydi(ws, m, boyut) {
-    if (!ws.yerel && !ws.sifreli) return birKezUyar(ws, "hataRedSifresiz", "[gunluk] Şifresiz bağlantıdan gelen hata kaydı yazılmadı");
+    if (!ws.yerel && !ws.sifreli) return birKezUyar(ws, "hataRedSifresiz", "[gunluk] Şifresiz bağlantıdan gelen hata kaydı yazılmadı"); // dil-tr
     const boy = boyut || JSON.stringify(m).length;
-    if (boy > HATA_KAYDI_EN_BUYUK) return birKezUyar(ws, "hataRedBuyuk", `[gunluk] Çok büyük hata kaydı yazılmadı (${Math.round(boy / 1024)} KB)`);
-    if (!hizUygun(ws)) return birKezUyar(ws, "hataRedHiz", "[gunluk] Çok sık hata kaydı geldi, fazlası yazılmadı");
+    if (boy > HATA_KAYDI_EN_BUYUK) return birKezUyar(ws, "hataRedBuyuk", `[gunluk] Çok büyük hata kaydı yazılmadı (${Math.round(boy / 1024)} KB)`); // dil-tr
+    if (!hizUygun(ws)) return birKezUyar(ws, "hataRedHiz", "[gunluk] Çok sık hata kaydı geldi, fazlası yazılmadı"); // dil-tr
     const tur = TURLER.includes(m.tur) ? m.tur : "uyari";
     const olay = Object.hasOwn(OLAYLAR, m.olay) ? m.olay : "diger";
     const iz = Array.isArray(m.iz) ? m.iz.slice(-15).map((x) => metin(x, 60)).filter(Boolean) : [];
@@ -63,7 +63,7 @@ export function hataGunluguKur() {
     const istek = Number.isSafeInteger(m.istek) && m.istek > 0 ? m.istek : undefined;
     if (m.tip === "gunlukOku") {
       if (!tanimYazabilir(ws)) {
-        birKezUyar(ws, "gunlukOkuRed", "[gunluk] Okuma yetkisi olmayan cihazın günlük isteği reddedildi");
+        birKezUyar(ws, "gunlukOkuRed", "[gunluk] Okuma yetkisi olmayan cihazın günlük isteği reddedildi"); // dil-tr
         return gonder(ws, { tip: "gunluk", istek, ok: false, hata: T(ws, "sunucu.gunluk.c.okumaYetki") });
       }
       const n = Number.isInteger(m.n) && m.n > 0 ? Math.min(m.n, 1000) : 300;

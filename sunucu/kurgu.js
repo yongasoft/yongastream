@@ -18,13 +18,14 @@ import { ortakAl } from "./ayarlar.js";
 import { kuruluProgramlariOku } from "./sistem.js";
 import { KURGU_PROGRAMLARI, kurguProgrami, kuruluKurguProgrami, kareHizi, isaretDosyasiUret } from "./kurgu-bicimler.js";
 
-import { T, dilHatasi, dilGecerli, diller, sistemDili } from "./dil.js";
-const AD = { kes: "KES", kesSonu: "KES SONU", ses: "SESİ DÜZELT", goruntu: "GÖRÜNTÜ EKLE", gecis: "GEÇİŞ EKLE", dikey: "DİKEY", not: "NOT" };
+import { T, dilHatasi, diller } from "./dil.js";
+import { programDili as dosyaDili } from "./program-dili.js";
+const AD = { kes: "KES", kesSonu: "KES SONU", ses: "SESİ DÜZELT", goruntu: "GÖRÜNTÜ EKLE", gecis: "GEÇİŞ EKLE", dikey: "DİKEY", not: "NOT" }; // dil-tr
 // Kurgu programı dosyasındaki ve OBS bölüm işaretindeki ad (programın dilinde; anahtarlar dil-denetim için açık yazılı)
 const DOSYA_AD = { kes: "sunucu.kurgu.adKes", kesSonu: "sunucu.kurgu.adKesSonu", ses: "sunucu.kurgu.adSes", goruntu: "sunucu.kurgu.adGoruntu",
   gecis: "sunucu.kurgu.adGecis", dikey: "sunucu.kurgu.adDikey", not: "sunucu.kurgu.adNot" };
-// Dosya dili: bilgisayarın program dili (V.dil); "oto" ya da yoksa sistemin dili
-function dosyaDili() { const V = ortakAl().V; return V && V.dil !== "oto" && dilGecerli(V.dil) ? V.dil : sistemDili(); }
+// İşaretin dosyada ve ekranda görünen adı (kayıt günlüğünde AD, Türkçe)
+const dosyadakiAd = (isaret) => T(dosyaDili(), DOSYA_AD[isaret]).toLocaleUpperCase(dosyaDili());
 // Dikey işaretinin hazır notu (dil motorundan); kullanıcı ayrıca not yazdıysa ardına eklenir
 function isaretNotu(isaret, not, dil) {
   return isaret === "dikey" ? [T(dil, "sunucu.kurgu.dikeyNot"), not].filter(Boolean).join(" · ") : not || "";
@@ -115,7 +116,7 @@ export function kurguKur({ obs, bildir }) {
       try {
         const hedef = path.join(path.dirname(cikis), path.basename(cikis, path.extname(cikis)) + EK() + ".txt");
         if (path.resolve(hedef) !== path.resolve(o.dosya)) {
-          fs.appendFileSync(o.dosya, `\r\nKayıt dosyası: ${path.basename(cikis)}\r\n`);
+          fs.appendFileSync(o.dosya, `\r\n${T(dosyaDili(), "sunucu.kurgu.kayitDosyasi", { ad: path.basename(cikis) })}\r\n`);
           const yeni = bosAd(hedef);
           tasi(o.dosya, yeni);
           o.dosya = yeni; sonDosya = yeni;
@@ -212,13 +213,13 @@ export function kurguKur({ obs, bildir }) {
     const bas = s.anahtar || Date.now();
     dosya = bosAd(dosya || path.join(klasor, `${T(dosyaDili(), s.kaynak === "kayit" ? "sunucu.kurgu.dosyaKayit" : "sunucu.kurgu.dosyaYayin")} ${tarihAdi(bas)}.txt`));
     // Başta BOM: Windows'taki eski programlar da Türkçe harfleri doğru göstersin
-    fs.writeFileSync(dosya, `﻿yongastream · kurgu işaretleri\r\n${s.kaynak === "kayit" ? "Kayıt" : "Yayın"} başladı: ${tarihYazi(bas)}\r\nSüre (dk:sn)  İşaret\r\n\r\n`, { flag: "wx" });
-    oturum = { dosya, kaynak: s.kaynak, anahtar: s.anahtar, sayi: 0, son: "", isaretler: [], hiz: kareHizi(30, 1), hizKaynak: "30 kare (OBS'ten okunamadı)", genislik: 0, yukseklik: 0 };
+    fs.writeFileSync(dosya, `﻿${T(dosyaDili(), "sunucu.kurgu.baslik")}\r\n${T(dosyaDili(), s.kaynak === "kayit" ? "sunucu.kurgu.kayitBasladi" : "sunucu.kurgu.yayinBasladi", { zaman: tarihYazi(bas) })}\r\n${T(dosyaDili(), "sunucu.kurgu.sutunSure")}  ${T(dosyaDili(), "sunucu.kurgu.sutunIsaret")}\r\n\r\n`, { flag: "wx" });
+    oturum = { dosya, kaynak: s.kaynak, anahtar: s.anahtar, sayi: 0, son: "", isaretler: [], hiz: kareHizi(30, 1), hizKaynak: "30 kare (OBS'ten okunamadı)", genislik: 0, yukseklik: 0 }; // dil-tr
     // Kurgu programı dosyası için kare hızı ve boyut OBS'in görüntü ayarından (kayıt bu hızla alınır)
     if (s.kaynak === "kayit") {
       try {
         const v = await obs.obs.call("GetVideoSettings");
-        if (v && v.fpsNumerator > 0) { oturum.hiz = kareHizi(v.fpsNumerator, v.fpsDenominator); oturum.hizKaynak = `${oturum.hiz.pay}/${oturum.hiz.payda} kare (OBS)`; }
+        if (v && v.fpsNumerator > 0) { oturum.hiz = kareHizi(v.fpsNumerator, v.fpsDenominator); oturum.hizKaynak = `${oturum.hiz.pay}/${oturum.hiz.payda} kare (OBS)`; } // dil-tr
         oturum.genislik = Number(v && v.outputWidth) || 0; oturum.yukseklik = Number(v && v.outputHeight) || 0;
       } catch { /* 30 kare, 1920×1080 varsayılır */ }
     }
@@ -235,13 +236,13 @@ export function kurguKur({ obs, bildir }) {
       const g2 = Number(gecikmeMs);
       const s = await simdi(Number.isFinite(g2) ? Math.min(600000, Math.max(0, g2)) : 0);
       const o = await oturumAc(s);
-      const satir = `${s.sure.padEnd(12)}  ${AD[g.isaret]}${g.not ? "  " + g.not : ""}`;
+      const satir = `${s.sure.padEnd(12)}  ${dosyadakiAd(g.isaret)}${g.not ? "  " + g.not : ""}`;
       fs.appendFileSync(o.dosya, satir + "\r\n");
-      o.sayi++; o.son = `${s.sure} · ${AD[g.isaret]}`; sonSayi = isaretSay(o.dosya);
+      o.sayi++; o.son = `${s.sure} · ${dosyadakiAd(g.isaret)}`; sonSayi = isaretSay(o.dosya);
       if (o.kaynak === "kayit") kurguProgramiIsareti(o, g, s.ms);
       kayit.bilgi("Kurgu işareti", `${AD[g.isaret]} ${s.sure} · ${cihazAd}`);
       yay();
-      return { sure: s.sure, ad: AD[g.isaret] };
+      return { sure: s.sure, ad: dosyadakiAd(g.isaret) };
     });
     sira = is.catch(() => {});
     return is;

@@ -22,8 +22,8 @@ import { gonderilecekler } from "./obs-esitle.js";
 import { obsCalisiyorOku } from "./sistem.js";
 import { bilgisayarDeneKur } from "./test-botu-bilgisayar.js";
 
-export const TEST_SAHNE = "yongastream · Test botu (silinecek)"; // dil-tr: OBS'teki ad sabittir (kalan tanıma dile bağlı olmasın)
-export const TEST_ON = "yongastream · Test botu ";               // dil-tr
+export const TEST_SAHNE = "yongastream · Test bot (temporary)"; // dil-tr: OBS'teki ad sabittir (kalan tanıma dile bağlı olmasın)
+export const TEST_ON = "yongastream · Test bot ";               // dil-tr
 export const TEST_IZ = "yongastream_test_botu";
 const TEST_DEGER = "gecici";
 // Bu dosyadan OBS'e gidebilecek isteklerin tamamı (obs-websocket-js tür tanımlarından doğrulandı)

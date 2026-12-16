@@ -154,7 +154,7 @@ export function ayarlarKur() {
   if (s.durum === "anahtarYok" || s.durum === "cozulemedi") {
     cozulemeyenObsSifre = ham;
     kayit.uyari(s.durum === "anahtarYok" ? "Kayıtlı OBS şifresi şifreli; bu açılışta çözülemiyor (masaüstü programıyla aç)"
-      : "Kayıtlı OBS şifresi çözülemedi (başka bilgisayardan ya da kullanıcıdan gelmiş olabilir); Ayarlar → OBS bağlantısı'ndan yeniden gir");
+      : "Kayıtlı OBS şifresi çözülemedi (başka bilgisayardan ya da kullanıcıdan gelmiş olabilir); Ayarlar → OBS bağlantısı'ndan yeniden gir"); // dil-tr
   } else if (s.yenile && ayar.obsSifre) {
     try { ayarYaz(); kayit.bilgi("OBS şifresi şifreli saklamaya (AES-256-GCM) geçirildi"); } catch (h) { kayit.hata("OBS şifresi şifreli kaydedilemedi", h.message); }
   }

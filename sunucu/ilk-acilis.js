@@ -70,8 +70,8 @@ export async function obsBagla() {
   }
   if (eski.server_enabled === true && eski.auth_required === false) { kayit.uyari("OBS'in WebSocket'i şifresiz açık (OBS'i bağla uyardı, ayara dokunulmadı)"); return { durum: "sifresiz" }; }
   const c = { ...eski }, not = [];
-  if (c.server_enabled !== true) { c.server_enabled = true; not.push("WebSocket açıldı"); if (c.auth_required === false) { c.auth_required = true; not.push("şifre istenir oldu"); } }
-  if (typeof c.server_password !== "string" || !c.server_password) { c.server_password = sifreUret(); c.auth_required = true; not.push("şifre üretildi"); }
+  if (c.server_enabled !== true) { c.server_enabled = true; not.push("WebSocket açıldı"); if (c.auth_required === false) { c.auth_required = true; not.push("şifre istenir oldu"); } } // dil-tr
+  if (typeof c.server_password !== "string" || !c.server_password) { c.server_password = sifreUret(); c.auth_required = true; not.push("şifre üretildi"); } // dil-tr
   if (!Number.isInteger(c.server_port) || c.server_port < 1 || c.server_port > 65535) { c.server_port = 4455; not.push("port 4455"); }
   if (!not.length) return { durum: "hazir" };
   c.first_load = false;

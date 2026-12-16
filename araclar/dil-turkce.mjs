@@ -1,11 +1,12 @@
 // npm run dil-denetim (MAKRO-PLAN.md §18) 5. bölüm: dil dosyası DIŞINDA kalmış, kullanıcıya görünebilecek Türkçe yazı.
-// Bakar: arayüz JS/HTML (index, kurulum, mevcut/ yayın ekranları, sw.js), masaustu/, sunucudaki fırlatılan hatalar.
+// Bakar: arayüz JS/HTML (index, kurulum, mevcut/ yayın ekranları, sw.js), masaustu/, sunucudaki bütün sabit yazılar (16.12).
 // Saymaz: yorumlar; kayıt yazıları (kayitEkle, console, komutGonder etiketi, "kayit:"); T(...) anahtarları;
 //         HTML'de data-t / data-t-html / data-t-title/aria/yer yedekleri; satır sonunda "// dil-tr" işaretli satırlar
-//         (bilerek Türkçe: kullanıcı içeriği, tasarım önizlemesi örneği…). Paket yok, sadece okur.
+//         (bilerek Türkçe: kullanıcı içeriği, tasarım önizlemesi örneği…); sunucuda blok: dil-tr-basla … dil-tr-bitir. Paket yok, sadece okur.
 import fs from "node:fs";
 import path from "node:path";
 import * as H from "./dil-html.mjs";
+import { sabitBul, sabitKur } from "../sunucu/dil-sabit.js";
 
 const HARF = /[çğıöşüÇĞİÖŞÜ]/;
 const KELIME = /(^|[\s(“"'])(ve|ile|yok|bir|bu|gibi|Kaydet|Sil|Ekle|Kapat|Tamam|Yeni|Geri|sayfa|saniye|dakika|saat|sn|dk|sa|bekle|kanal|tekerlek|makro|topuz|kare|durduruldu|silinsin|mi|mu)(?=$|[\s.,:;!?)”"'…])/;
@@ -87,25 +88,45 @@ function htmlTara(html, ad, bul) {
   })(kok);
 }
 
+// Sunucu kaynağı: kayıt yazısı, C bildirimi ve "// dil-tr" satırı dışındaki her Türkçe yazının dil dosyasında karşılığı olmalı.
+// Parça parça kurulan hata ("3" + ". adım bozuk") bütün hâline getirilip kalıplarla denenir.
+const KAYIT = /\bkayit\.\w+\(|redKaydi\(|__stdcall|yedekten geri yüklendi|yedek kopyadan okundu/;
+let sabitler = null;
+function karsiligiVar(y) {
+  const b = sabitBul(y);
+  if (!b) return sabitler.some((v) => v.includes(y.trim()) && y.trim().length > 3);
+  return !b.d || ["ne", "yon"].every((a) => b.d[a] === undefined || !turkceMi(b.d[a]) || sabitBul(b.d[a]));
+}
+const butun = (ifade) => ifade.replace(/\$\{[^}]*\}/g, "3").split(/\s*\+\s*(?=(?:[^"]*"[^"]*")*[^"]*$)/).map((p) => { const m = /^\s*["'`]([\s\S]*)["'`]\s*$/.exec(p); return m ? m[1] : "3"; }).join("");
+function sunucuTara(kaynak, ad, bul) {
+  const ham = kaynak.split("\n"), say = new Set();
+  let kapali = false; const blok = ham.map((s) => { if (/dil-tr-basla/.test(s)) kapali = true; const b = kapali; if (/dil-tr-bitir/.test(s)) kapali = false; return b; });
+  jsTara(kaynak, ad, (x) => {
+    const no = Number(/:(\d+): /.exec(x)[1]), satir = ham[no - 1], yazi = x.slice(x.indexOf(": ") + 2);
+    if (/Türkçeye özgü biçim/.test(yazi) || KAYIT.test(satir) || blok[no - 1]) return;
+    // red(ws, "kayda giden neden", "kullanıcıya giden yazı"): yalnız sonuncusu ekrana çıkar
+    if (/\bred(det)?\(ws,/.test(satir) && /^[^"]*"\s*,/.test(satir.slice(satir.indexOf(yazi) + yazi.length))) return;
+    const y = yazi.replace(/\$\{[^}]*\}/g, "3");
+    if ([y, y + "3", y + "3)", "3" + y, "3" + y + "3", "3" + y + "3)", y.replace(/^[:,]\s*/, "")].some(karsiligiVar)) return; // başına / sonuna değer eklenen yazı
+    const h = /new Error\(((?:[^()]|\([^()]*\))*)\)/.exec(satir);
+    if (h && karsiligiVar(butun(h[1].replace(/\([^()]*\)/g, "3")))) return;
+    if (!say.has(no)) { say.add(no); bul(x); }
+  });
+}
+
 // Sonuç: bulunan satırların listesi
 export function turkceTara(KOK) {
   const bulunan = [], bul = (s) => bulunan.push(s);
   sozlukKur(KOK);
+  const tr = JSON.parse(fs.readFileSync(path.join(KOK, "arayuz/dil/tr.json"), "utf8"));
+  sabitKur(tr); sabitler = Object.keys(tr).filter((k) => /^(sabit|sunucu|hz)\./.test(k)).map((k) => tr[k]);
   const oku = (y) => fs.readFileSync(path.join(KOK, y), "utf8");
   const liste = (k, re) => fs.existsSync(path.join(KOK, k)) ? fs.readdirSync(path.join(KOK, k)).filter((a) => re.test(a)).map((a) => k + "/" + a) : [];
   for (const y of [...liste("arayuz/js", /\.js$/), ...liste("arayuz/turkmorfizm", /^(?!jetonlar\.|bitig)[\w-]+\.js$/)]) jsTara(oku(y), y, bul);
   jsTara(oku("arayuz/sw.js"), "arayuz/sw.js", bul);
   for (const y of ["arayuz/index.html", "arayuz/kurulum.html", ...liste("mevcut", /\.html$/).filter((a) => !/yayin_paneli/.test(a))]) htmlTara(oku(y), y, bul);
   for (const y of liste("masaustu", /\.(mjs|cjs|js)$/)) jsTara(oku(y), y, bul);
-  // sunucu: fırlatılan hatalar ve cihaza giden "hata:" cevapları; kayıt yazıları bilerek Türkçe
-  for (const y of liste("sunucu", /\.js$/)) {
-    oku(y).split("\n").forEach((s, i) => {
-      if (/\/\/\s*dil-tr\b/.test(s)) return;
-      for (const re of [/new Error\((["'`])((?:\\.|(?!\1)[^\\])*?)\1/, /\bhata:\s*(["'`])((?:\\.|(?!\1)[^\\])*?)\1/]) {
-        const m = s.match(re);
-        if (m && turkceMi(m[2].replace(/\$\{[^}]*\}/g, " "))) bul(`${y}:${i + 1}: ${m[2].slice(0, 90)}`);
-      }
-    });
-  }
+  // sunucu: bütün sabit yazılar. Türkçe yazı serbesttir ama cihaza giderken karşılığı olmalı: "sabit.*" / "sunucu.*" (sunucu/dil-sabit.js)
+  for (const y of liste("sunucu", /\.js$/).concat(liste("sunucu/baglantilar", /\.js$/), liste("sunucu/kisayollar", /\.js$/))) sunucuTara(oku(y), y, bul);
   return bulunan;
 }

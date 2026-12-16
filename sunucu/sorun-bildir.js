@@ -32,7 +32,7 @@ export function tarayiciOzeti(ua) {
   ua = String(ua || "");
   const t = /Edg\/(\d+)/.exec(ua) ? "Edge " + /Edg\/(\d+)/.exec(ua)[1] : /SamsungBrowser\/(\d+)/.exec(ua) ? "Samsung Internet " + /SamsungBrowser\/(\d+)/.exec(ua)[1]
     : /Firefox\/(\d+)/.exec(ua) ? "Firefox " + /Firefox\/(\d+)/.exec(ua)[1] : /Electron\/(\d+)/.exec(ua) ? "Electron " + /Electron\/(\d+)/.exec(ua)[1]
-    : /(?:Chrome|CriOS)\/(\d+)/.exec(ua) ? "Chrome " + /(?:Chrome|CriOS)\/(\d+)/.exec(ua)[1] : /Version\/(\d+).*Safari/.exec(ua) ? "Safari " + /Version\/(\d+).*Safari/.exec(ua)[1] : "Bilinmeyen tarayıcı";
+    : /(?:Chrome|CriOS)\/(\d+)/.exec(ua) ? "Chrome " + /(?:Chrome|CriOS)\/(\d+)/.exec(ua)[1] : /Version\/(\d+).*Safari/.exec(ua) ? "Safari " + /Version\/(\d+).*Safari/.exec(ua)[1] : "Bilinmeyen tarayıcı"; // dil-tr
   const s = /Android (\d+(?:\.\d+)?)/.exec(ua) ? "Android " + /Android (\d+(?:\.\d+)?)/.exec(ua)[1] : /(?:iPhone|iPad).*OS (\d+)/.exec(ua) ? "iOS " + /(?:iPhone|iPad).*OS (\d+)/.exec(ua)[1]
     : /Windows NT/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "";
   return t + (s ? " · " + s : "");
@@ -65,6 +65,7 @@ export function kayitSatirlariniSuz(satirlar, adlar) {
 export function sorunBildirKur({ obs, P }) {
   const TIPLER = ["sorunRapor"];
 
+  // dil-tr-basla: dosyanın kendisi geliştirici içindir, Türkçe kalır; sonundaki not kullanıcının dilinde de yazar
   // metin: dosyaya giren rapor (Türkçe); ozet: ekrandaki satırlar (cihazın dilinde)
   function hazirla(ws) {
     const Y = (a, d) => T(ws, "sunucu.sorunBildir.ozet." + a, d);
@@ -114,16 +115,18 @@ export function sorunBildirKur({ obs, P }) {
       "------------------------------------------",
       ...kayitlar,
       "",
-      "Bu dosyada şifre, anahtar, sertifika, pencere başlığı, IP adresi, kullanıcı adı, cihaz adı ve kişisel içerik yoktur.",
+      T("tr", "sunucu.sorunBildir.dosyaNotu"),
+      ...(ws.dil && ws.dil !== "tr" ? [T(ws, "sunucu.sorunBildir.dosyaNotu")] : []), // okuyan kişi ne gönderdiğini kendi dilinde görsün
       "",
     ].join("\r\n");
+    // dil-tr-bitir
     const ozet = [
       { simge: "bocek", ad: Y("program"), alt: `${PROGRAM_SURUM_YAZI} · ${Y(obs && obs.bagli ? "obsBagli" : "obsBagliDegil")}` + (acilmayan.length ? " · " + Y("acilmayan", { sayi: acilmayan.length }) : "") },
       { simge: "ekran", ad: Y("bilgisayar"), alt: s(bilgisayar) + " · " + surumler },
       { simge: "telefon", ad: Y("cihazlar"), alt: Y("cihazAlt", { eslesen: eslesmis.length, ...roller, bagli: bagli.length }) + (sifresiz ? " · " + Y("sifresiz", { sayi: sifresiz }) : "") },
       { simge: "liste", ad: Y("kayitlar"), alt: Y("kayitAlt", { satir: kayitlar.length, hata, uyari }) },
     ];
-    const ad = `yongastream-sorun-${simdi.getFullYear()}${iki(simdi.getMonth() + 1)}${iki(simdi.getDate())}-${iki(simdi.getHours())}${iki(simdi.getMinutes())}${iki(simdi.getSeconds())}.txt`;
+    const ad = `yongastream-sorun-${simdi.getFullYear()}${iki(simdi.getMonth() + 1)}${iki(simdi.getDate())}-${iki(simdi.getHours())}${iki(simdi.getMinutes())}${iki(simdi.getSeconds())}.txt`; // dil-tr
     return { ad, ozet, metin };
   }
 

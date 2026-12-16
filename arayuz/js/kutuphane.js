@@ -17,7 +17,7 @@ function kutuphane(hepsi, bosDahil) {
   // "Senin OBS'in": SADECE OBS'te gerçekten olanlar (OBS'te bir şey eklenince/silinince burası kendiliğinden değişir).
   // Sahne ve ses düğmeleri OBS'in kalıcı kimliğine (UUID) bağlanır; OBS'te adı değişse de çalışır.
   var sk = o.sahneKimlik || {}, sesK = o.sesKimlik || {};
-  g.push({ id: "sahneler", ad: T("sunucu.bolum.sahneler"), koken: "obs", liste: o.sahneler.filter(function (s) { return !/^yongastream · Tam ekran /.test(s); }).map(function (s, i) {
+  g.push({ id: "sahneler", ad: T("sunucu.bolum.sahneler"), koken: "obs", liste: o.sahneler.filter(function (s) { return !tamEkranSahnesiMi(s); }).map(function (s, i) {
     var ss = (V.sahneSimgeleri || {})[sk[s]] || {}; // OBS bölümünde sahneye verilen simge/resim
     return { yazi: s, simge: ss.simge || sahneSimge(s), resim: ss.resim || "", renk: RENK_SIRA[i % RENK_SIRA.length], gorev: { tur: "sahne", hedef: s, hedefUuid: sk[s] || "" }, alt: T("a.kutuphane.sahneyeGec") }; }) });
   // Ses (DK 3: işe göre; eski "Sahneye göre ses" grubu buraya katıldı): önce sesin kendisi, sonra "bu sahnede" aç / kapat

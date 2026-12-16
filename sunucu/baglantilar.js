@@ -86,7 +86,7 @@ const KLASOR = path.join(path.dirname(fileURLToPath(import.meta.url)), "baglanti
 // ---------------------------------------------------------------- dinleyiciler (ileride T ve U)
 const dinleyiciler = new Set();
 export function olayDinle(fn) {
-  if (typeof fn !== "function") throw new TypeError("olayDinle: işlev gerekli");
+  if (typeof fn !== "function") throw new TypeError("olayDinle: işlev gerekli"); // dil-tr
   dinleyiciler.add(fn);
   return () => dinleyiciler.delete(fn);
 }
@@ -98,7 +98,7 @@ function dagit(olay) {
 
 const izleyiciDinleyiciler = new Set();
 export function izleyiciDinle(fn) {
-  if (typeof fn !== "function") throw new TypeError("izleyiciDinle: işlev gerekli");
+  if (typeof fn !== "function") throw new TypeError("izleyiciDinle: işlev gerekli"); // dil-tr
   izleyiciDinleyiciler.add(fn);
   return () => izleyiciDinleyiciler.delete(fn);
 }

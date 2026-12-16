@@ -87,7 +87,7 @@ function kurulumlar(kuruluEslesen) {
 const ADLI = { Comma: ",", Plus: "+", Backslash: "\\", SingleQuote: "'", DoubleQuote: "\"", LParen: "(", RParen: ")",
   LeftArrow: "Left", RightArrow: "Right", UpArrow: "Up", DownArrow: "Down", PageUP: "PageUp", PageDOWN: "PageDown", HOME: "Home", END: "End",
   FwdDel: "Delete", Esc: "Esc", Tab: "Tab", Return: "Enter", Space: "Space", Backspace: "Backspace", Insert: "Insert",
-  Umlaut_O: "Ö", Umlaut_o: "ö", Umlaut_U: "Ü", Umlaut_u: "ü", Cedilla_C: "Ç", Cedilla_c: "ç" };
+  Umlaut_O: "Ö", Umlaut_o: "ö", Umlaut_U: "Ü", Umlaut_u: "ü", Cedilla_C: "Ç", Cedilla_c: "ç" }; // dil-tr
 function tusYazisi(parca) {
   const p = parca.split("+");
   let ad = p.pop();
@@ -157,7 +157,7 @@ export default {
   kisaAd: "After Effects",
   exe: ["afterfx.exe"],
   hazirlanan: "After Effects 2025 (25.4)",
-  kaynak: "After Effects'in kullanıcı klasöründeki kendi kısayol dosyası (aeks; Prefs.txt'teki etkin dosya)",
+  kaynak: "After Effects'in kullanıcı klasöründeki kendi kısayol dosyası (aeks; Prefs.txt'teki etkin dosya)", // dil-tr
   kategoriler: ["Zaman", "Katman", "Araçlar", "Görünüm", "Düzen ve dosya"],
   isler,
   ciftler: { kare: "Kare ileri / geri", onKare: "On kare ileri / geri", anahtar: "Anahtar kareler", zamanYakin: "Zaman çizelgesi yakınlaştırma",

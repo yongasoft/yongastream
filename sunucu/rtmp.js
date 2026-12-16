@@ -50,7 +50,7 @@ function degerYaz(v) {
     p.push(Buffer.from([0, 0, AMF.nesneSonu]));
     return Buffer.concat(p);
   }
-  throw new TypeError("AMF0: desteklenmeyen değer");
+  throw new TypeError("AMF0: desteklenmeyen değer"); // dil-tr
 }
 export function amfYaz(...degerler) { return Buffer.concat(degerler.map(degerYaz)); }
 

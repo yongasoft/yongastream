@@ -83,7 +83,7 @@ function cubukDogrula(t, i) {
     kalinlik: sayi(t.kalinlik, 8, 80, 28),
     genislik: sayi(t.genislik, 200, 1800, 640),
     kutlama: t.kutlama !== false,
-    kutlamaYazi: temizYazi(t.kutlamaYazi != null ? t.kutlamaYazi : "Hedef tamam!", 40),
+    kutlamaYazi: temizYazi(t.kutlamaYazi != null ? t.kutlamaYazi : "Hedef tamam!", 40), // dil-tr
     gorunus: gorunusDogrula(t.gorunus, { baslik: ad, konum: "ust" }),
   };
 }

@@ -24,30 +24,31 @@ import { veriDosyasi } from "./veri-dosyasi.js";
 import { sahneTarifKaynagiKaydet, tanimlar, yayinEkranlari, ekranAdresi } from "./ekran-tanimlari.js";
 
 import { dilHatasi, hataYazisi, T } from "./dil.js";
+import { programDili } from "./program-dili.js";
+import { obsAd, obsAdTuru } from "./obs-adlari.js";
 // Kutular tuvalin oranı (0–1). tur: "kamera" | "ekran" (sadece önerilen kaynak; her kutuya her video kaynağı seçilebilir).
 // doldur: görüntü kutunun oranına göre ortadan kırpılır (podcast). Kutular 16:9 tuvalde 16:9 olacak şekilde seçildi.
 export const DUZENLER = [
-  { id: "tek", ad: "Tek kamera", kutular: [{ x: 0, y: 0, w: 1, h: 1, tur: "kamera" }] },
-  { id: "yanyana", ad: "Yan yana 2", kutular: [{ x: 0.01, y: 0.2575, w: 0.485, h: 0.485, tur: "kamera" }, { x: 0.505, y: 0.2575, w: 0.485, h: 0.485, tur: "kamera" }] },
-  { id: "dort", ad: "4'e böl", kutular: [{ x: 0, y: 0, w: 0.5, h: 0.5, tur: "kamera" }, { x: 0.5, y: 0, w: 0.5, h: 0.5, tur: "kamera" },
+  { id: "tek", ad: "Tek kamera", kutular: [{ x: 0, y: 0, w: 1, h: 1, tur: "kamera" }] }, // dil-tr
+  { id: "yanyana", ad: "Yan yana 2", kutular: [{ x: 0.01, y: 0.2575, w: 0.485, h: 0.485, tur: "kamera" }, { x: 0.505, y: 0.2575, w: 0.485, h: 0.485, tur: "kamera" }] }, // dil-tr
+  { id: "dort", ad: "4'e böl", kutular: [{ x: 0, y: 0, w: 0.5, h: 0.5, tur: "kamera" }, { x: 0.5, y: 0, w: 0.5, h: 0.5, tur: "kamera" }, // dil-tr
     { x: 0, y: 0.5, w: 0.5, h: 0.5, tur: "kamera" }, { x: 0.5, y: 0.5, w: 0.5, h: 0.5, tur: "kamera" }] },
-  { id: "kose", ad: "Köşede küçük kamera", kutular: [{ x: 0, y: 0, w: 1, h: 1, tur: "kamera" }, { x: 0.72, y: 0.7, w: 0.25, h: 0.25, tur: "kamera" }] },
-  { id: "podcast", ad: "Podcast 2 kişi", kutular: [{ x: 0, y: 0, w: 0.5, h: 1, tur: "kamera", doldur: true }, { x: 0.5, y: 0, w: 0.5, h: 1, tur: "kamera", doldur: true }] },
-  { id: "ekranKamera", ad: "Ekran + köşede kamera", kutular: [{ x: 0, y: 0, w: 1, h: 1, tur: "ekran" }, { x: 0.72, y: 0.7, w: 0.25, h: 0.25, tur: "kamera" }] },
+  { id: "kose", ad: "Köşede küçük kamera", kutular: [{ x: 0, y: 0, w: 1, h: 1, tur: "kamera" }, { x: 0.72, y: 0.7, w: 0.25, h: 0.25, tur: "kamera" }] }, // dil-tr
+  { id: "podcast", ad: "Podcast 2 kişi", kutular: [{ x: 0, y: 0, w: 0.5, h: 1, tur: "kamera", doldur: true }, { x: 0.5, y: 0, w: 0.5, h: 1, tur: "kamera", doldur: true }] }, // dil-tr
+  { id: "ekranKamera", ad: "Ekran + köşede kamera", kutular: [{ x: 0, y: 0, w: 1, h: 1, tur: "ekran" }, { x: 0.72, y: 0.7, w: 0.25, h: 0.25, tur: "kamera" }] }, // dil-tr
 ];
 // Kamera konumu düğmesinin hazır yerleri (tuvalin oranı). Telefon sadece düğme kimliğini yollar; yer bu listeden seçilir.
 // Arayüzdeki KAMERA_KONUMLARI sadece çizim içindir (adlar ve şema), asıl liste burası.
 export const KONUMLAR = [
-  { id: "solAlt", ad: "Sol alt", x: 0.03, y: 0.7, w: 0.25, h: 0.25 },
-  { id: "sagAlt", ad: "Sağ alt", x: 0.72, y: 0.7, w: 0.25, h: 0.25 },
-  { id: "solUst", ad: "Sol üst", x: 0.03, y: 0.05, w: 0.25, h: 0.25 },
-  { id: "sagUst", ad: "Sağ üst", x: 0.72, y: 0.05, w: 0.25, h: 0.25 },
-  { id: "orta", ad: "Ortada büyük", x: 0.15, y: 0.15, w: 0.7, h: 0.7 },
+  { id: "solAlt", ad: "Sol alt", x: 0.03, y: 0.7, w: 0.25, h: 0.25 }, // dil-tr
+  { id: "sagAlt", ad: "Sağ alt", x: 0.72, y: 0.7, w: 0.25, h: 0.25 }, // dil-tr
+  { id: "solUst", ad: "Sol üst", x: 0.03, y: 0.05, w: 0.25, h: 0.25 }, // dil-tr
+  { id: "sagUst", ad: "Sağ üst", x: 0.72, y: 0.05, w: 0.25, h: 0.25 }, // dil-tr
+  { id: "orta", ad: "Ortada büyük", x: 0.15, y: 0.15, w: 0.7, h: 0.7 }, // dil-tr
   { id: "tam", ad: "Tam ekran", x: 0, y: 0, w: 1, h: 1 },
 ];
 const EN_COK_SANIYE = 4; // bağlantı başına saniyede en çok taşıma isteği
 const LOGO_YERI = { x: 0.86, y: 0.04, w: 0.11, h: 0.15 }; // sağ üst, kutunun sağ üstüne yaslanır
-const KAYAN = "yongastream · Kayan bant", BANT = "yongastream · Sosyal bant";
 // Ses girişleri video kutusuna konmaz (türün sürümsüz adının başı)
 const SES_GIRISI = /^(wasapi_|coreaudio|pulse_|alsa_|jack_|sndio|oss_|audio_)/;
 const RENK = /^#[0-9a-f]{6}$/i;
@@ -60,7 +61,7 @@ function temizAd(v, uzunluk) {
 }
 function videoGirisi(g) {
   const tur = String(g.unversionedInputKind || g.inputKind || "");
-  return !SES_GIRISI.test(tur) && !g.inputName.startsWith("yongastream · ") && g.inputName !== "yongastream ses efekti";
+  return !SES_GIRISI.test(tur) && !g.inputName.startsWith("yongastream · ") && obsAdTuru(g.inputName) !== "ses";
 }
 // Kutu türleri: kamera, ekran (yakalama), resim: OBS'teki bir görüntü kaynağı (tür sadece öneridir); kayan: programın kayan bandı
 // (kutu boyunda tarayıcı kaynağı); sosyal: programın sosyal bandı (tuval boyunda sayfa kutuya sığdırılır);
@@ -342,8 +343,8 @@ export function sahnelerKur({ obs }) {
         return { r: px(k), tarayici: { ad: "yongastream · " + temizAd(h.ad, 40) + " · " + ad, url: h.url, en: 1920, boy: 1080 } };
       }
       // Programın kendi ekranı: kayan bant kutu boyunda açılır (sayfa kendini boya göre çizer); sosyal bant tuval boyunda açılıp kutuya sığar
-      if (k.tur === "kayan") return { r: px(k), tarayici: { ad: KAYAN + " · " + ad, url: kok + "kayan_bant.html?ekran=kayan", en: Math.max(2, Math.round(k.w * W)), boy: Math.max(2, Math.round(k.h * H)), ekAyar: { fps_custom: true, fps: 60 } } };
-      if (k.tur === "sosyal") return { r: px(k), tarayici: { ad: BANT + " · " + ad, url: kok + "sosyal_bant.html?ekran=bant", en: 1920, boy: 1080 } };
+      if (k.tur === "kayan") return { r: px(k), tarayici: { ad: obsAd("kayan") + " · " + ad, url: kok + "kayan_bant.html?ekran=kayan", en: Math.max(2, Math.round(k.w * W)), boy: Math.max(2, Math.round(k.h * H)), ekAyar: { fps_custom: true, fps: 60 } } };
+      if (k.tur === "sosyal") return { r: px(k), tarayici: { ad: obsAd("bant") + " · " + ad, url: kok + "sosyal_bant.html?ekran=bant", en: 1920, boy: 1080 } };
       if (u === "yeniEkran") return { r: px(k), yeniEkran: ekranTuru, doldur: k.doldur };
       if (!video.some((g) => g.inputUuid === u)) throw new Error((i + 1) + ". kutunun kaynağı OBS'te bulunamadı ya da görüntü kaynağı değil");
       return { r: px(k), kaynakUuid: u, doldur: k.doldur };
@@ -366,7 +367,7 @@ export function sahnelerKur({ obs }) {
         }
         const q = new URLSearchParams({ ekran: "cerceve", r: renk, k: String(kalinlik), c: String(kose) });
         if (etiket) q.set("e", etiket);
-        cerceveler.push({ ad: "yongastream · Çerçeve · " + ad + " · " + (i + 1), url: `http://localhost:${ayar.port}/mevcut/cerceve.html?${q}`, r: px(k) });
+        cerceveler.push({ ad: "yongastream · " + T(programDili(), "sunucu.obsAd.cerceve") + " · " + ad + " · " + (i + 1), url: `http://localhost:${ayar.port}/mevcut/cerceve.html?${q}`, r: px(k) }); // dil-tr
       });
     }
 
@@ -377,8 +378,8 @@ export function sahnelerKur({ obs }) {
       logo = { kaynakUuid: g.inputUuid, r: px(LOGO_YERI) };
     }
     const ustler = [];
-    if (t.sosyalBant === true) ustler.push({ ad: BANT, url: `http://localhost:${ayar.port}/mevcut/sosyal_bant.html?ekran=bant` });
-    if (t.kayanBant === true) ustler.push({ ad: KAYAN, url: `http://localhost:${ayar.port}/mevcut/kayan_bant.html?ekran=kayan`, ekAyar: { fps_custom: true, fps: 60 } });
+    if (t.sosyalBant === true) ustler.push({ ad: obsAd("bant"), url: `http://localhost:${ayar.port}/mevcut/sosyal_bant.html?ekran=bant` });
+    if (t.kayanBant === true) ustler.push({ ad: obsAd("kayan"), url: `http://localhost:${ayar.port}/mevcut/kayan_bant.html?ekran=kayan`, ekAyar: { fps_custom: true, fps: 60 } });
 
     return { ad, W, H, kutular: planKutular, cerceveler, logo, ustler, cerceveAyar, atlanan };
   }

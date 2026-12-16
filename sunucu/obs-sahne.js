@@ -5,7 +5,8 @@
 // Geçerlilik denetimi (ad, düzen, kaynak türü) sunucu/sahneler.js'te yapılır; burası sadece OBS isteklerini sırayla yollar.
 import { kayit } from "./kayit.js";
 
-import { dilHatasi } from "./dil.js";
+import { T, dilHatasi } from "./dil.js";
+import { programDili } from "./program-dili.js";
 // OBS hizalama bitleri: sol 1, sağ 2, üst 4, alt 8 (0 = orta). 5 = sol üst.
 const SOL_UST = 5;
 const ADIM_SAYISI = 10, ADIM_MS = 30; // kamera taşıma: ~300 ms'de 10 adım
@@ -53,7 +54,7 @@ export class SahneYontemleri {
       for (const k of plan.kutular) {
         let sceneItemId;
         if (k.yeniEkran) {
-          ({ sceneItemId } = await o.call("CreateInput", { sceneUuid, inputName: yeniAd("Ekran yakalama"), inputKind: k.yeniEkran, inputSettings: {}, sceneItemEnabled: true }));
+          ({ sceneItemId } = await o.call("CreateInput", { sceneUuid, inputName: yeniAd(T(programDili(), "sunucu.obsSahne.ekranYakalama")), inputKind: k.yeniEkran, inputSettings: {}, sceneItemEnabled: true }));
         } else if (k.tarayici) { // kendi şablonundaki programın ekranı (kayan/sosyal bant): bu sahneye yeni tarayıcı kaynağı, kutuya sığar
           const t = k.tarayici;
           ({ sceneItemId } = await o.call("CreateInput", { sceneUuid, inputName: yeniAd(t.ad), inputKind: "browser_source", sceneItemEnabled: true,

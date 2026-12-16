@@ -97,7 +97,7 @@ export function baglantiKur({ obs, P }) {
     const n = ham.length;
     if (n <= KUCUK_MESAJ || ws.yerel) return true; // bilgisayarın kendisi (yerel belirteçli) sınırsız: ayar yedeği geri yükleme vb.
     const tur = /^\s*\{\s*"tip"\s*:\s*"([A-Za-z]{1,40})"/.exec(ham.subarray(0, 120).toString("latin1"));
-    const neden = !tur || !BUYUK_TURLER.has(tur[1]) ? "büyük mesaj (" + (tur ? tur[1] : "türsüz") + ")" : null;
+    const neden = !tur || !BUYUK_TURLER.has(tur[1]) ? "büyük mesaj (" + (tur ? tur[1] : "türsüz") + ")" : null; // dil-tr
     if (!neden) {
       const simdi = Date.now();
       if (!ws.butce || simdi - ws.butce.bas > PENCERE_MS) ws.butce = { bas: simdi, n: 0 };
@@ -124,7 +124,7 @@ export function baglantiKur({ obs, P }) {
     if (!ua) return "Tarayıcı değil";
     if (/iPad/.test(ua) || (/Macintosh/.test(ua) && /Mobile/.test(ua))) return "iPad";
     if (/iPhone/.test(ua)) return "iPhone";
-    if (/Android/.test(ua)) return /Mobile/.test(ua) ? "Android telefon" : "Android tablet";
+    if (/Android/.test(ua)) return /Mobile/.test(ua) ? "Android telefon" : "Android tablet"; // dil-tr
     if (/Windows/.test(ua)) return "Windows bilgisayar";
     if (/Macintosh/.test(ua)) return "Mac";
     if (/Linux/.test(ua)) return "Linux";
@@ -154,7 +154,7 @@ export function baglantiKur({ obs, P }) {
 
     // Kimliğini kısa sürede göstermeyen bağlantı kapanır. Bütün meşru istemciler (telefon, bilgisayar, OBS ekranı) kimliğini
     // bağlantı açılır açılmaz yollar; yeni cihaz onayı kendi süresini ayrı işletir (S8: yuva tutma süresi kısa).
-    const sure = setTimeout(() => { if (!ws.yetkili && !ws.onayNo) ws.close(4001, "kimlik yok"); }, GIRISSIZ_SURE);
+    const sure = setTimeout(() => { if (!ws.yetkili && !ws.onayNo) ws.close(4001, "kimlik yok"); }, GIRISSIZ_SURE); // dil-tr
     ws.acilis = Date.now();
 
     // Aynı ağdaki biri giriş yapmadan çok sayıda bağlantı açıp yuvaları dolduramasın: bir adresten en fazla
@@ -224,7 +224,7 @@ export function baglantiKur({ obs, P }) {
         // Kod doğru: bilgisayarda onay beklenir (10 sn kimlik süresi yerine onay süresi işler)
         clearTimeout(sure);
         const no = crypto.randomUUID();
-        const o = { ws, ad: temizAd(m.ad) || "Yeni cihaz",
+        const o = { ws, ad: temizAd(m.ad) || "Yeni cihaz", // dil-tr
           sifresiz: !ws.sifreli && !ws.loopback, bitis: Date.now() + ONAY_SURESI,
           dogrulama: String(crypto.randomInt(0, 10000)).padStart(4, "0"),
           adres: String(istek.socket.remoteAddress || "").replace(/^::ffff:/, "").slice(0, 45), tur: cihazTuru(istek.headers["user-agent"]) };
@@ -236,7 +236,7 @@ export function baglantiKur({ obs, P }) {
           if (!s) {
             if (izin === false) kayit.uyari("Yeni cihazın eşleşmesine izin verilmedi", `${o.ad} (${ws.adres})`);
             gonder(ws, { tip: "red", sebep: T(ws, "sunucu.baglanti.izinVerilmedi") });
-            return setTimeout(() => ws.close(4003, "izin yok"), 200);
+            return setTimeout(() => ws.close(4003, "izin yok"), 200); // dil-tr
           }
           gonder(ws, { tip: "anahtar", anahtar: s.anahtar });
           girisYap(s.cihaz);
@@ -267,7 +267,7 @@ export function baglantiKur({ obs, P }) {
         // OBS'teki ekran sayfaları (tarayıcı kaynağı, aynı bilgisayar; adresleri OBS'te kayıtlı olduğu için belirteç taşımaz):
         // dar rol, sadece ekran ayarlarını ve ekran komutlarını alır, komut ya da ayar gönderemez
         if (ws.loopback && m.rol === "ekran") {
-          clearTimeout(sure); ws.yetkili = true; ws.rol = "ekran"; ws.cihaz = { id: "ekran", ad: "OBS ekranı" };
+          clearTimeout(sure); ws.yetkili = true; ws.rol = "ekran"; ws.cihaz = { id: "ekran", ad: "OBS ekranı" }; // dil-tr
           gonder(ws, ayarMesaji());
           parcadaCalistir(P.ekranlar, "ekranlar", (e) => e.ekranGirdi(ws));
           parcadaCalistir(P.sayaclar, "sayaclar", (s) => s.ekranGirdi(ws));
@@ -281,7 +281,7 @@ export function baglantiKur({ obs, P }) {
           // dışında elle açılmış bir tarayıcı sekmesi. Tam yetki verilmez (S4).
           kayit.uyari("Bu bilgisayardan belirteçsiz bağlantı reddedildi (programın kendi penceresi değil)", ws.adres);
           gonder(ws, { tip: "red", sebep: T(ws, "sunucu.baglanti.kendiPenceresi") });
-          return setTimeout(() => ws.close(4003, "yerel belirteç yok"), 200);
+          return setTimeout(() => ws.close(4003, "yerel belirteç yok"), 200); // dil-tr
         }
         kayit.uyari("Eşleşmemiş cihaz reddedildi", ws.adres);
         gonder(ws, { tip: "red", sebep: T(ws, "sunucu.baglanti.eslesmemis") });
@@ -310,7 +310,7 @@ export function baglantiKur({ obs, P }) {
       ws.yetkili = true;
       ws.cihaz = cihaz;
       // "Şifresiz" işaretli cihaz şifreli bağlantıyla gelse de sadece bakar: tetikleme ve kayıt denetimleri ws.sifreli'ye bakar
-      if (cihaz.sifresiz) { ws.sifreli = false; ws.adres = istek.socket.remoteAddress + ", şifresiz cihaz"; }
+      if (cihaz.sifresiz) { ws.sifreli = false; ws.adres = istek.socket.remoteAddress + ", şifresiz cihaz"; } // dil-tr
       kayit.bilgi("Cihaz bağlandı", `${cihaz.ad} (${ws.adres})`);
       // Bilgisayarda açılan sayfa "yerel"dir: her şeyi düzenler. Telefon/tablet "uzak"tır: sadece Panel.
       gonder(ws, { tip: "hosgeldin", cihaz: { id: ws.deneme ? ws.denemeCihaz : cihaz.id, ad: cihaz.ad }, yerel: ws.yerel, deneme: !!ws.deneme, rol: cihazRolu(ws), tanim: tanimYazabilir(ws), klavye: klavyeKullanabilir(ws), sifresiz: !!cihaz.sifresiz, arayuzKod: arayuzKodZamani(), diller: diller(), surum: PROGRAM_SURUM, asama: PROGRAM_ASAMA,

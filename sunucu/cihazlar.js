@@ -97,7 +97,7 @@ export class Cihazlar {
     const anahtar = crypto.randomBytes(32).toString("base64url");
     const cihaz = {
       id: crypto.randomUUID(),
-      ad: temizAd(ad) || "Yeni cihaz",
+      ad: temizAd(ad) || "Yeni cihaz", // dil-tr
       ozet: ozet(anahtar),
       eklendi: new Date().toISOString(),
       sonGorulme: new Date().toISOString(),

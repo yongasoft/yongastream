@@ -12,7 +12,7 @@ const kacis = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const KURALLAR = [
   [/-----BEGIN [A-Z ]+-----[\s\S]*?(?:-----END [A-Z ]+-----|$)/g, "[sertifika gizlendi]"],
-  [/data:[a-z]+\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]*/gi, "[gömülü dosya]"],
+  [/data:[a-z]+\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]*/gi, "[gömülü dosya]"], // dil-tr
   [/(\b[a-z][a-z0-9+.-]*:\/\/)[^\s/@:]+:[^\s/@]+@/gi, "$1***@"],
   [/([?#&][\w-]{1,40}=)[^\s&#"']+/g, "$1***"],
   [/\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+/g, "$1 ***"],

@@ -106,7 +106,7 @@ function tusDurumu(d) {
     else {
       s.aktif = !!(te2 && te2.kameraUuid === kam.kaynakUuid);
       s.etiket = s.aktif ? T("a.panel.tamEkran") : T("a.panel.normal"); s.etiketTur = s.aktif ? "acik-e" : "kapali-e";
-      s.gorevOzel = s.aktif ? T("a.panel.normaleDonmekIcinBas") : kam.ad + " tam ekran olur";
+      s.gorevOzel = s.aktif ? T("a.panel.normaleDonmekIcinBas") : T("a.panel.tamEkranOlur", { ad: kam.ad });
     }
   }
   if (g.tur === "sanalKamera") { s.aktif = OBS.sanalKamera; s.etiket = s.aktif ? T("a.makro.acik") : T("a.panel.kapali"); s.etiketTur = s.aktif ? "acik-e" : "kapali-e"; }

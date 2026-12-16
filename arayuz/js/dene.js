@@ -48,7 +48,7 @@ function deneIste(mesaj, sure, sonra) {
 // Arayüzün istek→cevap yolu; her biri sırayla (süreler birbirini etkilemesin). Sonuç: [{ grup, ad, durum, deger }]
 var DENE_ISTEKLER = [
   { ad: T("a.dene.sahneBilgisi"), mesaj: function () { return { tip: "sahneBilgi" }; }, sure: function () { return typeof SAHNE_SURE === "number" ? SAHNE_SURE : 10000; },
-    yaz: function (m) { return m.hata ? { durum: /bağlı değil/i.test(m.hata) ? "uyari" : "hata", deger: deneGizle(m.hata) } : { deger: T("a.dene.goruntuKaynagi", { sayi: (m.kaynaklar || []).length }) }; } },
+    yaz: function (m) { return m.hata ? { durum: baglantiDurum !== "bagli" ? "uyari" : "hata", deger: deneGizle(m.hata) } : { deger: T("a.dene.goruntuKaynagi", { sayi: (m.kaynaklar || []).length }) }; } },
   { ad: T("a.dene.kisayolProgramlari"), mesaj: function () { return { tip: "kisayolProgramlari", simgesiz: true }; }, sure: function () { return typeof KISAYOL_SURE === "number" ? KISAYOL_SURE : 15000; },
     yaz: function (m) { return m.tip === "kisayolHata" ? { durum: "hata", deger: deneGizle(m.hata) } : { deger: (m.liste || []).length + " desteklenen program kurulu" }; } },
   { ad: T("a.dene.kuruluProgramlar"), mesaj: function () { return { tip: "programListesi", tur: "kurulu" }; }, sure: function () { return 15000; },
@@ -86,7 +86,7 @@ function deneBaslat() {
   deneIste({ tip: "kendiniDene" }, DENE_SURE, function (x) {
     var r = x.m && !x.m.hata ? x.m : null, liste = r ? r.liste || [] : [];
     if (r) TB.kalan = r.obsKalan || 0;
-    if (!r) liste = [{ grup: "Sunucu", ad: T("sunucu.bolum.dene"), durum: "hata",
+    if (!r) liste = [{ grup: T("a.dene.sunucu"), ad: T("sunucu.bolum.dene"), durum: "hata",
       deger: x.sureDoldu ? T("a.dene.cevapGelmedi", { sayi: DENE_SURE / 1000 }) : x.m ? deneGizle(x.m.hata) : T("a.ayarlar.bilgisayardakiSunucuyaBagliDegil") }];
     deneIstekleri(function (istekler) {
       DENE = { zaman: new Date(), surum: r ? r.surum : "", liste: [deneArayuz()].concat(liste, istekler), ms: Date.now() - bas };
@@ -97,7 +97,7 @@ function deneBaslat() {
 
 // Düz yazı rapor (hata bildirmek için): sadece rapordaki sabit yazılar ve sayılar
 function deneMetni() {
-  var ust = "yongastream · " + (DENE.baslik || T("a.testBotu.baslik")) + " · " + DENE.zaman.toLocaleString("tr-TR") + (DENE.surum ? " · sürüm " + DENE.surum : "") + " · " + Math.round(DENE.ms / 100) / 10 + " sn"; // dil-tr
+  var ust = "yongastream · " + (DENE.baslik || T("a.testBotu.baslik")) + " · " + DENE.zaman.toLocaleString(Dil.aktif()) + (DENE.surum ? " · " + T("a.dene.surumYazi", { surum: DENE.surum }) : "") + " · " + Math.round(DENE.ms / 100) / 10 + " sn"; // dil-tr
   return ust + "\n" + DENE.liste.map(function (s) {
     return "[" + DENE_DURUM[s.durum][0].toLocaleUpperCase(Dil.aktif()) + "] " + s.grup + " › " + s.ad + ": " + s.deger;
   }).join("\n");

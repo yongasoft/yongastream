@@ -6,6 +6,7 @@ import { KOK, ortakAl, ortakKoy, ayarlariYaz } from "./ayarlar.js";
 import { kayit } from "./kayit.js";
 import { tirnakGizle } from "./suzgec.js";
 import { uzakDurum } from "./obs-ortak.js";
+import { mesajCevir } from "./dil-sabit.js";
 
 // Mesaj sınırı sadece giriş yapmış (bilgisayarda onaylanmış) cihazlar için geçerlidir; giriş yapmamış bağlantı 16 KB'ı
 // geçemez (baglanti.js girisSiniri). 12 MB'tan aşağı inilmedi: ortak ayar tek mesajda gider (bölüm 9 madde 7) ve ekran arka
@@ -15,7 +16,7 @@ export const wss = new WebSocketServer({ noServer: true, maxPayload: 12 * 1024 *
 
 export function gonder(ws, mesaj) {
   if (mesaj && mesaj.tip === "sonuc" && mesaj.ok === false && !mesaj.deneme) komutReddi(ws, mesaj);
-  if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(mesaj));
+  if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(ws.rol === "ekran" ? mesaj : mesajCevir(ws.dil, mesaj))); // kodda Türkçe duran sabit yazılar cihazın dilinde
 }
 // Başarısız komut (her parçanın "sonuc ok:false" cevabı) sürekli günlüğe: hangi komut, neden (tırnaklı kullanıcı yazısı kapanır),
 // hangi taraftan. Sık tekrar eden aynı red kayit.js'te kısılır.

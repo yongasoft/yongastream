@@ -195,7 +195,7 @@ export default {
   kisaAd: "Photoshop", // kütüphane kategorisi ve yeni sayfanın adı
   exe: ["photoshop.exe"],
   hazirlanan: "Photoshop 2026 (27.11)",
-  kaynak: "Photoshop'un kurulumla gelen “Default Keyboard Shortcuts.kys” dosyası ve Adobe yardım sayfası (ABD klavyesi)",
+  kaynak: "Photoshop'un kurulumla gelen “Default Keyboard Shortcuts.kys” dosyası ve Adobe yardım sayfası (ABD klavyesi)", // dil-tr
   kategoriler: ["Araçlar", "Fırça ve renk", "Görünüm", "Düzen", "Seçim", "Katmanlar", "Renk ayarı", "Dosya"],
   isler,
   // Artır/azalt çiftleri (tekerlek/kaydırıcıda birlikte önerilir): çift adı → Türkçe ad

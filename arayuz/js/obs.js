@@ -181,7 +181,7 @@ function sahneSimgePaneli(uuid, ad) {
 // Sadece kamera türleri (OBS: Video Yakalama Aygıtı; telefon kamerası ve NDI eklentileri)
 var KAMERA_TURLERI = ["dshow_input", "av_capture_input", "macos-avcapture", "v4l2_input", "droidcam_obs", "ndi_source"];
 function kameraBul(id) { return (V.kameralar || []).filter(function (k) { return k.id === id; })[0] || null; }
-function tamEkranSahnesiMi(ad) { return /^yongastream · Tam ekran /.test(ad || ""); }
+function tamEkranSahnesiMi(ad) { return /^yongastream · .+ [AB]$/.test(ad || ""); }
 function tamEkranBilgi() {
   if (!OBS || !tamEkranSahnesiMi(OBS.program)) return null;
   var l = (OBS.sahneIcerik || {})[(OBS.sahneKimlik || {})[OBS.program]] || [];

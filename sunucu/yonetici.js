@@ -31,7 +31,7 @@ const KILIT_BOLUMLERI = ["obs", "ekran", "mikser", "sohbet", "ayar"];
 // (goster, bolumler: "Bu cihaz ne göstersin", roller.js; sadece gorunumYaz değiştirir)
 const KORUNAN_CIHAZ_ALANLARI = ["acilis", "kilit", "sayfalar", "yoneticiKilit", "yoneticiGizli", "goster", "bolumler"];
 const ISLEMLER = ["ac", "kilitle", "kilitAc", "gizle", "goster", "mod"];
-const ISLEM_ADI = { ac: "paneli açtı", kilitle: "panele kilitledi", kilitAc: "kilidi açtı", gizle: "paneli gizledi", goster: "paneli gösterdi", mod: "modu değiştirdi" };
+const ISLEM_ADI = { ac: "paneli açtı", kilitle: "panele kilitledi", kilitAc: "kilidi açtı", gizle: "paneli gizledi", goster: "paneli gösterdi", mod: "modu değiştirdi" }; // dil-tr
 // Sıklık: yönetici isteği 10 sn'de en çok 20; panel bildirimi 5 sn'de en çok 15 (fazlası yok sayılır)
 const SIKLIK_ISLEM = { pencere: 10000, enCok: 20 };
 const SIKLIK_DURUM = { pencere: 5000, enCok: 15 };
@@ -187,6 +187,7 @@ export function yoneticiKur({ P, obs }) {
     return l;
   }
   // Döner: null (serbest) ya da red sebebi. ws.yerel hiç denetlenmez.
+  // dil-tr-basla: red(…) içindeki nedenler sadece kayda gider
   function kilitDenetle(ws, m) {
     if (ws.yerel || !ws.cihaz) return null;
     if (!KILIT_MESAJLARI.has(m.tip)) return null;
@@ -251,6 +252,7 @@ export function yoneticiKur({ P, obs }) {
     // Sayfasındaki hiçbir düğmenin göndermediği komut (OBS bölümünün işleri, okumalar, ayar menüsü…): ret (karar 14.12; eskiden geçiyordu)
     return red("panelde olmayan iş (" + tur + ")");
   }
+  // dil-tr-bitir
 
   // Mola düğmesinin (coklu) sunucudaki karşılığı: arayüzdeki molaHedefi ile aynı kural (arayuz/js/ayar-menusu.js). Düğmede sahne
   // seçilmemişse (ya da OBS'te yoksa) adında "mola/break" geçen ilk sahne; sesler seçilmemişse bütün mikrofonlar.

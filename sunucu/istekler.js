@@ -103,9 +103,9 @@ export function onizlemeKurali() {
 function dosyaSun(istek, yanit) {
   let yol;
   try { yol = decodeURIComponent(new URL(istek.url, "http://x").pathname); }
-  catch { return hataYaz(yanit, 400, "Geçersiz adres"); }
+  catch { return hataYaz(yanit, 400, "Geçersiz adres"); } // dil-tr
   // Windows'a özgü yazımlar: ":" (dosya akışı, ör. index.html::$DATA uzantı denetimini aşar) ve boş karakter reddedilir
-  if (/[:\0]/.test(yol)) return hataYaz(yanit, 400, "Geçersiz adres");
+  if (/[:\0]/.test(yol)) return hataYaz(yanit, 400, "Geçersiz adres"); // dil-tr
   const k = KLASORLER.find((x) => yol.startsWith(x.onek));
   let goreli = yol.slice(k.onek.length) || "index.html";
   const belge = BELGELER.get(yol), tam = belge ? path.join(BELGE_KOK, belge) : path.resolve(k.klasor, goreli);
@@ -154,14 +154,14 @@ export function isteklerKur({ sertifika, eslestirmeAdresi, gecisKaniti }) {
       kayit.uyari("Tanınmayan adresle gelen istek reddedildi", String(istek.headers.host || "").slice(0, 80));
       return hataYaz(yanit, 403, "Yasak");
     }
-    if (istek.method !== "GET" && istek.method !== "HEAD") return hataYaz(yanit, 405, "İzin verilmiyor");
+    if (istek.method !== "GET" && istek.method !== "HEAD") return hataYaz(yanit, 405, "İzin verilmiyor"); // dil-tr
     const url = new URL(istek.url, "http://x");
     const yol = url.pathname;
     // Eşleştirme QR'ı: sadece bilgisayarın kendi penceresine (Ayarlar → Cihazlar'da gösterilir; yerel belirteçle, S4)
     if (yol === "/eslestirme-qr.svg") {
       if (!yerelMi(istek) || !yerelBelirtecDogru(url.searchParams.get("y"))) return hataYaz(yanit, 403, "Yasak");
       const adres = eslestirmeAdresi();
-      if (!adres) return hataYaz(yanit, 404, "Ağ bulunamadı");
+      if (!adres) return hataYaz(yanit, 404, "Ağ bulunamadı"); // dil-tr
       const svg = await QRCode.toString(adres, { type: "svg", margin: 1 });
       yanit.writeHead(200, { ...TEMEL_BASLIKLAR, "Content-Type": "image/svg+xml", "Cache-Control": "no-store" });
       return yanit.end(svg);

@@ -16,6 +16,7 @@ const cekirdek = globalThis.DilOlustur((kod) => {
   if (!fs.existsSync(yol)) return null;
   return JSON.parse(fs.readFileSync(yol, "utf8").replace(/^﻿/, ""));
 }, (seviye, y) => (seviye === "hata" ? kayit.hata(y) : kayit.uyari(y)));
+export const dilCekirdek = cekirdek; // dil-sabit.js
 
 // Klasördeki diller (açılışta bir kez; bozuk dosya listeye girmez, kayda yazılır)
 let liste = null;
@@ -29,7 +30,7 @@ export function diller() {
       if (cekirdek.kullanilabilir(m[1])) liste.push({ kod: m[1], ad: cekirdek.ad(m[1]) });
     }
   } catch (h) { kayit.hata("[dil] dil klasörü okunamadı", h && h.message); }
-  if (!liste.some((d) => d.kod === cekirdek.ANA)) liste.unshift({ kod: cekirdek.ANA, ad: "Türkçe" });
+  if (!liste.some((d) => d.kod === cekirdek.ANA)) liste.unshift({ kod: cekirdek.ANA, ad: "Türkçe" }); // dil-tr
   return liste;
 }
 

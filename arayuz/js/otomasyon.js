@@ -244,7 +244,7 @@ function otomasyonDuzenle(asil, yeni) {
     if (t.hedef === "islem") return secimKutusu(Object.keys(MAKRO_ISLEMLER).filter(function (k) { return k !== "bekle" && makroIslemGorunur(k); }).map(function (k) { return [k, MAKRO_ISLEMLER[k].ad]; }), "");
     var secenekler = [];
     if (OBS) {
-      if (t.hedef === "sahne") secenekler = (OBS.sahneler || []).filter(function (s) { return !/^yongastream · Tam ekran /.test(s); }).map(function (s) { return [s, s, (OBS.sahneKimlik || {})[s] || ""]; });
+      if (t.hedef === "sahne") secenekler = (OBS.sahneler || []).filter(function (s) { return !tamEkranSahnesiMi(s); }).map(function (s) { return [s, s, (OBS.sahneKimlik || {})[s] || ""]; });
       if (t.hedef === "ses") secenekler = Object.keys(OBS.sesler || {}).map(function (s) { return [s, s, (OBS.sesKimlik || {})[s] || ""]; });
       if (t.hedef === "kaynak") secenekler = Object.keys(OBS.kaynaklar || {}).map(function (s) { return [s, s, ""]; });
     }

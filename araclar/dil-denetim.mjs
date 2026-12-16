@@ -3,7 +3,7 @@
 //   KALDI: bozuk JSON, yazı olmayan değer, değerde kontrol karakteri, Türkçede olmayan (fazla) anahtar, {değişken} uyuşmazlığı,
 //          kodda/HTML'de kullanılıp tr.json'da olmayan anahtar, HTML'deki yedek yazının tr.json'dan farklı olması.
 //   UYARI: çevrilmemiş (eksik) anahtar (o yazı Türkçe görünür; --tam ile KALDI), hiçbir yerde kullanılmayan anahtar,
-//          dil dosyası dışında kalmış Türkçe yazı (dil-turkce.mjs; --tam ile KALDI, --liste hepsini yazar).
+//   KALDI (16.12): dil dosyası dışında kalmış Türkçe yazı (dil-turkce.mjs; --liste hepsini yazar).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -83,8 +83,8 @@ for (const k of KOD_KLASORLERI) {
 }
 for (const h of HTMLLER) tara(path.join(KOK, h));
 for (const a of kullanilan) if (tr[a] === undefined && !a.endsWith(".")) kal(`"${a}" kodda kullanılıyor ama tr.json'da yok`);
-// hz.*: hazır adlar, kayıttaki adla eşleşince Dil.hazir kullanır (kodda anahtar olarak geçmez)
-const kullanilmayan = anahtarlar.filter((a) => !kullanilan.has(a) && !a.startsWith("hz.") && ![...onekler].some((o) => a.startsWith(o)));
+// hz.*: hazır adlar, kayıttaki adla eşleşince Dil.hazir kullanır; sabit.*: sunucunun Türkçe yazısıyla eşleşir (sunucu/dil-sabit.js). Kodda anahtar olarak geçmezler
+const kullanilmayan = anahtarlar.filter((a) => !kullanilan.has(a) && !/^(hz|sabit)\./.test(a) && ![...onekler].some((o) => a.startsWith(o)));
 if (kullanilmayan.length) uyar(`${kullanilmayan.length} anahtar hiçbir yerde kullanılmıyor: ${kullanilmayan.slice(0, 12).join(", ")}${kullanilmayan.length > 12 ? " …" : ""}`);
 
 // ---- 4) HTML'deki yedek Türkçe yazı = tr.json
@@ -129,8 +129,7 @@ for (const h of HTMLLER) {
 // ---- 5) Dil dosyası dışında kalmış Türkçe yazı (kayıt yazıları ve "// dil-tr" işaretli satırlar hariç)
 const turkce = turkceTara(KOK);
 if (turkce.length) {
-  const s = `${turkce.length} yazı dil dosyası dışında Türkçe (İngilizcede Türkçe görünür; bilerek Türkçeyse satır sonuna // dil-tr):`;
-  if (TAM) kal(s); else uyar(s);
+  kal(`${turkce.length} yazı dil dosyası dışında Türkçe (öbür dillerde Türkçe görünür; sunucudaysa "sabit.*" anahtarı ekle; ekrana çıkmıyorsa satır sonuna // dil-tr):`);
   const goster = process.argv.includes("--liste") ? turkce : turkce.slice(0, 15);
   goster.forEach((x) => console.log("           " + x));
   if (goster.length < turkce.length) console.log(`           … (${turkce.length - goster.length} tane daha; npm run dil-denetim -- --liste)`);

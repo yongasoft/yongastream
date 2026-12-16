@@ -26,14 +26,14 @@ export const parca = {
       const p = "deneme";
       // Geçerli olaylar: her türden bir tane (komut, "!foto" sohbetinden türer)
       ctx.olay({ tur: "sohbet", platform: p, kullanici: "Deneme" + YON + "izleyici", metin: "merhaba", roller: ["abone"] });
-      ctx.olay({ tur: "sohbet", platform: p, kullanici: "deneme_mod", metin: "!foto", roller: ["moderator"] });
+      ctx.olay({ tur: "sohbet", platform: p, kullanici: "deneme_mod", metin: "!foto", roller: ["moderator"] }); // dil-tr
       ctx.olay({ tur: "takip", platform: p, kullanici: "yeni_takipci" });
       ctx.olay({ tur: "abone", platform: p, kullanici: "abone1", adet: 3 });
       ctx.olay({ tur: "hediyeAbone", platform: p, kullanici: "comert", adet: 5 });
       ctx.olay({ tur: "bagis", platform: p, kullanici: "bagisci", tutar: 12.5, birim: "TRY", metin: "kolay gelsin", kimlik: "d-1" });
       // Reddedilmesi gerekenler
       ctx.olay({ tur: "bagis", platform: p, kullanici: "bagisci", tutar: 12.5, birim: "TRY", kimlik: "d-1" }); // tekrar
-      ctx.olay({ tur: "komut", platform: p, kullanici: "sahte", metin: "!foto" }); // komut parçadan gelemez
+      ctx.olay({ tur: "komut", platform: p, kullanici: "sahte", metin: "!foto" }); // komut parçadan gelemez // dil-tr
       ctx.olay({ tur: "sohbet", platform: p, kullanici: "uzun", metin: UZUN }); // aşırı uzun
       ctx.olay({ tur: "sohbet", platform: p, kullanici: SIFIR + ZIL, metin: "x" }); // görünmez ad
       ctx.olay({ tur: "sohbet", platform: p, kullanici: "a", metin: "x", calistir: "rm" }); // bilinmeyen alan

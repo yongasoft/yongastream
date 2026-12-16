@@ -40,7 +40,7 @@ export function kayitBaslat(k) {
   try { fs.mkdirSync(klasor, { recursive: true }); } catch { /* yazılamazsa sadece ekrana */ }
   gun = gunOku();
   // Eski sürümün kayit.eski.log'u günlüğün eski parçası olur (süre dolunca silinir)
-  try { const e = path.join(k, "kayit.eski.log"); if (fs.existsSync(e)) fs.renameSync(e, path.join(klasor, `kayit-${zamanAdi(fs.statSync(e).mtime)}-eski.log`)); } catch { /* önemsiz */ }
+  try { const e = path.join(k, "kayit.eski.log"); if (fs.existsSync(e)) fs.renameSync(e, path.join(klasor, `kayit-${zamanAdi(fs.statSync(e).mtime)}-eski.log`)); } catch { /* önemsiz */ } // dil-tr
   try { const s = fs.statSync(dosya); parcaBoy = s.size; parcaGun = gunAdi(s.mtime); } catch { parcaBoy = 0; parcaGun = gunAdi(); }
   temizle();
   // Düzgün kapanmadı mı? İşaret dosyası açılışta konur, düzgün kapanışta silinir.
@@ -48,7 +48,7 @@ export function kayitBaslat(k) {
   try {
     if (fs.existsSync(isaret)) {
       const o = JSON.parse(fs.readFileSync(isaret, "utf8"));
-      yaz("uyari", "sunucu", "[gunluk] Program geçen sefer düzgün kapanmadı", "son açılış " + String(o && o.t || "?").slice(0, 30));
+      yaz("uyari", "sunucu", "[gunluk] Program geçen sefer düzgün kapanmadı", "son açılış " + String(o && o.t || "?").slice(0, 30)); // dil-tr
     }
     fs.writeFileSync(isaret, JSON.stringify({ t: new Date().toISOString(), pid: process.pid }));
   } catch { /* önemsiz */ }
@@ -105,7 +105,7 @@ function kisilsinMi(anahtar) {
   const simdi = Date.now();
   let k = kisma.get(anahtar);
   if (!k || simdi - k.bas > KISMA_PENCERE_MS) {
-    if (k && k.fazla) satirKoy("uyari", "sunucu", "[gunluk] Aynı kayıt kısıldı: " + anahtar.slice(0, 200), `${k.fazla} kez daha geldi, yazılmadı`);
+    if (k && k.fazla) satirKoy("uyari", "sunucu", "[gunluk] Aynı kayıt kısıldı: " + anahtar.slice(0, 200), `${k.fazla} kez daha geldi, yazılmadı`); // dil-tr
     k = { bas: simdi, sayi: 0, fazla: 0 }; kisma.set(anahtar, k);
     if (kisma.size > 500) for (const [a, v] of kisma) if (simdi - v.bas > KISMA_PENCERE_MS) kisma.delete(a);
   }

@@ -220,7 +220,7 @@ export default {
   kisaAd: "Premiere Pro",
   exe: [EXE.toLowerCase()],
   hazirlanan: "Premiere Pro 2026",
-  kaynak: "Premiere Pro'nun kurulumla gelen kısayol dosyası (.kys) ve kullanıcının Belgeler\\Adobe\\Premiere Pro klasöründeki kendi takımı",
+  kaynak: "Premiere Pro'nun kurulumla gelen kısayol dosyası (.kys) ve kullanıcının Belgeler\\Adobe\\Premiere Pro klasöründeki kendi takımı", // dil-tr
   kategoriler: ["Oynatma", "Kurgu", "Görünüm", "Ses", "Araçlar", "Düzen ve dosya"],
   isler,
   ciftler: { kare: "Kare ileri / geri", besKare: "Beş kare ileri / geri", kesim: "Kesme noktaları", isaret: "İşaretler", yakinlastirma: "Yakınlaştırma", klipSes: "Klip sesi", gecmis: "Geri al / yinele" },

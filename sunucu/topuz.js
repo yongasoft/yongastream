@@ -111,7 +111,7 @@ const HAZIR = {
     ayar("Kare kare gez", t("PageDown"), t("PageUp"), { is: ae("kareIleri", "kareGeri"), hassasiyet: 20 }),
     ayar("Yakınlaştır", k("."), k(","), { is: ae("yakinlastir", "uzaklastir") }),
     IMLEC, IMLEC_DEGER, { ...GERI_AL, is: ae("yinele", "geriAl") },
-  ], dugmeler: { sol: dugme("Böl", k("d", C, S), { parca: "afterEffects", id: "bol" }), sag: dugme("Oynat", t("Space")) } },
+  ], dugmeler: { sol: dugme("Böl", k("d", C, S), { parca: "afterEffects", id: "bol" }), sag: dugme("Oynat", t("Space")) } }, // dil-tr
   lightroom: { ad: "Lightroom", programlar: ["lightroom.exe"], ayarlar: [
     ayar("Seçili ayar", k("="), k("-")),
     ayar("Sonraki ayar", k("."), k(","), { hassasiyet: 40 }),
@@ -145,7 +145,7 @@ const HAZIR = {
     YAKIN_TEKER,
     ayar("Sahneler", t("PageDown"), t("PageUp"), { hassasiyet: 45 }),
     GERI_AL_Y, IMLEC_DEGER,
-  ], dugmeler: { sol: dugme("Seç", t("Space")), sag: dugme("Yörünge", k("o")) } },
+  ], dugmeler: { sol: dugme("Seç", t("Space")), sag: dugme("Yörünge", k("o")) } }, // dil-tr
   shapr3d: { ad: "Shapr3D", programlar: ["shapr3d.exe"], ayarlar: [
     YAKIN_TEKER,
     ayar("Geri al", null, k("z", C), { hassasiyet: 45 }),
@@ -240,7 +240,7 @@ const FLER = Array.from({ length: 24 }, (_, i) => "F" + (i + 1));
 export const TELEFON_TUSLARI = Object.freeze({
   degistirici: ["ControlLeft", "ShiftLeft", "AltLeft"],
   adli: ["Space", "Enter", "Escape", "Tab", "Backspace", "Delete", "Insert", "Home", "End", "PageUp", "PageDown", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", ...FLER],
-  karakter: [..."abcdefghijklmnopqrstuvwxyzçğıöşü0123456789.,-=+*/\\[]{}()<>;:'\"`~!?@#$%^&|_"],
+  karakter: [..."abcdefghijklmnopqrstuvwxyzçğıöşü0123456789.,-=+*/\\[]{}()<>;:'\"`~!?@#$%^&|_"], // dil-tr
 });
 function telefonTusuGecerli(i) {
   if (!i || i.tur !== "tus") return true; // makro ve öteki işlemler kendi doğrulamasından geçer

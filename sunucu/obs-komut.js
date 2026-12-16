@@ -1,7 +1,7 @@
 // OBS parçası: telefondan gelen komutları OBS isteklerine çevirir.
 // Bu yöntemler obs.js'teki ObsBaglanti sınıfına eklenir (this = ObsBaglanti).
 import { kayit } from "./kayit.js";
-import { bosDurum, IZLEME, FILTRE_TURLERI, SES_TURLERI, IZINLI_METIN, serbestMetinGecerli, ayarSuz, dbYuvarla, komutHatasi, turkceHata, TAM_EKRAN, KARARMA_MS, KES_KAYNAK, uzakAlanDenetle,
+import { bosDurum, IZLEME, FILTRE_TURLERI, SES_TURLERI, IZINLI_METIN, serbestMetinGecerli, ayarSuz, dbYuvarla, komutHatasi, turkceHata, KARARMA_MS, uzakAlanDenetle,
   ASIL_SECIM, DOSYA_ALANI, dosyaYoluGecerli, GECICI_KAYNAK } from "./obs-ortak.js";
 import crypto from "node:crypto";
 import { ESITLE_KOMUTLARI } from "./obs-esitle.js";

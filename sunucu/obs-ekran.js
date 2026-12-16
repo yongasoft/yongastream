@@ -1,9 +1,10 @@
 // OBS parçası: yongastream ekranlarını (mola, sosyal bant, kayan bant, kesme işareti) OBS'e kaynak olarak ekleme
 // ve tam ekran kamera. Bu yöntemler obs.js'teki ObsBaglanti sınıfına eklenir (this = ObsBaglanti).
 import { kayit } from "./kayit.js";
-import { bosDurum, IZLEME, FILTRE_TURLERI, SES_TURLERI, IZINLI_METIN, serbestMetinGecerli, ayarSuz, dbYuvarla, komutHatasi, turkceHata, TAM_EKRAN, KARARMA_MS, KES_KAYNAK, SES_EFEKTI, SES_EFEKTI_AYAR } from "./obs-ortak.js";
+import { bosDurum, IZLEME, FILTRE_TURLERI, SES_TURLERI, IZINLI_METIN, serbestMetinGecerli, ayarSuz, dbYuvarla, komutHatasi, turkceHata, KARARMA_MS, SES_EFEKTI_AYAR } from "./obs-ortak.js";
 
 import { dilHatasi } from "./dil.js";
+import { obsAd, obsAdTuru, tamEkranMi } from "./obs-adlari.js";
 import { ayrilmisAdMi, izHesapla, IZ_ALANI } from "./obs-esitle.js";
 export class EkranYontemleri {
   // yongastream ekranını (mola, başlıyor, sosyal bant…) OBS'te seçilen sahneye tarayıcı kaynağı olarak ekler.
@@ -95,13 +96,13 @@ export class EkranYontemleri {
   async kesKaynagiHazirla(url) {
     if (!this.bagli) return { eklendi: false, kayitSuresi: null };
     const o = this.obs, d = this.durum;
-    const eklendi = await this.katmanEkle(KES_KAYNAK, url);
+    const eklendi = await this.katmanEkle(obsAd("kes"), url);
     const kayitSuresi = d.kayit ? await o.call("GetRecordStatus").then((r) => String(r.outputTimecode || "").split(".")[0] || null, () => null) : null;
     return { eklendi, kayitSuresi };
   }
 
   // ---- SES EFEKTİ ----
-  // Tek medya kaynağı (SES_EFEKTI): yoksa yayındaki sahneye eklenerek kurulur; varsa dosyası değiştirilip baştan çalınır.
+  // Tek medya kaynağı (obsAd "ses"): yoksa yayındaki sahneye eklenerek kurulur; varsa dosyası değiştirilip baştan çalınır.
   // En az müdahale: kaynak önceden bütün sahnelere dağıtılmaz; çalındığı anda yayındaki sahnede yoksa sadece o sahneye eklenir
   // (kesme işareti gibi). Kullanıcı bir sahnede gizlemişse açılmaz, hata verilir. Seviye her çalışta düğmedeki değere ayarlanır
   // (OBS sürgüsü gibi küpsel: %50 ≈ -18 dB). Kaynak "izle ve çıkış" ile kurulur: yayıncı da duyar.
@@ -110,11 +111,11 @@ export class EkranYontemleri {
     const o = this.obs, sahneUuid = this.sahneKimlik.get(this.durum.program);
     const ayarlar = { ...SES_EFEKTI_AYAR, local_file: yol };
     const { inputs } = await o.call("GetInputList");
-    const var_ = inputs.find((g) => g.inputName === SES_EFEKTI);
+    const var_ = inputs.find((g) => g.inputName === obsAd("ses"));
     let uuid;
     if (!var_) {
       if (!sahneUuid) throw dilHatasi("sunucu.obsEkran.yayindakiSahneBulunamadi");
-      uuid = (await o.call("CreateInput", { sceneUuid: sahneUuid, inputName: SES_EFEKTI, inputKind: "ffmpeg_source", inputSettings: ayarlar, sceneItemEnabled: true })).inputUuid;
+      uuid = (await o.call("CreateInput", { sceneUuid: sahneUuid, inputName: obsAd("ses"), inputKind: "ffmpeg_source", inputSettings: ayarlar, sceneItemEnabled: true })).inputUuid;
       await o.call("SetInputAudioMonitorType", { inputUuid: uuid, monitorType: "OBS_MONITORING_TYPE_MONITOR_AND_OUTPUT" }).catch(() => {});
       kayit.bilgi("OBS'e ses efekti kaynağı eklendi", this.durum.program);
     } else {
@@ -135,7 +136,7 @@ export class EkranYontemleri {
   async sesEfektiDurdur() {
     if (!this.bagli) return false;
     const { inputs } = await this.obs.call("GetInputList");
-    const g = inputs.find((x) => x.inputName === SES_EFEKTI);
+    const g = inputs.find((x) => x.inputName === obsAd("ses"));
     if (!g) return false;
     await this.obs.call("TriggerMediaInputAction", { inputUuid: g.inputUuid, mediaAction: "OBS_WEBSOCKET_MEDIA_INPUT_ACTION_STOP" });
     return true;
@@ -161,14 +162,14 @@ export class EkranYontemleri {
     if (!kaynak) throw dilHatasi("sunucu.obsEkran.buKameraObsTe");
     if (/wasapi|coreaudio|pulse|alsa|jack/.test(kaynak.inputKind || "")) throw dilHatasi("sunucu.obsEkran.birSesKaynagiKamera", { inputName: kaynak.inputName });
     let tabanUuid = this.sahneKimlik.get(d.program);
-    if (TAM_EKRAN.includes(d.program)) {
+    if (tamEkranMi(d.program)) {
       const simdi = await this.tamEkranOku(d.program);
       if (!simdi) throw dilHatasi("sunucu.obsEkran.tamEkranSahnesiObs");
       if (simdi.kameraUuid === kaynakUuid) return await this.kararmaylaGec(simdi.tabanUuid); // normale dön
       tabanUuid = simdi.tabanUuid;
     }
     if (!tabanUuid) throw dilHatasi("sunucu.obsEkran.yayindakiSahneBulunamadi");
-    const hedefAd = d.program === TAM_EKRAN[0] ? TAM_EKRAN[1] : TAM_EKRAN[0];
+    const hedefAd = obsAd(obsAdTuru(d.program) === "tamA" ? "tamB" : "tamA");
     const hedefUuid = await this.tamEkranKur(hedefAd, tabanUuid, kaynakUuid);
     await this.kararmaylaGec(hedefUuid);
   }

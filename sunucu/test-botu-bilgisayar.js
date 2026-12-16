@@ -20,7 +20,7 @@ import { sistemAl, sistemDurumu, hepsiniBirak, kuruluProgramlariArkadaOku, KURU 
 import { sayacDene } from "./sayaclar.js";
 import { listeDene } from "./listeler.js";
 
-export const TUSLAR = ["KeyJ", "KeyU", "KeyY"], OTO_TUS = "KeyO", HARF = "ğ"; // HARF: klavyeden bağımsız yazı yolu (Türkçe harf)
+export const TUSLAR = ["KeyJ", "KeyU", "KeyY"], OTO_TUS = "KeyO", HARF = "ğ"; // HARF: klavyeden bağımsız yazı yolu (Türkçe harf) // dil-tr
 const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
 async function bekle(f, ms) { for (const son = Date.now() + ms; ;) { if (await f()) return true; if (Date.now() >= son) return false; await uyu(60); } }
 

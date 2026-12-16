@@ -26,7 +26,7 @@ export function onizlemeTanit(id, o) {
 export function onizlemeKokenleri() { return [...new Set([...TANIMLAR.values()].map((t) => t.koken))].sort(); }
 
 export function onizlemeDinle(fn) {
-  if (typeof fn !== "function") throw new TypeError("onizlemeDinle: işlev gerekli");
+  if (typeof fn !== "function") throw new TypeError("onizlemeDinle: işlev gerekli"); // dil-tr
   dinleyiciler.add(fn);
   return () => dinleyiciler.delete(fn);
 }

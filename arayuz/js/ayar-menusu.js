@@ -433,7 +433,7 @@ function molaHedefi(g) {
 // Düğme düzenleme ve uzun basma menüsünde aynı alanlar (g doğrudan değişir)
 function molaAlanlari(g) {
   var h = molaHedefi(g), sk = (OBS && OBS.sahneKimlik) || {}, sesK = (OBS && OBS.sesKimlik) || {};
-  var secenekler = ((OBS && OBS.sahneler) || []).filter(function (x) { return !/^yongastream · Tam ekran /.test(x); }).map(function (x) { return [sk[x], x]; });
+  var secenekler = ((OBS && OBS.sahneler) || []).filter(function (x) { return !tamEkranSahnesiMi(x); }).map(function (x) { return [sk[x], x]; });
   if (!h.sahneUuid) secenekler.unshift(["", T("a.ayarMenusu.sec")]);
   var sahne = Parca.alan({ etiket: T("a.ayarMenusu.molaSahnesi"), secenekler: secenekler, deger: h.sahneUuid, degisince: function (v) { g.sahneUuid = v; } });
   var kutular = el("div");

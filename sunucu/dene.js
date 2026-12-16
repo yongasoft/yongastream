@@ -187,7 +187,7 @@ export function deneKur({ obs, P, sertifika }) {
     const g = S(ws, "grupProgram"), l = [];
     let tm = ""; // Türkmorfizm sürümü tasarım kitabında yazar; kitap kurulu programda yoktur (package.json build.files), satırın sonucunu değiştirmez
     try { tm = (/SURUM\s*=\s*"([\d.]+)"/.exec(fs.readFileSync(path.join(KOK, "arayuz", "turkmorfizm", "bitig.js"), "utf8")) || [])[1] || ""; } catch { /* kitap yok */ }
-    l.push({ grup: g, ad: S(ws, "surum"), durum: PROGRAM_SURUM ? "iyi" : "hata", deger: (PROGRAM_SURUM || "?") + (tm ? ` · Türkmorfizm ${tm}` : "") });
+    l.push({ grup: g, ad: S(ws, "surum"), durum: PROGRAM_SURUM ? "iyi" : "hata", deger: (PROGRAM_SURUM || "?") + (tm ? ` · Türkmorfizm ${tm}` : "") }); // dil-tr
     // Dil dosyaları: her dilde Türkçedeki bütün anahtarlar var mı (sayı; yazının kendisi rapora girmez)
     try {
       const oku = (ad) => Object.keys(JSON.parse(fs.readFileSync(path.join(DIL_KLASORU, ad), "utf8").replace(/^\uFEFF/, ""))).filter((k) => k !== "_dil");

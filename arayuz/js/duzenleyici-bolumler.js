@@ -95,7 +95,7 @@ var menuGruplari = Parca.menuGruplari({ gruplar: MENU_BASLIKLARI.map(function (m
     return m.alt().map(function (a) { return { kimlik: menuKimlik(a), ad: a.ad, kisa: a.kisa, simge: a.simge, tikla: function () { menuAltAc(a); } }; });
   } };
 }) });
-document.querySelector("nav.menu button.tel-menu").before(menuGruplari);
+document.querySelector("nav.menu button.tel-menu").before(menuGruplari); // dil-tr (seçici)
 Parca.kaydirSolma(menuGruplari);
 // Açık sayfanın yeri menüye (ortak.js menuSecimiGuncelle çağırır)
 function menuGruplariGuncelle() { var k = menuKonum(); menuGruplari.guncelle(k && { grup: k.baslik.id, alt: menuKimlik(k.alt) }); }

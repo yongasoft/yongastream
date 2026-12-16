@@ -125,8 +125,8 @@ export function voicemeeterKur({ P } = {}) {
     try {
       const s = vmBaslatOku(dll);
       girdi = s >= 0;
-      yazi = girdi ? (s === 1 ? "şu an kapalı; açılınca bağlanılacak" : "bağlandı") : "bağlanılamadı (kod " + s + ")";
-    } catch (h) { girdi = false; yazi = "kütüphane açılamadı: " + ((h && h.message) || h); }
+      yazi = girdi ? (s === 1 ? "şu an kapalı; açılınca bağlanılacak" : "bağlandı") : "bağlanılamadı (kod " + s + ")"; // dil-tr
+    } catch (h) { girdi = false; yazi = "kütüphane açılamadı: " + ((h && h.message) || h); } // dil-tr
     if (yazi === sonGirisYazi) return;
     sonGirisYazi = yazi;
     if (girdi) kayit.bilgi("Voicemeeter bulundu", yazi + " · " + dll);

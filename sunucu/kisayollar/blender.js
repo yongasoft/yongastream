@@ -238,7 +238,7 @@ export default {
   exe: ["blender.exe"],
   duzen: "abd", // dosyadaki tuşlar fiziksel (ABD) yerdir
   hazirlanan: "Blender 4.5",
-  kaynak: "Blender'ın kurulumla gelen varsayılan tuş dosyası (blender_default.py); okunamazsa Blender 4.5 kılavuzundaki standart tuşlar (ABD klavyesi)",
+  kaynak: "Blender'ın kurulumla gelen varsayılan tuş dosyası (blender_default.py); okunamazsa Blender 4.5 kılavuzundaki standart tuşlar (ABD klavyesi)", // dil-tr
   kategoriler: ["Dönüştürme", "Nesne", "Düzenleme modu", "Görünüm", "Animasyon", "Boyama ve heykel", "Dosya ve genel"],
   isler,
   ciftler: { fircaBoyu: "Fırça boyu", kare: "Kare ileri / geri", anahtarKare: "Anahtar kare ileri / geri", yakinlastirma: "Yakınlaştırma", gecmis: "Geri al / yinele" },

@@ -6,7 +6,8 @@ import { OBSWebSocket, EventSubscription } from "obs-websocket-js";
 import { kayit } from "./kayit.js";
 import { kaynakKoy } from "./yayin-durumu.js";
 
-import { bosDurum, IZLEME, FILTRE_TURLERI, SES_TURLERI, IZINLI_METIN, serbestMetinGecerli, ayarSuz, dbYuvarla, komutHatasi, turkceHata, TAM_EKRAN, KARARMA_MS, KES_KAYNAK } from "./obs-ortak.js";
+import { bosDurum, IZLEME, FILTRE_TURLERI, SES_TURLERI, IZINLI_METIN, serbestMetinGecerli, ayarSuz, dbYuvarla, komutHatasi, turkceHata, KARARMA_MS } from "./obs-ortak.js";
+import { obsAdlariGor } from "./obs-adlari.js";
 import { EkranYontemleri } from "./obs-ekran.js";
 import { KomutYontemleri } from "./obs-komut.js";
 import { SahneYontemleri } from "./obs-sahne.js";
@@ -440,6 +441,7 @@ export class ObsBaglanti extends EventEmitter {
     const sahneler = r.scenes.slice().sort((a, b) => b.sceneIndex - a.sceneIndex);
     this.sahneKimlik = new Map(sahneler.map((s) => [s.sceneName, s.sceneUuid]));
     this.durum.sahneler = sahneler.map((s) => s.sceneName);
+    obsAdlariGor(this.durum.sahneler, true);
     this.durum.sahneKimlik = Object.fromEntries(this.sahneKimlik);
     this.durum.program = r.currentProgramSceneName;
     this.durum.onizleme = r.currentPreviewSceneName || null;
@@ -447,6 +449,7 @@ export class ObsBaglanti extends EventEmitter {
 
   async sesleriOku() {
     const { inputs } = await this.obs.call("GetInputList");
+    obsAdlariGor(inputs.map((g) => g.inputName), false);
     const sesler = Object.create(null), sesAyar = Object.create(null);
     const kimlik = new Map();
     // Kendi ekran kaynaklarımız ("yongastream · …") ses listesine girmez. Daha önce ses yönlendirmesi açık

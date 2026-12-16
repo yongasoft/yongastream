@@ -102,7 +102,7 @@ export function dosyaYoluGecerli(v) {
   return typeof v === "string" && v.length > 3 && v.length <= 1000 && !/[\u0000-\u001f\u007f]/.test(v) && (/^[a-zA-Z]:[\\/]/.test(v) || /^\/[^/]/.test(v));
 }
 // Seçenek listesi okumak için açılan geçici kaynağın ad öneki (liste okununca silinir; yarıda kalanı sonraki okumada silinir)
-export const GECICI_KAYNAK = "yongastream · geçici ";
+export const GECICI_KAYNAK = "yongastream · tmp "; // her dilde aynı: seçenek listesi okunurken bir an durur, silinir
 // Döner: null (izinli) ya da ret sebebi (dil anahtarlı hata: cihaz kendi dilinde görür). ayar: değiştirilmek istenen alanlar
 export function uzakAlanDenetle(tur, ayar) {
   const taban = String(tur).replace(/_v\d+$/, "");
@@ -158,10 +158,7 @@ const HATA_ANAHTAR = {
 };
 export function obsHataAnahtari(mesaj) { return HATA_ANAHTAR[mesaj] || ""; }
 // Tam ekran kamera: yardımcı sahneler (sırayla kullanılır) ve kararma süresi
-export const TAM_EKRAN = ["yongastream · Tam ekran A", "yongastream · Tam ekran B"];
 export const KARARMA_MS = 500;
-export const KES_KAYNAK = "yongastream · Kesme işareti";
 // Ses efekti: programın yönettiği tek medya kaynağı (adı sabit; "yongastream · " ile başlamaz ki OBS mikserinde ve Mikser'de görünsün)
-export const SES_EFEKTI = "yongastream ses efekti";
 // Ses efekti kaynağının sabit ayarları (dosya her çalışta ayrıca yazılır): obs-ekran.js sesEfektiCal ve obs-esitle.js aynısını kullanır
 export const SES_EFEKTI_AYAR = { is_local_file: true, looping: false, restart_on_activate: false, close_when_inactive: false, clear_on_media_end: true };

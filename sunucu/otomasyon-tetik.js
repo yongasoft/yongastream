@@ -24,8 +24,8 @@ import { calisanSurecleriOku, ondekiOku } from "./sistem.js";
 import { dilHatasi } from "./dil.js";
 import { exeAdiGecerli } from "./program-yolu.js";
 import { OLAY_TURLERI, SINIR, temizle } from "./baglanti-olay.js";
-const TETIK = { programAcilinca: "program açılınca", programKapaninca: "program kapanınca", programOne: "program öne gelince",
-  yayinBasla: "yayın başlayınca", yayinBit: "yayın bitince", kayitBasla: "kayıt başlayınca", kayitBit: "kayıt bitince", saat: "saat", platform: "platform olayı" };
+const TETIK = { programAcilinca: "program açılınca", programKapaninca: "program kapanınca", programOne: "program öne gelince", // dil-tr
+  yayinBasla: "yayın başlayınca", yayinBit: "yayın bitince", kayitBasla: "kayıt başlayınca", kayitBit: "kayıt bitince", saat: "saat", platform: "platform olayı" }; // dil-tr
 export const PLATFORM_OLAYLARI = Object.freeze(OLAY_TURLERI.filter((t) => t !== "sohbet" && t !== "komut"));
 const odulAdi = (s) => temizle(String(s == null ? "" : s)).slice(0, SINIR.baslik).toLocaleLowerCase("tr");
 const PROGRAM_TETIK = new Set(["programAcilinca", "programKapaninca", "programOne"]);
@@ -71,7 +71,7 @@ export function tetikKur({ obs, tanimlar, baslat, calisiyor, kendiExe }) {
       return;
     }
     son.set(t.id, simdi); dakika.n++; // başlatılamasa da bekleme işler (hata kaydı dolmasın)
-    try { baslat(t.id, "otomatik: " + neden); }
+    try { baslat(t.id, "otomatik: " + neden); } // dil-tr
     catch (h) { kayit.uyari("[otomasyon] Otomatik başlatılamadı", `${neden}: ${h.message}`); }
   }
   const programNeden = (t) => `${TETIK[t.tetik.tur]}, ${t.tetik.exe}`;
