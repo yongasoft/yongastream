@@ -223,7 +223,7 @@ What the phone shows depends on the permissions you gave that device on the PC. 
 - Optional, for the streaming features: OBS Studio 30 or newer (the WebSocket feature is built in)
 - Internet only for Twitch, Multistream and links
 
-The panel opens in the browser of other devices on the same network. For full screen and an encrypted connection:
+The panel opens in the browser of other devices on the same network. For the buttons to work, a certificate is installed once on the device:
 
 | Device | Certificate | Add to home screen | Tested |
 |---|---|---|---|
@@ -240,7 +240,7 @@ The panel opens in the browser of other devices on the same network. For full sc
 
 ## First use
 
-1. **Connect the phone:** scan the QR code under Panels → Devices with the phone camera. For full screen and an encrypted connection the phone suggests installing a certificate once (optional; the steps are on screen).
+1. **Connect the phone:** scan the QR code under Panels → Devices with the phone camera. Then **install a security certificate on the phone once** (the steps are on screen). After that you can use the panel in the browser or from the home screen. **Without it the panel only shows the status and the buttons do not work;** the reason is below, under *What protects you*. If you first chose to continue without encryption: install the certificate, remove the phone's access under Panels → Devices and pair it again.
 2. **If you use OBS, connect it (optional):** close OBS and press *Connect OBS* on first start or in Settings → General. The program writes to OBS's WebSocket settings file: it turns WebSocket on and, if there is no password, sets a random one (an existing password is left alone); then it opens OBS and connects. To do it yourself: OBS → Tools → WebSocket Server Settings → *Enable WebSocket server*. You do not have to copy the password: yongastream reads it from OBS's own settings.
 3. **Create the OBS buttons:** under Library → Ready-made buttons, *Pull from OBS* turns everything in OBS into ready buttons.
 
@@ -279,7 +279,8 @@ I do not accept code changes from outside. The reason is security: I do not want
 ### What protects you
 
 - **Only devices you approve can connect.** You pair a phone once, sitting at the computer; the pairing code works only once.
-- **When you open the app from the home screen shortcut, the connection is encrypted.** A device connected without encryption can only look, it cannot do anything. The encrypted connection uses the newest encryption version (TLS 1.3); older ones are refused. The key exchange uses a method that is also designed to resist future quantum computers.
+- **When you open the app from the home screen shortcut, the connection is encrypted.** The same is true in the browser of a phone that has the certificate. A device connected without encryption can only look, it cannot do anything. The encrypted connection uses the newest encryption version (TLS 1.3); older ones are refused. The key exchange uses a method that is also designed to resist future quantum computers.
+- **Why do we ask for a certificate?** Without it, the phone and the computer talk over your home network unencrypted. Someone on the same Wi-Fi could read that traffic, copy your phone's identity and press the buttons in your place: end your stream or run a macro on your computer. That is why a phone without the certificate is only allowed to look. Even then, someone on the same network could read what the panel shows. The certificate is valid only between your phone and this computer, on home network addresses; it does not affect any other connection on your phone, and you can remove it whenever you want.
 - **Buttons and macros only do the actions that were defined.** Macros have no free-form command line; program and file paths are defined only at the computer. **Note:** using the phone as a keyboard or touchpad is like sitting at the computer; a phone with the keyboard on can also run programs and commands. The keyboard is always on for Owner devices, works on a Normal device only if you allow it at the computer, and never works on a Locked device. The touchpad (mouse) is also on for Normal devices; make a device you do not trust Locked: there the touchpad works only if you put it on the device's locked page. Give the Owner role and the keyboard permission only to your own devices.
 - **Every device has a permission level.** You can let a device only press buttons, or lock it to a single page.
 - **Your passwords are stored encrypted.** Your stream keys, platform sign-ins and an OBS password you type in yourself are kept on your computer with AES-256, behind Windows' own protection; copied to another computer, the files cannot be opened. If the program reads the OBS password from OBS, it keeps no copy; the password stays in OBS's own settings file. None of these are ever sent to the phone.

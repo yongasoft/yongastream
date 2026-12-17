@@ -223,7 +223,7 @@ Was das Handy zeigt, hängt von den Berechtigungen ab, die du diesem Gerät am P
 - Optional, für die Streaming-Funktionen: OBS Studio 30 oder neuer (die WebSocket-Funktion ist eingebaut)
 - Internet nur für Twitch, Multistream und Links
 
-Das Panel öffnet sich im Browser anderer Geräte im selben Netzwerk. Für Vollbild und eine verschlüsselte Verbindung:
+Das Panel öffnet sich im Browser anderer Geräte im selben Netzwerk. Damit die Tasten funktionieren, wird auf dem Gerät einmal ein Zertifikat installiert:
 
 | Gerät | Zertifikat | Zum Startbildschirm hinzufügen | Getestet |
 |---|---|---|---|
@@ -240,7 +240,7 @@ Das Panel öffnet sich im Browser anderer Geräte im selben Netzwerk. Für Vollb
 
 ## Erste Schritte
 
-1. **Das Handy verbinden:** Scanne den QR-Code unter Panels → Geräte mit der Handykamera. Für Vollbild und eine verschlüsselte Verbindung schlägt das Handy vor, einmal ein Zertifikat zu installieren (optional; die Schritte stehen auf dem Bildschirm).
+1. **Das Handy verbinden:** Scanne den QR-Code unter Panels → Geräte mit der Handykamera. Installiere dann **einmal ein Sicherheitszertifikat auf dem Handy** (die Schritte stehen auf dem Bildschirm). Danach kannst du das Panel im Browser oder über den Startbildschirm nutzen. **Ohne Zertifikat zeigt das Panel nur den Status an, die Tasten funktionieren nicht;** der Grund steht unten im Abschnitt über deinen Schutz. Falls du zuerst ohne Verschlüsselung fortgefahren bist: Installiere das Zertifikat, entziehe dem Handy unter Panels → Geräte den Zugriff und kopple es neu.
 2. **Wenn du OBS benutzt, verbinde es (optional):** Schließ OBS und drück beim ersten Start oder unter Einstellungen → Allgemein auf *OBS verbinden*. Das Programm schreibt in die WebSocket-Einstellungsdatei von OBS: Es schaltet WebSocket ein und setzt, falls es kein Passwort gibt, ein zufälliges (ein vorhandenes Passwort bleibt unberührt); danach öffnet es OBS und verbindet sich. Wenn du es selbst machen willst: OBS → Werkzeuge → WebSocket-Servereinstellungen → *WebSocket-Server aktivieren*. Du musst das Passwort nicht kopieren: yongastream liest es aus den eigenen Einstellungen von OBS.
 3. **Die OBS-Buttons erstellen:** Unter Bibliothek → Fertige Buttons verwandelt *Aus OBS holen* alles in OBS in fertige Buttons.
 
@@ -279,7 +279,8 @@ Ich nehme keine Codeänderungen von außen an. Der Grund ist die Sicherheit: Ich
 ### Was dich schützt
 
 - **Nur Geräte, die du bestätigst, können sich verbinden.** Du koppelst ein Handy einmal, während du am Computer sitzt; der Kopplungscode funktioniert nur einmal.
-- **Wenn du die App über die Verknüpfung auf dem Startbildschirm öffnest, ist die Verbindung verschlüsselt.** Ein unverschlüsselt verbundenes Gerät kann nur zusehen, es kann nichts tun. Die verschlüsselte Verbindung nutzt die neueste Verschlüsselungsversion (TLS 1.3); ältere werden abgelehnt. Der Schlüsselaustausch nutzt ein Verfahren, das auch darauf ausgelegt ist, künftigen Quantencomputern standzuhalten.
+- **Wenn du die App über die Verknüpfung auf dem Startbildschirm öffnest, ist die Verbindung verschlüsselt.** Das gilt auch im Browser eines Handys, auf dem das Zertifikat installiert ist. Ein unverschlüsselt verbundenes Gerät kann nur zusehen, es kann nichts tun. Die verschlüsselte Verbindung nutzt die neueste Verschlüsselungsversion (TLS 1.3); ältere werden abgelehnt. Der Schlüsselaustausch nutzt ein Verfahren, das auch darauf ausgelegt ist, künftigen Quantencomputern standzuhalten.
+- **Warum verlangen wir ein Zertifikat?** Ohne Zertifikat sprechen Handy und Computer im Heimnetz unverschlüsselt miteinander. Jemand im selben WLAN könnte mitlesen, die Identität deines Handys kopieren und an deiner Stelle die Tasten drücken: deinen Stream beenden oder ein Makro auf deinem Computer ausführen. Deshalb darf ein Handy ohne Zertifikat nur zusehen. Selbst dann könnte jemand im selben Netzwerk mitlesen, was das Panel anzeigt. Das Zertifikat gilt nur zwischen deinem Handy und diesem Computer, für Adressen im Heimnetz; es beeinflusst keine andere Verbindung deines Handys, und du kannst es jederzeit entfernen.
 - **Buttons und Makros führen nur die Aktionen aus, die festgelegt wurden.** Makros haben keine freie Kommandozeile; Programm- und Dateipfade werden nur am Computer festgelegt. **Hinweis:** Das Handy als Tastatur oder Touchpad zu benutzen ist, als säßest du am Computer; ein Handy mit eingeschalteter Tastatur kann auch Programme und Befehle ausführen. Die Tastatur ist bei Besitzer-Geräten immer an, funktioniert bei einem Normal-Gerät nur, wenn du es am Computer erlaubst, und funktioniert bei einem Gesperrt-Gerät nie. Das Touchpad (die Maus) ist bei Normal-Geräten ebenfalls an; stell ein Gerät, dem du nicht traust, auf Gesperrt: Dort funktioniert das Touchpad nur, wenn du es auf die gesperrte Seite des Geräts legst. Gib die Rolle Besitzer und die Tastaturberechtigung nur deinen eigenen Geräten.
 - **Jedes Gerät hat eine Berechtigungsstufe.** Du kannst ein Gerät nur Buttons drücken lassen oder es auf eine einzige Seite sperren.
 - **Deine Passwörter werden verschlüsselt gespeichert.** Deine Stream-Schlüssel, Plattform-Anmeldungen und ein OBS-Passwort, das du selbst eingibst, werden mit AES-256 auf deinem Computer aufbewahrt, hinter dem eigenen Schutz von Windows; auf einen anderen Computer kopiert, lassen sich die Dateien nicht öffnen. Liest das Programm das OBS-Passwort aus OBS, behält es keine Kopie; das Passwort bleibt in der eigenen Einstellungsdatei von OBS. Nichts davon wird je ans Handy gesendet.

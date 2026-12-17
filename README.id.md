@@ -223,7 +223,7 @@ Apa yang ditampilkan ponsel bergantung pada izin yang Anda berikan kepada perang
 - Opsional, untuk fitur siaran: OBS Studio 30 atau lebih baru (fitur WebSocket sudah bawaan)
 - Internet hanya untuk Twitch, Multistream, dan tautan
 
-Panel terbuka di browser perangkat lain pada jaringan yang sama. Untuk layar penuh dan koneksi terenkripsi:
+Panel terbuka di browser perangkat lain pada jaringan yang sama. Agar tombol berfungsi, sertifikat dipasang sekali di perangkat:
 
 | Perangkat | Sertifikat | Tambahkan ke layar utama | Diuji |
 |---|---|---|---|
@@ -240,7 +240,7 @@ Panel terbuka di browser perangkat lain pada jaringan yang sama. Untuk layar pen
 
 ## Penggunaan pertama
 
-1. **Hubungkan ponsel:** pindai kode QR di Panel → Perangkat dengan kamera ponsel. Untuk layar penuh dan koneksi terenkripsi, ponsel menyarankan memasang sertifikat sekali (opsional; langkahnya ada di layar).
+1. **Hubungkan ponsel:** pindai kode QR di Panel → Perangkat dengan kamera ponsel. Lalu **pasang sertifikat keamanan di ponsel satu kali** (langkahnya ada di layar). Setelah itu panel bisa dipakai di browser atau dari layar utama. **Tanpa sertifikat, panel hanya menampilkan status dan tombol tidak berfungsi;** alasannya ada di bawah, di bagian tentang apa yang melindungi Anda. Jika sebelumnya Anda memilih lanjut tanpa enkripsi: pasang sertifikatnya, cabut akses ponsel di Panel → Perangkat, lalu pasangkan lagi.
 2. **Kalau Anda memakai OBS, hubungkan (opsional):** tutup OBS lalu tekan *Hubungkan OBS* saat pertama kali memulai atau di Pengaturan → Umum. Program menulis ke file pengaturan WebSocket OBS: program mengaktifkan WebSocket dan, kalau belum ada kata sandi, membuat kata sandi acak (kata sandi yang sudah ada dibiarkan); lalu program membuka OBS dan terhubung. Untuk melakukannya sendiri: OBS → Tools → WebSocket Server Settings → *Enable WebSocket server*. Anda tidak perlu menyalin kata sandinya: yongastream membacanya dari pengaturan OBS sendiri.
 3. **Buat tombol OBS:** di Pustaka → Tombol siap pakai, *Ambil dari OBS* mengubah semua yang ada di OBS menjadi tombol siap pakai.
 
@@ -279,7 +279,8 @@ Saya tidak menerima perubahan kode dari luar. Alasannya keamanan: saya tidak ing
 ### Apa yang melindungi Anda
 
 - **Hanya perangkat yang Anda setujui yang bisa terhubung.** Anda memasangkan ponsel sekali, sambil duduk di depan komputer; kode pemasangan hanya berlaku sekali.
-- **Saat Anda membuka aplikasi dari pintasan di layar utama, koneksinya terenkripsi.** Perangkat yang terhubung tanpa enkripsi hanya bisa melihat, tidak bisa melakukan apa pun. Koneksi terenkripsi memakai versi enkripsi terbaru (TLS 1.3); versi yang lebih lama ditolak. Pertukaran kunci memakai metode yang juga dirancang untuk tahan terhadap komputer kuantum di masa depan.
+- **Saat Anda membuka aplikasi dari pintasan di layar utama, koneksinya terenkripsi.** Hal yang sama berlaku di browser ponsel yang sudah memiliki sertifikat. Perangkat yang terhubung tanpa enkripsi hanya bisa melihat, tidak bisa melakukan apa pun. Koneksi terenkripsi memakai versi enkripsi terbaru (TLS 1.3); versi yang lebih lama ditolak. Pertukaran kunci memakai metode yang juga dirancang untuk tahan terhadap komputer kuantum di masa depan.
+- **Mengapa kami meminta sertifikat?** Tanpa sertifikat, ponsel dan komputer berkomunikasi tanpa enkripsi di jaringan rumah Anda. Orang di Wi-Fi yang sama bisa membaca komunikasi itu, menyalin identitas ponsel Anda, dan menekan tombol menggantikan Anda: mengakhiri siaran atau menjalankan makro di komputer Anda. Karena itu ponsel tanpa sertifikat hanya boleh melihat. Itu pun, orang di jaringan yang sama masih bisa membaca apa yang ditampilkan panel. Sertifikat hanya berlaku antara ponsel Anda dan komputer ini, pada alamat jaringan rumah; sertifikat tidak memengaruhi koneksi lain di ponsel, dan bisa Anda hapus kapan saja.
 - **Tombol dan makro hanya melakukan aksi yang sudah didefinisikan.** Makro tidak punya baris perintah bebas; jalur program dan file hanya ditentukan di komputer. **Catatan:** memakai ponsel sebagai keyboard atau touchpad sama seperti duduk di depan komputer; ponsel dengan keyboard yang aktif juga bisa menjalankan program dan perintah. Keyboard selalu aktif untuk perangkat Pemilik, berfungsi di perangkat Normal hanya kalau Anda mengizinkannya di komputer, dan tidak pernah berfungsi di perangkat Terkunci. Touchpad (mouse) juga aktif untuk perangkat Normal; jadikan perangkat yang tidak Anda percaya sebagai Terkunci: di sana touchpad hanya berfungsi kalau Anda menaruhnya di halaman terkunci perangkat itu. Berikan peran Pemilik dan izin keyboard hanya kepada perangkat Anda sendiri.
 - **Setiap perangkat punya tingkat izin.** Anda bisa mengizinkan sebuah perangkat hanya menekan tombol, atau menguncinya ke satu halaman.
 - **Kata sandi Anda disimpan terenkripsi.** Kunci siaran, sign-in platform, dan kata sandi OBS yang Anda ketik sendiri disimpan di komputer Anda dengan AES-256, di balik perlindungan bawaan Windows; kalau disalin ke komputer lain, file-nya tidak bisa dibuka. Kalau program membaca kata sandi OBS dari OBS, program tidak menyimpan salinannya; kata sandi tetap di file pengaturan OBS sendiri. Tidak satu pun dari ini dikirim ke ponsel.

@@ -223,7 +223,7 @@ Lo que muestra el teléfono depende de los permisos que diste a ese dispositivo 
 - Opcional, para las funciones de directo: OBS Studio 30 o posterior (la función WebSocket viene incluida)
 - Internet solo para Twitch, Multidirecto y enlaces
 
-El panel se abre en el navegador de otros dispositivos de la misma red. Para pantalla completa y conexión cifrada:
+El panel se abre en el navegador de otros dispositivos de la misma red. Para que los botones funcionen, se instala una sola vez un certificado en el dispositivo:
 
 | Dispositivo | Certificado | Añadir a la pantalla de inicio | Probado |
 |---|---|---|---|
@@ -240,7 +240,7 @@ El panel se abre en el navegador de otros dispositivos de la misma red. Para pan
 
 ## Primer uso
 
-1. **Conecta el teléfono:** escanea con la cámara del teléfono el código QR de Paneles → Dispositivos. Para pantalla completa y conexión cifrada, el teléfono te sugiere instalar un certificado una sola vez (opcional; los pasos están en la pantalla).
+1. **Conecta el teléfono:** escanea con la cámara del teléfono el código QR de Paneles → Dispositivos. Después **instala una sola vez un certificado de seguridad en el teléfono** (los pasos están en la pantalla). A partir de ahí puedes usar el panel en el navegador o desde la pantalla de inicio. **Sin el certificado, el panel solo muestra el estado y los botones no funcionan;** el motivo está más abajo, en el apartado sobre lo que te protege. Si primero elegiste continuar sin cifrado: instala el certificado, retira el acceso del teléfono en Paneles → Dispositivos y vuelve a emparejarlo.
 2. **Si usas OBS, conéctalo (opcional):** cierra OBS y pulsa *Conectar OBS* en el primer arranque o en Ajustes → General. El programa escribe en el archivo de ajustes WebSocket de OBS: activa WebSocket y, si no hay contraseña, pone una aleatoria (una contraseña existente se deja como está); después abre OBS y se conecta. Para hacerlo tú mismo: OBS → Tools → WebSocket Server Settings → *Enable WebSocket server*. No tienes que copiar la contraseña: yongastream la lee de los propios ajustes de OBS.
 3. **Crea los botones de OBS:** en Biblioteca → Botones listos, *Traer de OBS* convierte todo lo que hay en OBS en botones listos.
 
@@ -279,7 +279,8 @@ No acepto cambios de código externos. El motivo es la seguridad: no quiero un s
 ### Qué te protege
 
 - **Solo pueden conectarse los dispositivos que apruebes.** Vinculas un teléfono una sola vez, sentado frente al ordenador; el código de vinculación funciona solo una vez.
-- **Cuando abres la aplicación desde el acceso directo de la pantalla de inicio, la conexión está cifrada.** Un dispositivo conectado sin cifrado solo puede mirar, no puede hacer nada. La conexión cifrada usa la versión de cifrado más reciente (TLS 1.3); las anteriores se rechazan. El intercambio de claves usa un método diseñado también para resistir a los futuros ordenadores cuánticos.
+- **Cuando abres la aplicación desde el acceso directo de la pantalla de inicio, la conexión está cifrada.** Lo mismo ocurre en el navegador de un teléfono que tiene el certificado. Un dispositivo conectado sin cifrado solo puede mirar, no puede hacer nada. La conexión cifrada usa la versión de cifrado más reciente (TLS 1.3); las anteriores se rechazan. El intercambio de claves usa un método diseñado también para resistir a los futuros ordenadores cuánticos.
+- **¿Por qué pedimos un certificado?** Sin él, el teléfono y el ordenador se comunican sin cifrar por tu red doméstica. Alguien en la misma Wi-Fi podría leer esa comunicación, copiar la identidad de tu teléfono y pulsar los botones en tu lugar: terminar tu directo o ejecutar una macro en tu ordenador. Por eso un teléfono sin certificado solo puede mirar. Incluso así, alguien en la misma red podría leer lo que muestra el panel. El certificado solo es válido entre tu teléfono y este ordenador, en direcciones de la red doméstica; no afecta a ninguna otra conexión del teléfono y puedes eliminarlo cuando quieras.
 - **Los botones y las macros solo hacen las acciones definidas.** Las macros no tienen una línea de comandos libre; las rutas de programas y archivos se definen solo en el ordenador. **Ojo:** usar el teléfono como teclado o panel táctil es como sentarse frente al ordenador; un teléfono con el teclado activado también puede ejecutar programas y comandos. El teclado está siempre activado en los dispositivos Propietario, en un dispositivo Normal solo funciona si lo permites en el ordenador, y en un dispositivo Bloqueado nunca funciona. El panel táctil (ratón) también está activado para los dispositivos Normal; pon en Bloqueado un dispositivo en el que no confíes: allí el panel táctil solo funciona si lo pones en la página bloqueada del dispositivo. Da el rol Propietario y el permiso de teclado solo a tus propios dispositivos.
 - **Cada dispositivo tiene un nivel de permiso.** Puedes dejar que un dispositivo solo pulse botones, o bloquearlo a una sola página.
 - **Tus contraseñas se guardan cifradas.** Tus claves de directo, los inicios de sesión de las plataformas y una contraseña de OBS que escribas tú mismo se guardan en tu ordenador con AES-256, bajo la protección del propio Windows; si se copian a otro ordenador, los archivos no se pueden abrir. Si el programa lee la contraseña de OBS desde OBS, no guarda ninguna copia; la contraseña se queda en el propio archivo de ajustes de OBS. Nada de esto se envía nunca al teléfono.

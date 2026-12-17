@@ -223,7 +223,7 @@ Telefonda neyin görüneceği, o cihaza bilgisayardan verdiğin yetkiye göre de
 - İsteğe bağlı, yayın özellikleri için: OBS Studio 30 veya üstü (WebSocket özelliği içinde gelir)
 - İnternet sadece Twitch, Çoklu yayın ve bağlantılar için
 
-Panel, aynı ağdaki başka cihazların tarayıcısında açılır. Tam ekran ve şifreli bağlantı için:
+Panel, aynı ağdaki başka cihazların tarayıcısında açılır. Düğmelerin çalışması için cihaza bir kez sertifika yüklenir:
 
 | Cihaz | Sertifika | Ana ekrana ekleme | Denendi mi |
 |---|---|---|---|
@@ -240,7 +240,7 @@ Panel, aynı ağdaki başka cihazların tarayıcısında açılır. Tam ekran ve
 
 ## İlk kullanım
 
-1. **Telefonu bağla:** Paneller → Cihazlar'daki QR kodu telefonun kamerasıyla okut. Tam ekran ve şifreli bağlantı için telefon bir kez sertifika yüklemeyi önerir (isteğe bağlı, adımlar ekranda).
+1. **Telefonu bağla:** Paneller → Cihazlar'daki QR kodu telefonun kamerasıyla okut. Sonra telefona **bir kez güvenlik sertifikası yükle** (adımlar ekranda). Yükledikten sonra paneli ister tarayıcıdan ister ana ekrandan kullanırsın. **Yüklemezsen panel sadece durumu gösterir, düğmeler çalışmaz;** nedeni aşağıda, *Seni ne koruyor* bölümünde. Önce "şifresiz devam et" dediysen: sertifikayı yükle, Paneller → Cihazlar'dan telefonun yetkisini kaldır ve yeniden eşleştir.
 2. **OBS kullanıyorsan bağla (isteğe bağlı):** OBS'i kapat, ilk açılışta ya da Ayarlar → Genel'de *OBS'i bağla* düğmesine bas. Program OBS'in WebSocket ayar dosyasına yazar: WebSocket'i açar, şifre yoksa rastgele bir şifre koyar (var olan şifrene dokunmaz); sonra OBS'i açar ve bağlanır. Kendin yapmak istersen: OBS → Araçlar → WebSocket Sunucu Ayarları → *WebSocket sunucusunu etkinleştir*. Şifreyi kopyalamana gerek yok: yongastream onu OBS'in kendi ayarından okur.
 3. **OBS düğmelerini oluştur:** Kütüphane → Hazır düğmeler'de *OBS'ten çek*: OBS'teki her şey hazır düğmelere çevrilir.
 
@@ -279,7 +279,8 @@ Dışarıdan kod değişikliği kabul etmiyorum. Nedeni güvenlik: koda kimin ne
 ### Seni ne koruyor
 
 - **Yalnızca onayladığın cihaz bağlanır.** Telefonu bir kez, bilgisayarın başındayken eşleştirirsin; eşleştirme kodu tek kullanımlıktır.
-- **Uygulamayı ana ekrandaki kısayoldan açınca bağlantı şifrelidir.** Şifresiz bağlanan cihaz sadece bakar, bir şey yaptıramaz. Şifreli bağlantıda en yeni şifreleme sürümü (TLS 1.3) kullanılır; eskisi kabul edilmez. Anahtar alışverişi, geleceğin kuantum bilgisayarlarına karşı da dayanıklı bir yöntemle yapılır.
+- **Uygulamayı ana ekrandaki kısayoldan açınca bağlantı şifrelidir.** Sertifika yüklü telefonda tarayıcıdan açınca da öyledir. Şifresiz bağlanan cihaz sadece bakar, bir şey yaptıramaz. Şifreli bağlantıda en yeni şifreleme sürümü (TLS 1.3) kullanılır; eskisi kabul edilmez. Anahtar alışverişi, geleceğin kuantum bilgisayarlarına karşı da dayanıklı bir yöntemle yapılır.
+- **Neden sertifika istiyoruz?** Sertifika olmadan telefonla bilgisayar ev ağında şifresiz konuşur. Aynı Wi-Fi'deki biri bu konuşmayı okuyup telefonunun kimliğini kopyalayabilir, sonra senin yerine düğmelere basabilirdi: yayınını kapatabilir, bilgisayarında makro çalıştırabilirdi. Bu yüzden sertifikasız telefona sadece bakma izni veriyoruz. O hâlde bile aynı ağdaki biri panelde görünenleri okuyabilir. Sertifika sadece telefonunla bu bilgisayar arasında, ev ağı adreslerinde geçerlidir; telefonundaki başka hiçbir bağlantıyı etkilemez ve istediğin zaman silebilirsin.
 - **Düğmeler ve makrolar yalnızca tanımlanmış işleri yapar.** Makrolarda serbest komut satırı yoktur; program ve dosya yolları yalnızca bilgisayarın başında tanımlanır. **Dikkat:** telefonu klavye ya da dokunmatik yüzey olarak kullanmak, bilgisayarın başına oturmak gibidir; klavyesi açık telefon program ve komut da çalıştırabilir. Klavye Sahip cihazda hep açıktır, Normal cihazda sen bilgisayardan açarsan çalışır, Kilitli cihazda hiç çalışmaz. Dokunmatik yüzey (fare) Normal cihazda da açıktır; güvenmediğin cihazı Kilitli yap: orada dokunmatik yüzey ancak kilitli sayfasına sen koyduysan çalışır. Sahip rolünü ve klavye iznini yalnızca kendi cihazına ver.
 - **Her cihazın bir yetkisi vardır.** Bir cihaza sadece düğmelere basma izni verebilir ya da onu tek bir sayfaya kilitleyebilirsin.
 - **Şifrelerin şifreli saklanır.** Yayın anahtarların, platform girişlerin ve kendin yazdığın OBS şifresi bilgisayarında AES-256 ile, Windows'un kendi korumasının arkasında durur; dosyalar başka bir bilgisayara kopyalansa açılmaz. Program OBS şifresini OBS'ten okuyorsa kopyasını saklamaz; şifre OBS'in kendi ayar dosyasında kalır. Bunların hiçbiri telefona gönderilmez.

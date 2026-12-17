@@ -223,7 +223,7 @@ O que o celular mostra depende das permissões que você deu a esse dispositivo 
 - Opcional, para os recursos de transmissão: OBS Studio 30 ou mais novo (o recurso WebSocket já vem incluído)
 - Internet só para a Twitch, a Multitransmissão e links
 
-O painel abre no navegador de outros dispositivos da mesma rede. Para tela cheia e conexão criptografada:
+O painel abre no navegador de outros dispositivos da mesma rede. Para os botões funcionarem, um certificado é instalado uma vez no dispositivo:
 
 | Dispositivo | Certificado | Adicionar à tela inicial | Testado |
 |---|---|---|---|
@@ -240,7 +240,7 @@ O painel abre no navegador de outros dispositivos da mesma rede. Para tela cheia
 
 ## Primeiro uso
 
-1. **Conecte o celular:** escaneie o QR code em Painéis → Dispositivos com a câmera do celular. Para tela cheia e conexão criptografada, o celular sugere instalar um certificado uma vez (opcional; os passos aparecem na tela).
+1. **Conecte o celular:** escaneie o QR code em Painéis → Dispositivos com a câmera do celular. Depois, **instale uma vez um certificado de segurança no celular** (os passos aparecem na tela). A partir daí, você pode usar o painel no navegador ou pela tela inicial. **Sem o certificado, o painel só mostra o estado e os botões não funcionam;** o motivo está mais abaixo, na parte sobre o que protege você. Se você escolheu primeiro continuar sem criptografia: instale o certificado, remova o acesso do celular em Painéis → Dispositivos e faça o pareamento de novo.
 2. **Se você usa o OBS, conecte-o (opcional):** feche o OBS e aperte *Conectar o OBS* na primeira abertura ou em Configurações → Geral. O programa grava no arquivo de configurações do WebSocket do OBS: ele ativa o WebSocket e, se não houver senha, define uma aleatória (uma senha já existente é mantida); depois abre o OBS e se conecta. Para fazer você mesmo: OBS → Tools → WebSocket Server Settings → *Enable WebSocket server*. Você não precisa copiar a senha: o yongastream a lê das configurações do próprio OBS.
 3. **Crie os botões do OBS:** em Biblioteca → Botões prontos, *Puxar do OBS* transforma tudo que está no OBS em botões prontos.
 
@@ -279,7 +279,8 @@ Eu não aceito alterações de código de fora. O motivo é a segurança: não q
 ### O que protege você
 
 - **Só dispositivos que você aprova podem se conectar.** Você pareia um celular uma vez, sentado diante do computador; o código de pareamento funciona uma única vez.
-- **Quando você abre o aplicativo pelo atalho da tela inicial, a conexão é criptografada.** Um dispositivo conectado sem criptografia só pode olhar, não pode fazer nada. A conexão criptografada usa a versão de criptografia mais nova (TLS 1.3); as mais antigas são recusadas. A troca de chaves usa um método também projetado para resistir a futuros computadores quânticos.
+- **Quando você abre o aplicativo pelo atalho da tela inicial, a conexão é criptografada.** O mesmo vale no navegador de um celular que tem o certificado. Um dispositivo conectado sem criptografia só pode olhar, não pode fazer nada. A conexão criptografada usa a versão de criptografia mais nova (TLS 1.3); as mais antigas são recusadas. A troca de chaves usa um método também projetado para resistir a futuros computadores quânticos.
+- **Por que pedimos um certificado?** Sem ele, o celular e o computador conversam sem criptografia na sua rede doméstica. Alguém no mesmo Wi-Fi poderia ler essa conversa, copiar a identidade do seu celular e apertar os botões no seu lugar: encerrar sua live ou executar uma macro no seu computador. Por isso, um celular sem certificado só pode olhar. Mesmo assim, alguém na mesma rede poderia ler o que o painel mostra. O certificado só vale entre o seu celular e este computador, em endereços da rede doméstica; ele não afeta nenhuma outra conexão do celular, e você pode removê-lo quando quiser.
 - **Botões e macros só fazem as ações que foram definidas.** As macros não têm linha de comando livre; caminhos de programas e arquivos são definidos somente no computador. **Atenção:** usar o celular como teclado ou touchpad é como estar sentado diante do computador; um celular com o teclado ativado também pode executar programas e comandos. O teclado está sempre ativado para dispositivos Dono, funciona em um dispositivo Normal só se você permitir no computador, e nunca funciona em um dispositivo Bloqueado. O touchpad (mouse) também está ativado para dispositivos Normal; deixe Bloqueado um dispositivo em que você não confia: nele o touchpad só funciona se você o colocar na página bloqueada do dispositivo. Dê a função Dono e a permissão de teclado somente aos seus próprios dispositivos.
 - **Todo dispositivo tem um nível de permissão.** Você pode deixar um dispositivo só apertar botões, ou prendê-lo a uma única página.
 - **Suas senhas são guardadas criptografadas.** Suas chaves de transmissão, logins de plataformas e uma senha do OBS que você digitar são mantidos no seu computador com AES-256, atrás da proteção do próprio Windows; copiados para outro computador, os arquivos não podem ser abertos. Se o programa lê a senha do OBS a partir do OBS, ele não guarda cópia; a senha fica no arquivo de configurações do próprio OBS. Nada disso é enviado ao celular.
