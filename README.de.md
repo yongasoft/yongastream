@@ -246,6 +246,15 @@ Das Panel öffnet sich im Browser anderer Geräte im selben Netzwerk. Damit die 
 
 4. **Wenn du Chat und Alerts willst, verbinde dein Konto (optional):** Stream → Plattformen → *Konto verbinden*. Du meldest dich auf der eigenen Seite der Plattform an; dein Passwort erreicht das Programm nie. **YouTube-Konten lassen sich in dieser Version nicht verbinden; das kommt bald** (in der Zeile steht *Demnächst*). Deinen Stream kannst du trotzdem mit Multistream an YouTube senden.
 
+### Einen anderen Computer als Panel nutzen
+
+Du kannst auch einen freien Laptop in ein Panel verwandeln; dort wird nichts installiert, ein Browser genügt. Im Moment sind es ein paar Schritte mehr als beim Handy; wir wollen das später einfacher machen. Auf einem echten zweiten Computer wurde es noch nicht getestet; wenn du es ausprobierst, schreib uns.
+
+1. Beide Computer müssen im selben Heimnetz sein. Finde die IP-Adresse **des Computers, auf dem yongastream installiert ist**: in den Windows-Netzwerkeinstellungen, in den Eigenschaften deiner Verbindung, die Zeile *IPv4-Adresse*.
+2. Gib im Browser des anderen Computers diese Adresse mit deiner eigenen IP-Adresse ein: `http://IP-ADRESSE:8787/kurulum.html`
+3. Installiere das Zertifikat einmal mit den Schritten auf der Seite, die sich öffnet (für Windows und Mac getrennt beschrieben). Ohne Zertifikat funktionieren die Tasten nicht.
+4. Wenn sich das Panel öffnet, gib den 8-stelligen Buchstabencode ein, der auf dem Computer mit yongastream unter Panels → Geräte steht, und erlaube dort die Verbindung.
+
 Weitere Hilfe ist ins Programm eingebaut: **Einstellungen → Anleitung**.
 
 <p align="center">

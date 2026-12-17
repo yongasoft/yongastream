@@ -246,6 +246,15 @@ El panel se abre en el navegador de otros dispositivos de la misma red. Para que
 
 4. **Si quieres chat y alertas, conecta tu cuenta (opcional):** Directo → Plataformas → *Conectar cuenta*. Inicias sesión en la propia página de la plataforma; tu contraseña nunca llega al programa. **Las cuentas de YouTube no se pueden conectar en esta versión; llegará próximamente** (la fila dice *Próximamente*). Aun así, puedes enviar tu directo a YouTube con Multidirecto.
 
+### Usar otro ordenador como panel
+
+También puedes convertir un portátil que no uses en un panel; allí no se instala nada, basta con un navegador. Por ahora hacen falta algunos pasos más que con un teléfono; queremos simplificarlo más adelante. Todavía no se ha probado en un segundo ordenador real; si lo pruebas, escríbenos.
+
+1. Los dos ordenadores deben estar en la misma red doméstica. Busca la dirección IP **del ordenador donde está instalado yongastream**: en la configuración de red de Windows, en las propiedades de tu conexión, la línea *Dirección IPv4*.
+2. En el navegador del otro ordenador, escribe esta dirección con tu propia dirección IP: `http://DIRECCIÓN-IP:8787/kurulum.html`
+3. Instala el certificado una sola vez siguiendo los pasos de la página que se abre (hay pasos distintos para Windows y Mac). Sin él, los botones no funcionan.
+4. Cuando se abra el panel, escribe el código de 8 letras que aparece en Paneles → Dispositivos en el ordenador donde está instalado yongastream y permite allí la conexión.
+
 Hay más ayuda integrada en el programa: **Ajustes → Guía**.
 
 <p align="center">

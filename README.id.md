@@ -246,6 +246,15 @@ Panel terbuka di browser perangkat lain pada jaringan yang sama. Agar tombol ber
 
 4. **Kalau Anda mau chat dan alert, hubungkan akun Anda (opsional):** Siaran → Platform → *Hubungkan akun*. Anda masuk di halaman milik platform itu sendiri; kata sandi Anda tidak pernah sampai ke program. **Akun YouTube belum bisa dihubungkan di versi ini; segera hadir** (barisnya bertuliskan *Segera hadir*). Anda tetap bisa mengirim siaran Anda ke YouTube dengan Multistream.
 
+### Memakai komputer lain sebagai panel
+
+Laptop yang tidak terpakai juga bisa dijadikan panel; tidak ada yang dipasang di sana, cukup browser. Untuk saat ini langkahnya sedikit lebih banyak daripada ponsel; kami berencana mempermudahnya nanti. Ini belum diuji di komputer kedua yang sebenarnya; kalau Anda mencobanya, tulis kepada kami.
+
+1. Kedua komputer harus berada di jaringan rumah yang sama. Cari alamat IP **komputer tempat yongastream dipasang**: di pengaturan jaringan Windows, pada properti koneksi Anda, baris *alamat IPv4*.
+2. Di browser komputer lain, ketik alamat ini dengan alamat IP Anda sendiri: `http://ALAMAT-IP:8787/kurulum.html`
+3. Pasang sertifikat satu kali dengan mengikuti langkah di halaman yang terbuka (langkah untuk Windows dan Mac ditulis terpisah). Tanpa sertifikat, tombol tidak berfungsi.
+4. Saat panel terbuka, ketik kode 8 huruf yang tertulis di Panel → Perangkat pada komputer tempat yongastream dipasang, lalu izinkan koneksinya di sana.
+
 Bantuan lain sudah ada di dalam program: **Pengaturan → Panduan**.
 
 <p align="center">

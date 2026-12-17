@@ -246,6 +246,15 @@ Panel, aynı ağdaki başka cihazların tarayıcısında açılır. Düğmelerin
 
 4. **Sohbet ve uyarı istiyorsan hesabını bağla (isteğe bağlı):** Yayın → Platformlar → *Hesabı bağla*. Girişi platformun kendi sayfasında yaparsın; şifren programa gelmez. **YouTube hesabı bu sürümde bağlanamaz, yakında gelecek** (satırında *Yakında* yazar); yayınını Çoklu yayın ile YouTube'a gönderebilirsin.
 
+### Başka bir bilgisayarı panel yapmak
+
+Boştaki bir dizüstü bilgisayarı da panele çevirebilirsin; oraya program kurulmaz, tarayıcı yeter. Yol şimdilik telefondan biraz daha uzun; ileride kolaylaştırmayı planlıyoruz. Gerçek ikinci bilgisayarda henüz denenmedi; denersen bize yaz.
+
+1. İki bilgisayar aynı ev ağında olsun. **yongastream'in kurulu olduğu bilgisayarın** IP adresini bul: Windows'un ağ ayarlarında, bağlantının özelliklerinde *IPv4 adresi* satırı.
+2. Öbür bilgisayarın tarayıcısına bu adresi yaz; IP-ADRESİ yerine bulduğun sayıları koy: `http://IP-ADRESİ:8787/kurulum.html`
+3. Açılan sayfadaki adımlarla sertifikayı bir kez yükle (Windows ve Mac için ayrı ayrı yazar). Yüklemezsen düğmeler çalışmaz.
+4. Panel açılınca yongastream'in kurulu olduğu bilgisayarda Paneller → Cihazlar'da yazan 8 harfli kodu yaz ve o bilgisayarda izin ver.
+
 Ayrıntı programın içinde: **Ayarlar → Rehber**.
 
 <p align="center">
