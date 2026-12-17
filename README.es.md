@@ -251,7 +251,7 @@ El panel se abre en el navegador de otros dispositivos de la misma red. Para que
 También puedes convertir un portátil que no uses en un panel; allí no se instala nada, basta con un navegador. Por ahora hacen falta algunos pasos más que con un teléfono; queremos simplificarlo más adelante. Todavía no se ha probado en un segundo ordenador real; si lo pruebas, escríbenos.
 
 1. Los dos ordenadores deben estar en la misma red doméstica. Busca la dirección IP **del ordenador donde está instalado yongastream**. Basta con una de estas formas:
-   - **Con el teléfono (la más fácil):** escanea con el teléfono el código QR de Paneles → Dispositivos. En la barra de direcciones de la página que se abre, los números entre `://` y `:` son la dirección IP.
+   - **Con el teléfono (la más fácil):** escanea con el teléfono el código QR de Paneles → Dispositivos. Mira la dirección en la parte superior de la página que se abre: los números con puntos que hay antes de los dos puntos (`:`) son la dirección IP. No hace falta hacer nada más en el teléfono.
    - **En la configuración de Windows:** Configuración → Red e Internet → Wi-Fi (o Ethernet si usas cable) → propiedades de tu conexión → *Dirección IPv4*.
    - **Con un comando:** escribe `cmd` en el menú Inicio, pulsa Intro y escribe `ipconfig` en la ventana que se abre. Mira la línea *Dirección IPv4*.
 
@@ -260,6 +260,7 @@ También puedes convertir un portátil que no uses en un panel; allí no se inst
 2. En el navegador del otro ordenador, escribe esta dirección con tu propia dirección IP: `http://DIRECCIÓN-IP:8787/kurulum.html`
 3. Instala el certificado una sola vez siguiendo los pasos de la página que se abre (hay pasos distintos para Windows y Mac). Sin él, los botones no funcionan.
 4. Cuando se abra el panel, escribe el código de 8 letras que aparece en Paneles → Dispositivos en el ordenador donde está instalado yongastream y permite allí la conexión.
+5. **Ya estás conectado.** El panel funciona igual que en el teléfono: haces clic en un botón y la tarea se realiza en el ordenador donde está instalado yongastream. En ese ordenador eliges qué botones aparecen, en Paneles → Paneles. Guarda la página en los marcadores del navegador; la próxima vez solo tienes que abrirla, sin repetir estos pasos.
 
 Hay más ayuda integrada en el programa: **Ajustes → Guía**.
 

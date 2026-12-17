@@ -251,7 +251,7 @@ Panel terbuka di browser perangkat lain pada jaringan yang sama. Agar tombol ber
 Laptop yang tidak terpakai juga bisa dijadikan panel; tidak ada yang dipasang di sana, cukup browser. Untuk saat ini langkahnya sedikit lebih banyak daripada ponsel; kami berencana mempermudahnya nanti. Ini belum diuji di komputer kedua yang sebenarnya; kalau Anda mencobanya, tulis kepada kami.
 
 1. Kedua komputer harus berada di jaringan rumah yang sama. Cari alamat IP **komputer tempat yongastream dipasang**. Salah satu cara ini sudah cukup:
-   - **Dengan ponsel (paling mudah):** pindai kode QR di Panel → Perangkat dengan ponsel. Di bilah alamat halaman yang terbuka, angka di antara `://` dan `:` adalah alamat IP.
+   - **Dengan ponsel (paling mudah):** pindai kode QR di Panel → Perangkat dengan ponsel. Lihat alamat di bagian atas halaman yang terbuka: angka bertitik sebelum titik dua (`:`) adalah alamat IP. Tidak ada lagi yang perlu dilakukan di ponsel.
    - **Di pengaturan Windows:** Settings → Network & internet → Wi-Fi (atau Ethernet jika memakai kabel) → properti koneksi Anda → *IPv4 address*.
    - **Dengan perintah:** ketik `cmd` di menu Start, tekan Enter, lalu ketik `ipconfig` di jendela yang terbuka. Lihat baris *IPv4 Address*.
 
@@ -260,6 +260,7 @@ Laptop yang tidak terpakai juga bisa dijadikan panel; tidak ada yang dipasang di
 2. Di browser komputer lain, ketik alamat ini dengan alamat IP Anda sendiri: `http://ALAMAT-IP:8787/kurulum.html`
 3. Pasang sertifikat satu kali dengan mengikuti langkah di halaman yang terbuka (langkah untuk Windows dan Mac ditulis terpisah). Tanpa sertifikat, tombol tidak berfungsi.
 4. Saat panel terbuka, ketik kode 8 huruf yang tertulis di Panel → Perangkat pada komputer tempat yongastream dipasang, lalu izinkan koneksinya di sana.
+5. **Anda sudah terhubung.** Panel bekerja seperti di ponsel: Anda mengeklik tombol dan tugasnya dikerjakan di komputer tempat yongastream dipasang. Di komputer itu Anda memilih tombol mana yang tampil, di Panel → Panel. Simpan halaman ini sebagai bookmark di browser; lain kali cukup buka bookmark itu, tanpa mengulang langkah-langkah ini.
 
 Bantuan lain sudah ada di dalam program: **Pengaturan → Panduan**.
 

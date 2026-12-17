@@ -251,7 +251,7 @@ Panel, aynı ağdaki başka cihazların tarayıcısında açılır. Düğmelerin
 Boştaki bir dizüstü bilgisayarı da panele çevirebilirsin; oraya program kurulmaz, tarayıcı yeter. Yol şimdilik telefondan biraz daha uzun; ileride kolaylaştırmayı planlıyoruz. Gerçek ikinci bilgisayarda henüz denenmedi; denersen bize yaz.
 
 1. İki bilgisayar aynı ev ağında olsun. **yongastream'in kurulu olduğu bilgisayarın** IP adresini bul. Şu yollardan biri yeter:
-   - **Telefonla (en kolayı):** Paneller → Cihazlar'daki QR kodu telefonla okut. Açılan sayfanın adres çubuğunda `://` ile `:` arasındaki sayılar IP adresidir.
+   - **Telefonla (en kolayı):** Paneller → Cihazlar'daki QR kodu telefonla okut. Açılan sayfanın en üstündeki adrese bak: iki noktadan (`:`) önceki noktalı sayılar IP adresidir. Telefonda başka bir şey yapmana gerek yok.
    - **Windows ayarlarından:** Ayarlar → Ağ ve internet → Wi-Fi (kabloluysa Ethernet) → bağlantının özellikleri → *IPv4 adresi*.
    - **Komutla:** Başlat'a `cmd` yaz, Enter'a bas, açılan pencereye `ipconfig` yaz. *IPv4 Adresi* satırına bak.
 
@@ -260,6 +260,7 @@ Boştaki bir dizüstü bilgisayarı da panele çevirebilirsin; oraya program kur
 2. Öbür bilgisayarın tarayıcısına bu adresi yaz; IP-ADRESİ yerine bulduğun sayıları koy: `http://IP-ADRESİ:8787/kurulum.html`
 3. Açılan sayfadaki adımlarla sertifikayı bir kez yükle (Windows ve Mac için ayrı ayrı yazar). Yüklemezsen düğmeler çalışmaz.
 4. Panel açılınca yongastream'in kurulu olduğu bilgisayarda Paneller → Cihazlar'da yazan 8 harfli kodu yaz ve o bilgisayarda izin ver.
+5. **Bağlandın.** Panel telefondaki gibi çalışır: düğmeye tıklarsın, iş yongastream'in kurulu olduğu bilgisayarda yapılır. Hangi düğmelerin görüneceğini o bilgisayarda Paneller → Paneller'den seçersin. Sayfayı tarayıcıda yer imlerine ekle; sonraki sefer sadece onu aç, bu adımları tekrarlamazsın.
 
 Ayrıntı programın içinde: **Ayarlar → Rehber**.
 

@@ -251,7 +251,7 @@ Le panneau s’ouvre dans le navigateur des autres appareils du même réseau. P
 Vous pouvez aussi transformer un ordinateur portable inutilisé en panneau ; rien n’y est installé, un navigateur suffit. Pour l’instant, il faut quelques étapes de plus qu’avec un téléphone ; nous prévoyons de simplifier cela plus tard. Cela n’a pas encore été testé sur un vrai deuxième ordinateur ; si vous essayez, écrivez-nous.
 
 1. Les deux ordinateurs doivent être sur le même réseau domestique. Trouvez l’adresse IP **de l’ordinateur où yongastream est installé**. Une seule de ces méthodes suffit :
-   - **Avec le téléphone (le plus simple) :** scannez avec le téléphone le QR code sous Panneaux → Appareils. Dans la barre d’adresse de la page qui s’ouvre, les chiffres entre `://` et `:` sont l’adresse IP.
+   - **Avec le téléphone (le plus simple) :** scannez avec le téléphone le QR code sous Panneaux → Appareils. Regardez l’adresse en haut de la page qui s’ouvre : les chiffres avec des points placés avant les deux-points (`:`) sont l’adresse IP. Vous n’avez rien d’autre à faire sur le téléphone.
    - **Dans les paramètres de Windows :** Paramètres → Réseau et Internet → Wi-Fi (ou Ethernet avec un câble) → propriétés de votre connexion → *Adresse IPv4*.
    - **Avec une commande :** tapez `cmd` dans le menu Démarrer, appuyez sur Entrée, puis tapez `ipconfig` dans la fenêtre qui s’ouvre. Regardez la ligne *Adresse IPv4*.
 
@@ -260,6 +260,7 @@ Vous pouvez aussi transformer un ordinateur portable inutilisé en panneau ; rie
 2. Dans le navigateur de l’autre ordinateur, saisissez cette adresse avec votre propre adresse IP : `http://ADRESSE-IP:8787/kurulum.html`
 3. Installez le certificat une fois en suivant les étapes de la page qui s’ouvre (elles sont distinctes pour Windows et Mac). Sans lui, les boutons ne fonctionnent pas.
 4. Quand le panneau s’ouvre, saisissez le code de 8 lettres affiché sous Panneaux → Appareils sur l’ordinateur où yongastream est installé, puis autorisez-y la connexion.
+5. **Vous êtes connecté.** Le panneau fonctionne comme sur un téléphone : vous cliquez sur un bouton et l’action se fait sur l’ordinateur où yongastream est installé. Sur cet ordinateur, vous choisissez les boutons affichés sous Panneaux → Panneaux. Ajoutez la page aux favoris du navigateur ; la prochaine fois, il suffit de l’ouvrir, sans refaire ces étapes.
 
 Plus d’aide est intégrée au programme : **Paramètres → Guide**.
 

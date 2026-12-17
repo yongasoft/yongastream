@@ -251,7 +251,7 @@ The panel opens in the browser of other devices on the same network. For the but
 You can also turn a spare laptop into a panel; nothing is installed there, a browser is enough. For now it takes a few more steps than a phone; we plan to make it easier later. It has not been tested on a real second computer yet; if you try it, write to us.
 
 1. Both computers must be on the same home network. Find the IP address of **the computer where yongastream is installed**. Any one of these ways is enough:
-   - **With your phone (easiest):** scan the QR code under Panels → Devices with the phone. In the address bar of the page that opens, the numbers between `://` and `:` are the IP address.
+   - **With your phone (easiest):** scan the QR code under Panels → Devices with the phone. Look at the address at the top of the page that opens: the numbers with dots before the colon (`:`) are the IP address. You do not need to do anything else on the phone.
    - **In the Windows settings:** Settings → Network & internet → Wi-Fi (or Ethernet if you use a cable) → the properties of your connection → *IPv4 address*.
    - **With a command:** type `cmd` in the Start menu, press Enter and type `ipconfig` in the window that opens. Look at the *IPv4 Address* line.
 
@@ -260,6 +260,7 @@ You can also turn a spare laptop into a panel; nothing is installed there, a bro
 2. In the browser of the other computer, type this address with your own IP address: `http://IP-ADDRESS:8787/kurulum.html`
 3. Install the certificate once by following the steps on the page that opens (there are separate steps for Windows and Mac). Without it the buttons do not work.
 4. When the panel opens, type the 8-letter code shown under Panels → Devices on the computer where yongastream is installed, and allow the connection there.
+5. **You are connected.** The panel works as it does on a phone: you click a button and the job is done on the computer where yongastream is installed. On that computer you choose which buttons appear, under Panels → Panels. Bookmark the page in the browser; next time just open it, you do not repeat these steps.
 
 More help is built into the program: **Settings → Guide**.
 
