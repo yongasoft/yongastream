@@ -221,7 +221,7 @@ Was das Handy zeigt, hängt von den Berechtigungen ab, die du diesem Gerät am P
 - Windows 10 oder 11
 - PC und Handy im **selben WLAN zu Hause**; unter Windows muss das Netzwerkprofil „Privat“ sein.
 - Optional, für die Streaming-Funktionen: OBS Studio 30 oder neuer (die WebSocket-Funktion ist eingebaut)
-- Internet nur für Twitch, Multistream und Links
+- **Das Programm funktioniert auch ohne Internet.** Tasten, Makros, Ton und OBS-Steuerung laufen über dein WLAN zu Hause. **Wofür wird Internet gebraucht?** Für die Verbindung zu Streaming-Plattformen (Stream, Chat, Alerts), für Tasten, die Websites öffnen, und für den Hinweis auf eine neue Version.
 
 Das Panel öffnet sich im Browser anderer Geräte im selben Netzwerk. Damit die Tasten funktionieren, wird auf dem Gerät einmal ein Zertifikat installiert:
 

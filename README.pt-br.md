@@ -221,7 +221,7 @@ O que o celular mostra depende das permissões que você deu a esse dispositivo 
 - Windows 10 ou 11
 - PC e celular na **mesma rede Wi-Fi doméstica**; no Windows, o perfil de rede precisa ser "Particular".
 - Opcional, para os recursos de transmissão: OBS Studio 30 ou mais novo (o recurso WebSocket já vem incluído)
-- Internet só para a Twitch, a Multitransmissão e links
+- **O programa também funciona sem internet.** Botões, macros, áudio e controle do OBS funcionam pelo Wi-Fi da sua casa. **Para que a internet é necessária?** Para se conectar às plataformas de streaming (live, chat, alertas), para os botões que abrem sites e para o aviso de uma nova versão.
 
 O painel abre no navegador de outros dispositivos da mesma rede. Para os botões funcionarem, um certificado é instalado uma vez no dispositivo:
 

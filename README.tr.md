@@ -221,7 +221,7 @@ Telefonda neyin görüneceği, o cihaza bilgisayardan verdiğin yetkiye göre de
 - Windows 10 ya da 11
 - Bilgisayar ve telefon **aynı ev Wi-Fi'sinde**; Windows'ta bu ağın profili "Özel" olmalı.
 - İsteğe bağlı, yayın özellikleri için: OBS Studio 30 veya üstü (WebSocket özelliği içinde gelir)
-- İnternet sadece Twitch, Çoklu yayın ve bağlantılar için
+- **Program internetsiz de çalışır.** Düğmeler, makrolar, ses ve OBS kontrolü ev Wi-Fi'n üzerinden yürür. **İnternet neden gerekli?** Yayın platformlarına bağlanmak (yayın, sohbet, uyarılar), site açan düğmeler ve yeni sürüm haberi için.
 
 Panel, aynı ağdaki başka cihazların tarayıcısında açılır. Düğmelerin çalışması için cihaza bir kez sertifika yüklenir:
 

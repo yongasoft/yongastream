@@ -221,7 +221,7 @@ Ce que le téléphone affiche dépend des autorisations que vous avez données �
 - Windows 10 ou 11
 - PC et téléphone sur le **même Wi-Fi domestique** ; sous Windows, le profil réseau doit être « Privé ».
 - Facultatif, pour les fonctions de streaming : OBS Studio 30 ou plus récent (la fonction WebSocket est intégrée)
-- Internet seulement pour Twitch, Multistream et les liens
+- **Le programme fonctionne aussi sans internet.** Les boutons, les macros, le son et le contrôle d’OBS passent par votre Wi-Fi domestique. **À quoi sert internet ?** À se connecter aux plateformes de streaming (stream, chat, alertes), aux boutons qui ouvrent des sites web et à l’annonce d’une nouvelle version.
 
 Le panneau s’ouvre dans le navigateur des autres appareils du même réseau. Pour que les boutons fonctionnent, un certificat est installé une fois sur l’appareil :
 

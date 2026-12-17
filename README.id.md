@@ -221,7 +221,7 @@ Apa yang ditampilkan ponsel bergantung pada izin yang Anda berikan kepada perang
 - Windows 10 atau 11
 - PC dan ponsel di **Wi-Fi rumah yang sama**; di Windows, profil jaringannya harus "Pribadi" ("Private").
 - Opsional, untuk fitur siaran: OBS Studio 30 atau lebih baru (fitur WebSocket sudah bawaan)
-- Internet hanya untuk Twitch, Multistream, dan tautan
+- **Program ini juga berfungsi tanpa internet.** Tombol, makro, audio, dan kontrol OBS berjalan melalui Wi-Fi rumah Anda. **Untuk apa internet diperlukan?** Untuk terhubung ke platform streaming (siaran, chat, alert), untuk tombol yang membuka situs web, dan untuk kabar versi baru.
 
 Panel terbuka di browser perangkat lain pada jaringan yang sama. Agar tombol berfungsi, sertifikat dipasang sekali di perangkat:
 

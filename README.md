@@ -221,7 +221,7 @@ What the phone shows depends on the permissions you gave that device on the PC. 
 - Windows 10 or 11
 - PC and phone on the **same home Wi-Fi**; on Windows the network profile must be "Private".
 - Optional, for the streaming features: OBS Studio 30 or newer (the WebSocket feature is built in)
-- Internet only for Twitch, Multistream and links
+- **The program also works without internet.** Buttons, macros, audio and OBS control run over your home Wi-Fi. **What is the internet needed for?** Connecting to streaming platforms (streaming, chat, alerts), buttons that open websites, and news of a new version.
 
 The panel opens in the browser of other devices on the same network. For the buttons to work, a certificate is installed once on the device:
 

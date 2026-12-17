@@ -221,7 +221,7 @@ Lo que muestra el teléfono depende de los permisos que diste a ese dispositivo 
 - Windows 10 u 11
 - PC y teléfono en el **mismo Wi-Fi de casa**; en Windows el perfil de red debe ser "Privada".
 - Opcional, para las funciones de directo: OBS Studio 30 o posterior (la función WebSocket viene incluida)
-- Internet solo para Twitch, Multidirecto y enlaces
+- **El programa también funciona sin internet.** Los botones, las macros, el audio y el control de OBS funcionan por la Wi-Fi de tu casa. **¿Para qué hace falta internet?** Para conectarse a las plataformas de streaming (directo, chat, alertas), para los botones que abren sitios web y para el aviso de una versión nueva.
 
 El panel se abre en el navegador de otros dispositivos de la misma red. Para que los botones funcionen, se instala una sola vez un certificado en el dispositivo:
 
