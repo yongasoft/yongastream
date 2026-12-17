@@ -141,7 +141,7 @@ As configurações do próprio programa.
 - Ele não obriga você a instalar um aplicativo no celular nem a se cadastrar em nada.
 - Ele não envia seus dados para a gente.
 - Ele não se atualiza sozinho; ele avisa sobre uma nova versão e você a instala.
-- Ele não se conecta a contas do YouTube nesta versão (em breve).
+- Por enquanto, o chat e os alertas funcionam **só com a Twitch**. As contas do YouTube chegam em breve; o Kick está planejado, mas ainda não está disponível.
 - Ele não serve para uso pela internet, fora da sua rede doméstica.
 
 ## Como usar no celular
@@ -221,7 +221,7 @@ O que o celular mostra depende das permissões que você deu a esse dispositivo 
 - Windows 10 ou 11
 - PC e celular na **mesma rede Wi-Fi doméstica**; no Windows, o perfil de rede precisa ser "Particular".
 - Opcional, para os recursos de transmissão: OBS Studio 30 ou mais novo (o recurso WebSocket já vem incluído)
-- **O programa também funciona sem internet.** Botões, macros, áudio e controle do OBS funcionam pelo Wi-Fi da sua casa. **Para que a internet é necessária?** Para se conectar às plataformas de streaming (live, chat, alertas), para os botões que abrem sites e para o aviso de uma nova versão.
+- **O programa também funciona sem internet.** Botões, macros, áudio e controle do OBS funcionam pelo Wi-Fi da sua casa. **Para que a internet é necessária?** Para se conectar às plataformas de streaming (live, chat, alertas), para os botões que abrem sites e para o aviso de uma nova versão. Por enquanto, o chat e os alertas só existem para a Twitch; o YouTube chega em breve e o Kick está planejado.
 
 O painel abre no navegador de outros dispositivos da mesma rede. Para os botões funcionarem, um certificado é instalado uma vez no dispositivo:
 

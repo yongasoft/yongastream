@@ -141,7 +141,7 @@ Die Einstellungen des Programms selbst.
 - Es verlangt nicht, dass du eine App auf dem Handy installierst oder dich irgendwo anmeldest.
 - Es schickt uns deine Daten nicht.
 - Es aktualisiert sich nicht selbst; es sagt dir Bescheid, wenn es eine neue Version gibt, und du installierst sie.
-- Es verbindet sich in dieser Version nicht mit YouTube-Konten (kommt bald).
+- Chat und Alerts funktionieren vorerst **nur mit Twitch**. YouTube-Konten kommen bald; Kick ist geplant, aber noch nicht verfügbar.
 - Es ist nicht für die Nutzung über das Internet gedacht, also von außerhalb deines Heimnetzes.
 
 ## So benutzt du es auf dem Handy
@@ -221,7 +221,7 @@ Was das Handy zeigt, hängt von den Berechtigungen ab, die du diesem Gerät am P
 - Windows 10 oder 11
 - PC und Handy im **selben WLAN zu Hause**; unter Windows muss das Netzwerkprofil „Privat“ sein.
 - Optional, für die Streaming-Funktionen: OBS Studio 30 oder neuer (die WebSocket-Funktion ist eingebaut)
-- **Das Programm funktioniert auch ohne Internet.** Tasten, Makros, Ton und OBS-Steuerung laufen über dein WLAN zu Hause. **Wofür wird Internet gebraucht?** Für die Verbindung zu Streaming-Plattformen (Stream, Chat, Alerts), für Tasten, die Websites öffnen, und für den Hinweis auf eine neue Version.
+- **Das Programm funktioniert auch ohne Internet.** Tasten, Makros, Ton und OBS-Steuerung laufen über dein WLAN zu Hause. **Wofür wird Internet gebraucht?** Für die Verbindung zu Streaming-Plattformen (Stream, Chat, Alerts), für Tasten, die Websites öffnen, und für den Hinweis auf eine neue Version. Chat und Alerts gibt es vorerst nur für Twitch; YouTube kommt bald, Kick ist geplant.
 
 Das Panel öffnet sich im Browser anderer Geräte im selben Netzwerk. Damit die Tasten funktionieren, wird auf dem Gerät einmal ein Zertifikat installiert:
 

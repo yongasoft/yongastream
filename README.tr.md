@@ -141,7 +141,7 @@ Programın kendi ayarları.
 - Telefona uygulama kurdurmaz, üyelik istemez.
 - Verini bize göndermez.
 - Kendini güncellemez; yeni sürümü haber verir, sen kurarsın.
-- YouTube hesabına bu sürümde bağlanmaz (yakında).
+- Sohbet ve uyarılar şimdilik **sadece Twitch** ile çalışır. YouTube hesabı yakında; Kick planlanıyor, henüz yok.
 - Ev ağının dışından, internet üzerinden kullanılmaz.
 
 ## Telefonda nasıl kullanılır
@@ -221,7 +221,7 @@ Telefonda neyin görüneceği, o cihaza bilgisayardan verdiğin yetkiye göre de
 - Windows 10 ya da 11
 - Bilgisayar ve telefon **aynı ev Wi-Fi'sinde**; Windows'ta bu ağın profili "Özel" olmalı.
 - İsteğe bağlı, yayın özellikleri için: OBS Studio 30 veya üstü (WebSocket özelliği içinde gelir)
-- **Program internetsiz de çalışır.** Düğmeler, makrolar, ses ve OBS kontrolü ev Wi-Fi'n üzerinden yürür. **İnternet neden gerekli?** Yayın platformlarına bağlanmak (yayın, sohbet, uyarılar), site açan düğmeler ve yeni sürüm haberi için.
+- **Program internetsiz de çalışır.** Düğmeler, makrolar, ses ve OBS kontrolü ev Wi-Fi'n üzerinden yürür. **İnternet neden gerekli?** Yayın platformlarına bağlanmak (yayın, sohbet, uyarılar), site açan düğmeler ve yeni sürüm haberi için. Sohbet ve uyarılar şimdilik sadece Twitch'te var; YouTube yakında, Kick planlanıyor.
 
 Panel, aynı ağdaki başka cihazların tarayıcısında açılır. Düğmelerin çalışması için cihaza bir kez sertifika yüklenir:
 

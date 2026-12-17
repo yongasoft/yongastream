@@ -141,7 +141,7 @@ Los ajustes del propio programa.
 - No te obliga a instalar una aplicación en el teléfono ni a registrarte en nada.
 - No nos envía tus datos.
 - No se actualiza solo; te avisa de una versión nueva y tú la instalas.
-- No se conecta a cuentas de YouTube en esta versión (próximamente).
+- El chat y las alertas funcionan por ahora **solo con Twitch**. Las cuentas de YouTube llegarán próximamente; Kick está previsto, pero todavía no está disponible.
 - No es para usarlo por internet, desde fuera de tu red doméstica.
 
 ## Cómo usarlo en el teléfono
@@ -221,7 +221,7 @@ Lo que muestra el teléfono depende de los permisos que diste a ese dispositivo 
 - Windows 10 u 11
 - PC y teléfono en el **mismo Wi-Fi de casa**; en Windows el perfil de red debe ser "Privada".
 - Opcional, para las funciones de directo: OBS Studio 30 o posterior (la función WebSocket viene incluida)
-- **El programa también funciona sin internet.** Los botones, las macros, el audio y el control de OBS funcionan por la Wi-Fi de tu casa. **¿Para qué hace falta internet?** Para conectarse a las plataformas de streaming (directo, chat, alertas), para los botones que abren sitios web y para el aviso de una versión nueva.
+- **El programa también funciona sin internet.** Los botones, las macros, el audio y el control de OBS funcionan por la Wi-Fi de tu casa. **¿Para qué hace falta internet?** Para conectarse a las plataformas de streaming (directo, chat, alertas), para los botones que abren sitios web y para el aviso de una versión nueva. Por ahora, el chat y las alertas solo están disponibles para Twitch; YouTube llegará próximamente y Kick está previsto.
 
 El panel se abre en el navegador de otros dispositivos de la misma red. Para que los botones funcionen, se instala una sola vez un certificado en el dispositivo:
 

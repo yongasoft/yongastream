@@ -141,7 +141,7 @@ Pengaturan program itu sendiri.
 - Program tidak menyuruh Anda memasang aplikasi di ponsel atau mendaftar ke apa pun.
 - Program tidak mengirim data Anda kepada kami.
 - Program tidak memperbarui dirinya sendiri; program memberi tahu tentang versi baru dan Anda yang memasangnya.
-- Program tidak terhubung ke akun YouTube di versi ini (segera hadir).
+- Untuk saat ini chat dan alert **hanya berfungsi dengan Twitch**. Akun YouTube segera hadir; Kick sudah direncanakan, tetapi belum tersedia.
 - Program tidak dimaksudkan untuk dipakai lewat internet, dari luar jaringan rumah Anda.
 
 ## Cara memakainya di ponsel
@@ -221,7 +221,7 @@ Apa yang ditampilkan ponsel bergantung pada izin yang Anda berikan kepada perang
 - Windows 10 atau 11
 - PC dan ponsel di **Wi-Fi rumah yang sama**; di Windows, profil jaringannya harus "Pribadi" ("Private").
 - Opsional, untuk fitur siaran: OBS Studio 30 atau lebih baru (fitur WebSocket sudah bawaan)
-- **Program ini juga berfungsi tanpa internet.** Tombol, makro, audio, dan kontrol OBS berjalan melalui Wi-Fi rumah Anda. **Untuk apa internet diperlukan?** Untuk terhubung ke platform streaming (siaran, chat, alert), untuk tombol yang membuka situs web, dan untuk kabar versi baru.
+- **Program ini juga berfungsi tanpa internet.** Tombol, makro, audio, dan kontrol OBS berjalan melalui Wi-Fi rumah Anda. **Untuk apa internet diperlukan?** Untuk terhubung ke platform streaming (siaran, chat, alert), untuk tombol yang membuka situs web, dan untuk kabar versi baru. Untuk saat ini chat dan alert hanya tersedia untuk Twitch; YouTube segera hadir, Kick sudah direncanakan.
 
 Panel terbuka di browser perangkat lain pada jaringan yang sama. Agar tombol berfungsi, sertifikat dipasang sekali di perangkat:
 
