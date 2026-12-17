@@ -1,0 +1,61 @@
+name: Bug report / Hata bildirimi
+description: Something does not work. / Bir şey çalışmıyor.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in any language you like. Short answers are enough.
+        İstediğin dilde yaz. Kısa cevaplar yeter.
+
+        **This page is public.** Do not paste stream keys, passwords or personal data.
+        **Burası herkese açık.** Yayın anahtarı, şifre ya da kişisel bilgi yapıştırma.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, what happened? / Ne yaptın, ne oldu?
+      placeholder: |
+        I pressed the mute button on the phone, the microphone stayed on.
+        Telefonda sustur düğmesine bastım, mikrofon açık kaldı.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: yongastream version / yongastream sürümü
+      description: Settings → General → About / Ayarlar → Genel → Hakkında
+      placeholder: 0.7.0
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options:
+        - Windows 11
+        - Windows 10
+        - I do not know / Bilmiyorum
+  - type: input
+    id: device
+    attributes:
+      label: Phone or tablet, and browser / Telefon ya da tablet ve tarayıcı
+      description: If the problem is on the phone. / Sorun telefondaysa.
+      placeholder: Samsung A54, Chrome
+  - type: input
+    id: obs
+    attributes:
+      label: OBS version / OBS sürümü
+      description: If the problem is about OBS. / Sorun OBS ile ilgiliyse.
+  - type: textarea
+    id: log
+    attributes:
+      label: Log / Kayıt
+      description: |
+        Settings → Debug → Copy log, then paste it here. Read it once before you send it.
+        Ayarlar → Hata ayıklama → Kaydı kopyala, sonra buraya yapıştır. Göndermeden önce bir kez oku.
+      render: text
+  - type: textarea
+    id: more
+    attributes:
+      label: Screenshot or anything else / Ekran görüntüsü ya da başka bir şey
+      description: Check that no key, password or name is visible. / Anahtar, şifre ya da isim görünmediğine bak.

@@ -1,0 +1,23 @@
+name: Idea / Fikir
+description: Something is missing or could be better. / Bir şey eksik ya da daha iyi olabilir.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in any language you like. This page is public.
+        İstediğin dilde yaz. Burası herkese açık.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do? / Ne yapabilmek istersin?
+      placeholder: |
+        I want to see the stream time on the phone in large numbers.
+        Yayın süresini telefonda büyük rakamlarla görmek istiyorum.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it today? / Bunu bugün nasıl yapıyorsun?
+      description: Another program, a device, or not at all. / Başka bir program, bir cihaz ya da hiç yapamıyorum.
