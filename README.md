@@ -250,7 +250,13 @@ The panel opens in the browser of other devices on the same network. For the but
 
 You can also turn a spare laptop into a panel; nothing is installed there, a browser is enough. For now it takes a few more steps than a phone; we plan to make it easier later. It has not been tested on a real second computer yet; if you try it, write to us.
 
-1. Both computers must be on the same home network. Find the IP address of **the computer where yongastream is installed**: in the Windows network settings, in the properties of your connection, the *IPv4 address* line.
+1. Both computers must be on the same home network. Find the IP address of **the computer where yongastream is installed**. Any one of these ways is enough:
+   - **With your phone (easiest):** scan the QR code under Panels → Devices with the phone. In the address bar of the page that opens, the numbers between `://` and `:` are the IP address.
+   - **In the Windows settings:** Settings → Network & internet → Wi-Fi (or Ethernet if you use a cable) → the properties of your connection → *IPv4 address*.
+   - **With a command:** type `cmd` in the Start menu, press Enter and type `ipconfig` in the window that opens. Look at the *IPv4 Address* line.
+
+   On a home network the address usually starts with `192.168.`. If you see more than one, take the one under Wi-Fi or Ethernet, not the one of a VPN. The address can change over time; if it stops connecting, look it up again.
+
 2. In the browser of the other computer, type this address with your own IP address: `http://IP-ADDRESS:8787/kurulum.html`
 3. Install the certificate once by following the steps on the page that opens (there are separate steps for Windows and Mac). Without it the buttons do not work.
 4. When the panel opens, type the 8-letter code shown under Panels → Devices on the computer where yongastream is installed, and allow the connection there.

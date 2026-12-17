@@ -250,7 +250,13 @@ Panel, aynı ağdaki başka cihazların tarayıcısında açılır. Düğmelerin
 
 Boştaki bir dizüstü bilgisayarı da panele çevirebilirsin; oraya program kurulmaz, tarayıcı yeter. Yol şimdilik telefondan biraz daha uzun; ileride kolaylaştırmayı planlıyoruz. Gerçek ikinci bilgisayarda henüz denenmedi; denersen bize yaz.
 
-1. İki bilgisayar aynı ev ağında olsun. **yongastream'in kurulu olduğu bilgisayarın** IP adresini bul: Windows'un ağ ayarlarında, bağlantının özelliklerinde *IPv4 adresi* satırı.
+1. İki bilgisayar aynı ev ağında olsun. **yongastream'in kurulu olduğu bilgisayarın** IP adresini bul. Şu yollardan biri yeter:
+   - **Telefonla (en kolayı):** Paneller → Cihazlar'daki QR kodu telefonla okut. Açılan sayfanın adres çubuğunda `://` ile `:` arasındaki sayılar IP adresidir.
+   - **Windows ayarlarından:** Ayarlar → Ağ ve internet → Wi-Fi (kabloluysa Ethernet) → bağlantının özellikleri → *IPv4 adresi*.
+   - **Komutla:** Başlat'a `cmd` yaz, Enter'a bas, açılan pencereye `ipconfig` yaz. *IPv4 Adresi* satırına bak.
+
+   Ev ağında adres çoğunlukla `192.168.` ile başlar. Birden fazla adres çıkarsa Wi-Fi ya da Ethernet başlığının altındakini al, VPN'inkini değil. Adres zamanla değişebilir; bağlanmazsa yeniden bak.
+
 2. Öbür bilgisayarın tarayıcısına bu adresi yaz; IP-ADRESİ yerine bulduğun sayıları koy: `http://IP-ADRESİ:8787/kurulum.html`
 3. Açılan sayfadaki adımlarla sertifikayı bir kez yükle (Windows ve Mac için ayrı ayrı yazar). Yüklemezsen düğmeler çalışmaz.
 4. Panel açılınca yongastream'in kurulu olduğu bilgisayarda Paneller → Cihazlar'da yazan 8 harfli kodu yaz ve o bilgisayarda izin ver.

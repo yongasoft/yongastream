@@ -250,7 +250,13 @@ Panel terbuka di browser perangkat lain pada jaringan yang sama. Agar tombol ber
 
 Laptop yang tidak terpakai juga bisa dijadikan panel; tidak ada yang dipasang di sana, cukup browser. Untuk saat ini langkahnya sedikit lebih banyak daripada ponsel; kami berencana mempermudahnya nanti. Ini belum diuji di komputer kedua yang sebenarnya; kalau Anda mencobanya, tulis kepada kami.
 
-1. Kedua komputer harus berada di jaringan rumah yang sama. Cari alamat IP **komputer tempat yongastream dipasang**: di pengaturan jaringan Windows, pada properti koneksi Anda, baris *alamat IPv4*.
+1. Kedua komputer harus berada di jaringan rumah yang sama. Cari alamat IP **komputer tempat yongastream dipasang**. Salah satu cara ini sudah cukup:
+   - **Dengan ponsel (paling mudah):** pindai kode QR di Panel → Perangkat dengan ponsel. Di bilah alamat halaman yang terbuka, angka di antara `://` dan `:` adalah alamat IP.
+   - **Di pengaturan Windows:** Settings → Network & internet → Wi-Fi (atau Ethernet jika memakai kabel) → properti koneksi Anda → *IPv4 address*.
+   - **Dengan perintah:** ketik `cmd` di menu Start, tekan Enter, lalu ketik `ipconfig` di jendela yang terbuka. Lihat baris *IPv4 Address*.
+
+   Di jaringan rumah, alamatnya biasanya diawali `192.168.`. Jika muncul lebih dari satu, pakai yang ada di bawah Wi-Fi atau Ethernet, bukan milik VPN. Alamat bisa berubah seiring waktu; jika tidak bisa terhubung lagi, periksa kembali.
+
 2. Di browser komputer lain, ketik alamat ini dengan alamat IP Anda sendiri: `http://ALAMAT-IP:8787/kurulum.html`
 3. Pasang sertifikat satu kali dengan mengikuti langkah di halaman yang terbuka (langkah untuk Windows dan Mac ditulis terpisah). Tanpa sertifikat, tombol tidak berfungsi.
 4. Saat panel terbuka, ketik kode 8 huruf yang tertulis di Panel → Perangkat pada komputer tempat yongastream dipasang, lalu izinkan koneksinya di sana.

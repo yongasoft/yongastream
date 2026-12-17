@@ -250,7 +250,13 @@ O painel abre no navegador de outros dispositivos da mesma rede. Para os botões
 
 Você também pode transformar um notebook parado em painel; nada é instalado nele, basta um navegador. Por enquanto são alguns passos a mais do que no celular; pretendemos facilitar isso depois. Ainda não foi testado em um segundo computador de verdade; se você testar, escreva para nós.
 
-1. Os dois computadores precisam estar na mesma rede doméstica. Encontre o endereço IP **do computador onde o yongastream está instalado**: nas configurações de rede do Windows, nas propriedades da sua conexão, a linha *Endereço IPv4*.
+1. Os dois computadores precisam estar na mesma rede doméstica. Encontre o endereço IP **do computador onde o yongastream está instalado**. Basta uma destas formas:
+   - **Com o celular (a mais fácil):** escaneie com o celular o QR code em Painéis → Dispositivos. Na barra de endereço da página que abre, os números entre `://` e `:` são o endereço IP.
+   - **Nas configurações do Windows:** Configurações → Rede e Internet → Wi-Fi (ou Ethernet, se usar cabo) → propriedades da sua conexão → *Endereço IPv4*.
+   - **Com um comando:** digite `cmd` no menu Iniciar, pressione Enter e digite `ipconfig` na janela que abre. Veja a linha *Endereço IPv4*.
+
+   Em uma rede doméstica, o endereço normalmente começa com `192.168.`. Se aparecer mais de um, use o que está em Wi-Fi ou Ethernet, não o de uma VPN. O endereço pode mudar com o tempo; se parar de conectar, consulte de novo.
+
 2. No navegador do outro computador, digite este endereço com o seu próprio endereço IP: `http://ENDEREÇO-IP:8787/kurulum.html`
 3. Instale o certificado uma vez seguindo os passos da página que abre (há passos separados para Windows e Mac). Sem ele, os botões não funcionam.
 4. Quando o painel abrir, digite o código de 8 letras que aparece em Painéis → Dispositivos no computador onde o yongastream está instalado e permita a conexão nele.

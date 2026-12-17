@@ -250,7 +250,13 @@ Das Panel öffnet sich im Browser anderer Geräte im selben Netzwerk. Damit die 
 
 Du kannst auch einen freien Laptop in ein Panel verwandeln; dort wird nichts installiert, ein Browser genügt. Im Moment sind es ein paar Schritte mehr als beim Handy; wir wollen das später einfacher machen. Auf einem echten zweiten Computer wurde es noch nicht getestet; wenn du es ausprobierst, schreib uns.
 
-1. Beide Computer müssen im selben Heimnetz sein. Finde die IP-Adresse **des Computers, auf dem yongastream installiert ist**: in den Windows-Netzwerkeinstellungen, in den Eigenschaften deiner Verbindung, die Zeile *IPv4-Adresse*.
+1. Beide Computer müssen im selben Heimnetz sein. Finde die IP-Adresse **des Computers, auf dem yongastream installiert ist**. Einer dieser Wege genügt:
+   - **Mit dem Handy (am einfachsten):** Scanne den QR-Code unter Panels → Geräte mit dem Handy. In der Adresszeile der Seite, die sich öffnet, sind die Zahlen zwischen `://` und `:` die IP-Adresse.
+   - **In den Windows-Einstellungen:** Einstellungen → Netzwerk und Internet → WLAN (oder Ethernet bei Kabel) → Eigenschaften deiner Verbindung → *IPv4-Adresse*.
+   - **Mit einem Befehl:** Gib im Startmenü `cmd` ein, drücke Enter und gib im geöffneten Fenster `ipconfig` ein. Sieh in der Zeile *IPv4-Adresse* nach.
+
+   Im Heimnetz beginnt die Adresse meist mit `192.168.`. Wenn mehrere erscheinen, nimm die unter WLAN oder Ethernet, nicht die eines VPN. Die Adresse kann sich mit der Zeit ändern; wenn keine Verbindung mehr zustande kommt, sieh noch einmal nach.
+
 2. Gib im Browser des anderen Computers diese Adresse mit deiner eigenen IP-Adresse ein: `http://IP-ADRESSE:8787/kurulum.html`
 3. Installiere das Zertifikat einmal mit den Schritten auf der Seite, die sich öffnet (für Windows und Mac getrennt beschrieben). Ohne Zertifikat funktionieren die Tasten nicht.
 4. Wenn sich das Panel öffnet, gib den 8-stelligen Buchstabencode ein, der auf dem Computer mit yongastream unter Panels → Geräte steht, und erlaube dort die Verbindung.
